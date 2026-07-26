@@ -604,6 +604,48 @@
       </div>
     </sc-if>
 
+    <!-- ================= MINHAS CANDIDATURAS ================= -->
+    <sc-if value="{{ isApplications }}">
+      <div class="sw-screen-pad" style="min-height:720px;padding:30px 28px 40px;animation:screenIn .5s cubic-bezier(.22,1,.36,1) both">
+        <div style="max-width:720px;margin:0 auto">
+          <h1 style="margin:0 0 4px;font:800 26px 'Inter',sans-serif;color:#1F2937">As minhas candidaturas</h1>
+          <p style="margin:0 0 22px;font:400 14px 'Inter',sans-serif;color:#6B7280">{{ applicationsCount }}</p>
+          <sc-if value="{{ applicationsLoading }}"><p style="text-align:center;color:#9CA3AF;font:500 14px 'Inter',sans-serif;margin-top:40px">A carregar…</p></sc-if>
+          <sc-if value="{{ applicationsEmpty }}"><p style="text-align:center;color:#9CA3AF;font:500 14px 'Inter',sans-serif;margin-top:40px">Ainda não te candidataste a nenhuma vaga.</p></sc-if>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <sc-for list="{{ myApplications }}" as="a" hint-placeholder-count="4">
+              <div style="background:#fff;border:1px solid #E9EDF2;border-radius:14px;box-shadow:0 1px 2px rgba(9,42,74,.05);padding:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+                <div style="width:44px;height:44px;flex:none;border-radius:10px;background:{{ a.logoBg }};display:flex;align-items:center;justify-content:center;color:#fff;font:700 15px 'Inter',sans-serif">{{ a.logo }}</div>
+                <div style="flex:1;min-width:160px"><div style="font:700 15px 'Inter',sans-serif;color:#1F2937">{{ a.title }}</div><div style="font:400 13px 'Inter',sans-serif;color:#6B7280;margin-top:2px">{{ a.company }} · candidataste-te {{ a.applied }}</div></div>
+                <span style="border-radius:20px;padding:6px 12px;font:600 12px 'Inter',sans-serif;background:{{ a.statusBg }};color:{{ a.statusColor }}">{{ a.statusLabel }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ================= VAGAS GUARDADAS ================= -->
+    <sc-if value="{{ isSaved }}">
+      <div class="sw-screen-pad" style="min-height:720px;padding:30px 28px 40px;animation:screenIn .5s cubic-bezier(.22,1,.36,1) both">
+        <div style="max-width:720px;margin:0 auto">
+          <h1 style="margin:0 0 4px;font:800 26px 'Inter',sans-serif;color:#1F2937">Vagas guardadas</h1>
+          <p style="margin:0 0 22px;font:400 14px 'Inter',sans-serif;color:#6B7280">{{ savedCount }}</p>
+          <sc-if value="{{ savedLoading }}"><p style="text-align:center;color:#9CA3AF;font:500 14px 'Inter',sans-serif;margin-top:40px">A carregar…</p></sc-if>
+          <sc-if value="{{ savedEmpty }}"><p style="text-align:center;color:#9CA3AF;font:500 14px 'Inter',sans-serif;margin-top:40px">Ainda não guardaste nenhuma vaga.</p></sc-if>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <sc-for list="{{ savedJobsList }}" as="s" hint-placeholder-count="4">
+              <div style="background:#fff;border:1px solid #E9EDF2;border-radius:14px;box-shadow:0 1px 2px rgba(9,42,74,.05);padding:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+                <div onClick="{{ s.onView }}" style="width:44px;height:44px;flex:none;border-radius:10px;background:{{ s.logoBg }};display:flex;align-items:center;justify-content:center;color:#fff;font:700 15px 'Inter',sans-serif;cursor:pointer">{{ s.logo }}</div>
+                <div onClick="{{ s.onView }}" style="flex:1;min-width:160px;cursor:pointer"><div style="font:700 15px 'Inter',sans-serif;color:#1F2937">{{ s.title }}</div><div style="font:400 13px 'Inter',sans-serif;color:#6B7280;margin-top:2px">{{ s.company }} · {{ s.location }}</div></div>
+                <button onClick="{{ s.onUnsave }}" style="height:36px;padding:0 14px;background:#fff;color:#DC2626;border:1.5px solid #E5E7EB;border-radius:8px;font:600 12px 'Inter',sans-serif;cursor:pointer">Remover</button>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
     <!-- ================= SEEKER PROFILE ================= -->
     <sc-if value="{{ isProfile }}">
       <div class="sw-screen-pad" style="min-height:720px;padding:30px 28px 40px;animation:screenIn .5s cubic-bezier(.22,1,.36,1) both">
@@ -2096,6 +2138,8 @@ class Component extends DCLogic {
       filters:{cat:null,local:null,sal:null,tipo:null}, filterOpen:null, mediaTab:'galeria', captured:[],
       editOpen:false, editName:'', editHeadline:'', editBio:'', editSkillsText:'', editSaveError:null, editSaving:false,
       myProfileData:null, profileLoading:true,
+      myApplicationsData:null, applicationsLoading:true,
+      savedJobsData:null, savedLoading:true, savedJobIds:{},
       statApplications:0, statSaved:0,
       rateOverall:0, rateHover:0, rateCrit:{com:0,pont:0,qual:0,prof:0}, rateComment:'', rateRecommend:null, ratePhotos:[], rateSubmitted:false, rateReqOpen:false,
       reviewLiked:{}, reviewReplies:{}, reviewReplyFor:null, reviewReplyText:'', disputeOpen:false, disputeFor:null, disputeText:'',
@@ -2134,6 +2178,7 @@ class Component extends DCLogic {
       this.go(role==='recruiter' ? 'dashboard' : 'jobs');
     }
     if(role==='recruiter') this.loadCompanyAndDashboard();
+    else this.loadSavedJobs();
   }
   async loadMyProfile(){
     if(!this.state.session) return;
@@ -2145,6 +2190,42 @@ class Component extends DCLogic {
       sb.from('saved_jobs').select('id', {count:'exact', head:true}).eq('candidate_id', uid),
     ]);
     this.setState({ myProfileData:profile||null, statApplications:appCount||0, statSaved:savedCount||0, profileLoading:false });
+  }
+  async loadMyApplications(){
+    if(!this.state.session) return;
+    this.setState({applicationsLoading:true});
+    const { data } = await sb.from('applications')
+      .select('id, status, created_at, jobs(id, title, companies(name))')
+      .eq('candidate_id', this.state.session.user.id)
+      .order('created_at', {ascending:false});
+    this.setState({ myApplicationsData:data||[], applicationsLoading:false });
+  }
+  async loadSavedJobs(){
+    if(!this.state.session) return;
+    this.setState({savedLoading:true});
+    const { data } = await sb.from('saved_jobs')
+      .select('id, job_id, jobs(id, title, location, companies(name))')
+      .eq('candidate_id', this.state.session.user.id)
+      .order('created_at', {ascending:false});
+    const ids={}; (data||[]).forEach(s=>{ ids[s.job_id]=s.id; });
+    this.setState({ savedJobsData:data||[], savedJobIds:ids, savedLoading:false });
+  }
+  async unsaveJob(savedRowId){
+    const { error } = await sb.from('saved_jobs').delete().eq('id', savedRowId);
+    if(!error) this.loadSavedJobs();
+  }
+  async toggleSaveCurrentJob(jobId){
+    if(!this.state.session) return;
+    const existingId=this.state.savedJobIds[jobId];
+    if(existingId){
+      await sb.from('saved_jobs').delete().eq('id', existingId);
+      this.setState(s=>{ const ids={...s.savedJobIds}; delete ids[jobId]; return {savedJobIds:ids}; });
+      this.showToast('Já não tá guardada');
+    } else {
+      const { data, error } = await sb.from('saved_jobs').insert({ candidate_id:this.state.session.user.id, job_id:jobId }).select().single();
+      if(!error) this.setState(s=>({ savedJobIds:{...s.savedJobIds, [jobId]:data.id} }));
+      this.showToast('Vaga guardada · vê depois com calma');
+    }
   }
   async saveMyProfile(){
     const S=this.state;
@@ -2448,7 +2529,7 @@ class Component extends DCLogic {
 
     const job=S.jobDetailData||{title:'',company:'',logo:'',logoBg:primary,location:'',type:'',level:'',salary:'',deadline:'',skills:[],website:'',aboutCompany:'',description:''};
     const similarJobs=(S.jobsData||[]).filter(j=>j.id!==job.id).slice(0,3).map(j=>({...j,onView:()=>{ this.openJobDetail(j.id); }}));
-    const jobSaved=!!S.savedJobs[job.id], jobApplied=!!S.jobDetailApplied;
+    const jobSaved=!!S.savedJobIds[job.id], jobApplied=!!S.jobDetailApplied;
 
     // post job
     const contractTypes=['Full-time','Part-time','Contrato','Freelance'].map(c=>({label:c,onClick:()=>this.setState({contract:c}),style:`height:42px;padding:0 16px;border-radius:8px;cursor:pointer;font:600 13px 'Inter',sans-serif;border:1.5px solid ${S.contract===c?primary:'#E5E7EB'};${S.contract===c?'background:#E9F1FA;color:#0E4C92':'background:#fff;color:#4B5563'}`}));
@@ -2811,6 +2892,28 @@ class Component extends DCLogic {
       onEditName:(e)=>this.setState({editName:e.target.value}),onEditHeadline:(e)=>this.setState({editHeadline:e.target.value}),onEditBio:(e)=>this.setState({editBio:e.target.value}),
       onEditSkillsText:(e)=>this.setState({editSkillsText:e.target.value}),
       editInitials:((S.editName||'').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())||'?',
+      // applications
+      applicationsLoading:S.applicationsLoading,
+      applicationsEmpty:!S.applicationsLoading&&(S.myApplicationsData||[]).length===0,
+      applicationsCount:(S.myApplicationsData||[]).length===1?'1 candidatura':(S.myApplicationsData||[]).length+' candidaturas',
+      myApplications:(S.myApplicationsData||[]).map(a=>{
+        const companyName=a.jobs?.companies?.name||'—';
+        const st=APP_STATUS_LABEL_MAP[a.status]||a.status, stColor=APP_STATUS_COLOR_MAP[a.status]||'#6B7280';
+        return { title:a.jobs?.title||'Vaga removida', company:companyName, applied:relativeTimePt(a.created_at),
+          logo:companyName.slice(0,2).toUpperCase(), logoBg:colorForName(companyName),
+          statusLabel:st, statusColor:stColor, statusBg:stColor+'1A' };
+      }),
+      // saved jobs
+      savedLoading:S.savedLoading,
+      savedEmpty:!S.savedLoading&&(S.savedJobsData||[]).length===0,
+      savedCount:(S.savedJobsData||[]).length===1?'1 vaga guardada':(S.savedJobsData||[]).length+' vagas guardadas',
+      savedJobsList:(S.savedJobsData||[]).map(s=>{
+        const companyName=s.jobs?.companies?.name||'—';
+        return { title:s.jobs?.title||'Vaga removida', company:companyName, location:s.jobs?.location||'',
+          logo:companyName.slice(0,2).toUpperCase(), logoBg:colorForName(companyName),
+          onView:()=>{ if(s.jobs?.id){ this.openJobDetail(s.jobs.id); this.setState({screen:'jobdetail'}); } },
+          onUnsave:()=>this.unsaveJob(s.id) };
+      }),
       saveEdit:()=>this.saveMyProfile(),
       mediaSendLabel:mediaSel.length?('Enviar '+mediaSel.length+(mediaSel.length>1?' fotos':' foto')):'Enviar fotos',
       msgNotifOpen:S.msgNotifOpen,showMsgNotif:()=>this.showMsgNotif(),closeMsgNotif:()=>this.setState({msgNotifOpen:false}),
@@ -2848,6 +2951,7 @@ class Component extends DCLogic {
       contactEmployer:()=>this.showToast('A ligar à Sra. Maria…'),
       callWorker:()=>this.showToast('A ligar ao João…'),msgWorker:()=>this.openChat(this.conversations()[0]),
       isOnboarding:S.screen==='onboarding',isAuth:S.screen==='auth',isVerify:S.screen==='verify',isJobs:S.screen==='jobs',isJobDetail:S.screen==='jobdetail',isProfile:S.screen==='profile',isPost:S.screen==='post',isDashboard:S.screen==='dashboard',isScreening:S.screen==='screening',
+      isApplications:S.screen==='applications',isSaved:S.screen==='saved',
       // onboarding
       onbWelcome:onbStep==='welcome',onbHow:onbStep==='how',onbRole:onbStep==='role',onbTips:onbStep==='tips',onbNotif:onbStep==='notif',
       onbCanSkip:onbStep!=='role',onbCtaStyle,howSlide,howDots,howKey:'how'+howIndex,onbSteps,
@@ -2980,7 +3084,7 @@ class Component extends DCLogic {
       toJobs:()=>this.setState({screen:'jobs'}),
       saveJobStyle:`height:52px;padding:0 20px;border-radius:10px;font:600 15px 'Inter',sans-serif;cursor:pointer;transition:border-color .2s ease,background .2s ease,transform .18s ease;${jobSaved?'background:#E9F1FA;color:#0E4C92;border:1.5px solid #0E4C92':'background:#fff;color:#374151;border:1.5px solid #E5E7EB'}`,
       saveJobLabel:jobSaved?'Guardada':'Guardar vaga',
-      toggleSaveJob:()=>{const s={...S.savedJobs};s[job.id]=!s[job.id];this.setState({savedJobs:s});this.showToast(s[job.id]?'Vaga guardada · vê depois com calma':'Já não tá guardada');},
+      toggleSaveJob:()=>this.toggleSaveCurrentJob(job.id),
       applied:jobApplied,applyLabel:S.jobDetailApplying?'A enviar…':jobApplied?'Já te candidataste':'Candidatar agora',
       applyStyle:`flex:1;height:52px;border:none;border-radius:10px;font:700 16px 'Inter',sans-serif;transition:transform .18s ease,box-shadow .22s ease,background .2s ease;${jobApplied?'background:#E5E7EB;color:#9CA3AF;cursor:not-allowed':'background:#D9821F;color:#fff;cursor:pointer'}`,
       applyCurrent:()=>{ if(jobApplied||S.jobDetailApplying)return; this.applyToJob(job.id); },
