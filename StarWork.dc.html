@@ -792,6 +792,46 @@
       </div>
     </sc-if>
 
+    <!-- ================= PERFIL DA EMPRESA ================= -->
+    <sc-if value="{{ isCompanyProfile }}">
+      <div class="sw-screen-pad" style="min-height:720px;padding:30px 28px 40px;animation:screenIn .5s cubic-bezier(.22,1,.36,1) both">
+        <div style="max-width:640px;margin:0 auto">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px">
+            <div>
+              <h1 style="margin:0;font:800 26px 'Inter',sans-serif;color:#1F2937">{{ cpName }}</h1>
+              <p style="margin:5px 0 0;font:500 14px 'Inter',sans-serif;color:#6B7280">{{ cpLocation }}</p>
+            </div>
+            <button onClick="{{ openCompanyEdit }}" style="height:44px;padding:0 18px;background:#fff;color:#D9821F;border:1.5px solid #E5E7EB;border-radius:10px;font:600 14px 'Inter',sans-serif;cursor:pointer" style-hover="border-color:#D9821F">Editar</button>
+          </div>
+          <sc-if value="{{ cpWebsite }}"><a href="{{ cpWebsiteHref }}" style="display:inline-block;margin-bottom:16px;font:600 13px 'Inter',sans-serif;color:#0E4C92">{{ cpWebsite }}</a></sc-if>
+          <sc-if value="{{ cpAbout }}"><p style="margin:0;font:400 15px/1.6 'Inter',sans-serif;color:#4B5563">{{ cpAbout }}</p></sc-if>
+          <sc-if value="{{ cpEmptyAbout }}"><p style="margin:0;font:400 14px 'Inter',sans-serif;color:#9CA3AF">Ainda não escreveste nada sobre a empresa. Clica em "Editar" para adicionar.</p></sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ companyEditOpen }}">
+      <div onClick="{{ closeCompanyEdit }}" style="position:absolute;inset:0;z-index:70;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeUp .2s ease both">
+        <div onClick="{{ stopProp }}" style="width:100%;max-width:460px;background:#fff;border-radius:20px;padding:24px;box-shadow:0 30px 60px -24px rgba(9,42,74,.5);animation:popIn .3s cubic-bezier(.22,1,.36,1) both">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+            <span style="font:800 20px 'Inter',sans-serif;color:#1F2937">Editar empresa</span>
+            <button onClick="{{ closeCompanyEdit }}" style="width:32px;height:32px;border:none;border-radius:9px;background:#F3F4F6;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+          </div>
+          <sc-if value="{{ companyEditError }}"><p style="margin:0 0 12px;font:500 13px 'Inter',sans-serif;color:#DC2626">{{ companyEditError }}</p></sc-if>
+          <div style="display:flex;flex-direction:column;gap:15px">
+            <label style="display:block"><span style="display:block;font:600 13px 'Inter',sans-serif;color:#374151;margin-bottom:7px">Nome da empresa</span><input value="{{ cpEditName }}" onInput="{{ onCpEditName }}" style="width:100%;height:48px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;font:400 15px 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#D9821F;box-shadow:0 0 0 3px rgba(217,130,31,.18)"></label>
+            <label style="display:block"><span style="display:block;font:600 13px 'Inter',sans-serif;color:#374151;margin-bottom:7px">Localização</span><input value="{{ cpEditLocation }}" onInput="{{ onCpEditLocation }}" style="width:100%;height:48px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;font:400 15px 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#D9821F;box-shadow:0 0 0 3px rgba(217,130,31,.18)"></label>
+            <label style="display:block"><span style="display:block;font:600 13px 'Inter',sans-serif;color:#374151;margin-bottom:7px">Website</span><input value="{{ cpEditWebsite }}" onInput="{{ onCpEditWebsite }}" placeholder="empresa.co.ao" style="width:100%;height:48px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;font:400 15px 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#D9821F;box-shadow:0 0 0 3px rgba(217,130,31,.18)"></label>
+            <label style="display:block"><span style="display:block;font:600 13px 'Inter',sans-serif;color:#374151;margin-bottom:7px">Sobre a empresa</span><textarea value="{{ cpEditAbout }}" onInput="{{ onCpEditAbout }}" rows="4" style="width:100%;padding:12px 14px;border:1.5px solid #E5E7EB;border-radius:10px;font:400 14px/1.5 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#D9821F;box-shadow:0 0 0 3px rgba(217,130,31,.18)"></textarea></label>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:20px">
+            <button onClick="{{ closeCompanyEdit }}" style="flex:1;height:50px;border:1.5px solid #E5E7EB;border-radius:12px;background:#fff;color:#374151;font:700 15px 'Inter',sans-serif;cursor:pointer">Cancelar</button>
+            <button onClick="{{ saveCompanyEdit }}" style="flex:1.4;height:50px;border:none;border-radius:12px;background:#D9821F;color:#fff;font:700 15px 'Inter',sans-serif;cursor:pointer;box-shadow:0 12px 24px -13px rgba(217,130,31,.9)">{{ companyEditCta }}</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
     <!-- ================= CANDIDATE SCREENING ================= -->
     <sc-if value="{{ isScreening }}">
       <div class="sw-screen-pad" style="min-height:720px;padding:30px 28px 40px;animation:screenIn .5s cubic-bezier(.22,1,.36,1) both">
@@ -2115,6 +2155,7 @@ class Component extends DCLogic {
       role:props.defaultRole ?? 'seeker',
       // real backend state
       session:null, authChecked:false, profile:null, company:null, companySetupName:'', companySetupLocation:'', companySetupError:null, companySetupSaving:false,
+      companyEditOpen:false, companyEditError:null, companyEditSaving:false, cpEditName:'', cpEditLocation:'', cpEditWebsite:'', cpEditAbout:'',
       fullName:'',
       jobsData:[], jobsErrorMsg:null, appliedJobIds:{},
       jobDetailData:null, jobDetailLoading:false, jobDetailApplied:false, jobDetailApplying:false,
@@ -2303,6 +2344,27 @@ class Component extends DCLogic {
     if(error){ this.setState({companySetupError:'Não foi possível criar o perfil da empresa.'}); return; }
     this.setState({company:data});
     this.loadCompanyAndDashboard();
+  }
+  async loadCompanyProfileScreen(){
+    await this.ensureCompany();
+  }
+  openCompanyEditModal(){
+    const c=this.state.company||{};
+    this.setState({companyEditOpen:true, companyEditError:null, cpEditName:c.name||'', cpEditLocation:c.location||'', cpEditWebsite:c.website||'', cpEditAbout:c.about||''});
+  }
+  closeCompanyEditModal(){
+    this.setState({companyEditOpen:false, companyEditError:null});
+  }
+  async saveCompanyEdit(){
+    const name=(this.state.cpEditName||'').trim(), location=(this.state.cpEditLocation||'').trim();
+    if(!name || !location){ this.setState({companyEditError:'Nome e localização são obrigatórios.'}); return; }
+    const website=(this.state.cpEditWebsite||'').trim();
+    const about=(this.state.cpEditAbout||'').trim();
+    this.setState({companyEditSaving:true, companyEditError:null});
+    const { data, error } = await sb.from('companies').update({ name, location, website: website||null, about: about||null }).eq('id', this.state.company.id).select().single();
+    this.setState({companyEditSaving:false});
+    if(error){ this.setState({companyEditError:'Não foi possível guardar as alterações.'}); return; }
+    this.setState({company:data, companyEditOpen:false});
   }
   async loadCompanyAndDashboard(){
     const company = await this.ensureCompany();
@@ -2951,7 +3013,17 @@ class Component extends DCLogic {
       contactEmployer:()=>this.showToast('A ligar à Sra. Maria…'),
       callWorker:()=>this.showToast('A ligar ao João…'),msgWorker:()=>this.openChat(this.conversations()[0]),
       isOnboarding:S.screen==='onboarding',isAuth:S.screen==='auth',isVerify:S.screen==='verify',isJobs:S.screen==='jobs',isJobDetail:S.screen==='jobdetail',isProfile:S.screen==='profile',isPost:S.screen==='post',isDashboard:S.screen==='dashboard',isScreening:S.screen==='screening',
-      isApplications:S.screen==='applications',isSaved:S.screen==='saved',
+      isApplications:S.screen==='applications',isSaved:S.screen==='saved',isCompanyProfile:S.screen==='companyprofile',
+      cpName:(S.company&&S.company.name)||'',cpLocation:(S.company&&S.company.location)||'',
+      cpWebsite:(S.company&&S.company.website)||'',cpWebsiteHref:(S.company&&S.company.website)?(/^https?:\/\//i.test(S.company.website)?S.company.website:('https://'+S.company.website)):'',
+      cpAbout:(S.company&&S.company.about)||'',cpEmptyAbout:!(S.company&&S.company.about),
+      openCompanyEdit:()=>this.openCompanyEditModal(),closeCompanyEdit:()=>this.closeCompanyEditModal(),
+      companyEditOpen:S.companyEditOpen,companyEditError:S.companyEditError,
+      cpEditName:S.cpEditName,onCpEditName:(e)=>this.setState({cpEditName:e.target.value}),
+      cpEditLocation:S.cpEditLocation,onCpEditLocation:(e)=>this.setState({cpEditLocation:e.target.value}),
+      cpEditWebsite:S.cpEditWebsite,onCpEditWebsite:(e)=>this.setState({cpEditWebsite:e.target.value}),
+      cpEditAbout:S.cpEditAbout,onCpEditAbout:(e)=>this.setState({cpEditAbout:e.target.value}),
+      saveCompanyEdit:()=>this.saveCompanyEdit(),companyEditCta:S.companyEditSaving?'A guardar…':'Guardar alterações',
       // onboarding
       onbWelcome:onbStep==='welcome',onbHow:onbStep==='how',onbRole:onbStep==='role',onbTips:onbStep==='tips',onbNotif:onbStep==='notif',
       onbCanSkip:onbStep!=='role',onbCtaStyle,howSlide,howDots,howKey:'how'+howIndex,onbSteps,
