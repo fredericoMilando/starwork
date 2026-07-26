@@ -52,7 +52,7 @@
 </style>
 </helmet>
 
-<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:22px 16px 60px;gap:18px;background:radial-gradient(120% 70% at 50% -12%,#DCE6F2 0%,#E9ECF1 46%,#E5E8ED 100%)">
+<div style="min-height:100vh;display:flex;flex-direction:column;align-items:stretch;background:#FBFCFD">
 
   <sc-if value="{{ splashOn }}" hint-placeholder-val="{{ false }}">
     <div style="position:fixed;inset:0;z-index:200;background:radial-gradient(120% 90% at 50% 0%,#155CA3 0%,#0B3A6E 56%,#082B54 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px">
@@ -2368,9 +2368,10 @@ class Component extends DCLogic {
       onAccept:()=>this.setApplicationStatus(c.id,'accepted'), onReject:()=>this.setApplicationStatus(c.id,'rejected')}));
     const screenFilters=[];
 
-    // app shell (fixed desktop-width card; the phone/tablet/desktop switcher
-    // was design-tool preview chrome and has been removed for real users)
-    const shellStyle=`position:relative;width:100%;max-width:1040px;min-height:720px;background:#FBFCFD;border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px rgba(9,42,74,.06),0 34px 70px -26px rgba(9,42,74,.34),0 6px 16px rgba(9,42,74,.06)`;
+    // app shell — used to be a centered, rounded "device mockup" card
+    // (device switcher chrome, now removed); real users just get the
+    // screens filling the page, no floating box.
+    const shellStyle=`position:relative;width:100%;min-height:100vh;background:#FBFCFD`;
 
     // ---- GPS tracking ----
     const tSt=S.trackStatus, tp=S.trackProgress, tt=tp/100;
