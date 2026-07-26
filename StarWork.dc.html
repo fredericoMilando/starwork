@@ -619,6 +619,7 @@
                 <div style="flex:1;min-width:160px"><div style="font:700 15px 'Inter',sans-serif;color:#1F2937">{{ a.title }}</div><div style="font:400 13px 'Inter',sans-serif;color:#6B7280;margin-top:2px">{{ a.company }} · candidataste-te {{ a.applied }}</div></div>
                 <span style="border-radius:20px;padding:6px 12px;font:600 12px 'Inter',sans-serif;background:{{ a.statusBg }};color:{{ a.statusColor }}">{{ a.statusLabel }}</span>
                 <sc-if value="{{ a.canMessage }}"><button onClick="{{ a.onMessage }}" style="height:36px;padding:0 14px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:8px;font:600 12px 'Inter',sans-serif;cursor:pointer">Mensagem</button></sc-if>
+                <sc-if value="{{ a.canReview }}"><button onClick="{{ a.onReview }}" style="height:36px;padding:0 14px;background:#fff;color:#D9821F;border:1.5px solid #E5E7EB;border-radius:8px;font:600 12px 'Inter',sans-serif;cursor:pointer">Avaliar empresa</button></sc-if>
               </div>
             </sc-for>
           </div>
@@ -661,6 +662,7 @@
               <span style="display:inline-flex;align-items:center;gap:6px;background:#F3F4F6;color:#6B7280;border-radius:20px;padding:6px 12px;font:600 12px 'Inter',sans-serif">Membro desde {{ profileMemberSince }}</span>
             </div>
             <div style="display:flex;gap:10px">
+              <button onClick="{{ openMyReviews }}" style="height:44px;padding:0 18px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:10px;font:600 14px 'Inter',sans-serif;cursor:pointer" style-hover="border-color:#0E4C92">Avaliações</button>
               <button onClick="{{ openEdit }}" style="height:44px;padding:0 18px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:10px;transition:border-color .2s ease,background .2s ease,transform .18s ease,box-shadow .2s ease;font:600 14px 'Inter',sans-serif;cursor:pointer" style-hover="border-color:#0E4C92">Editar perfil</button>
             </div>
           </div>
@@ -802,7 +804,10 @@
               <h1 style="margin:0;font:800 26px 'Inter',sans-serif;color:#1F2937">{{ cpName }}</h1>
               <p style="margin:5px 0 0;font:500 14px 'Inter',sans-serif;color:#6B7280">{{ cpLocation }}</p>
             </div>
-            <button onClick="{{ openCompanyEdit }}" style="height:44px;padding:0 18px;background:#fff;color:#D9821F;border:1.5px solid #E5E7EB;border-radius:10px;font:600 14px 'Inter',sans-serif;cursor:pointer" style-hover="border-color:#D9821F">Editar</button>
+            <div style="display:flex;gap:10px;flex:none">
+              <button onClick="{{ openCompanyReviews }}" style="height:44px;padding:0 18px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:10px;font:600 14px 'Inter',sans-serif;cursor:pointer" style-hover="border-color:#0E4C92">Avaliações</button>
+              <button onClick="{{ openCompanyEdit }}" style="height:44px;padding:0 18px;background:#fff;color:#D9821F;border:1.5px solid #E5E7EB;border-radius:10px;font:600 14px 'Inter',sans-serif;cursor:pointer" style-hover="border-color:#D9821F">Editar</button>
+            </div>
           </div>
           <sc-if value="{{ cpWebsite }}"><a href="{{ cpWebsiteHref }}" style="display:inline-block;margin-bottom:16px;font:600 13px 'Inter',sans-serif;color:#0E4C92">{{ cpWebsite }}</a></sc-if>
           <sc-if value="{{ cpAbout }}"><p style="margin:0;font:400 15px/1.6 'Inter',sans-serif;color:#4B5563">{{ cpAbout }}</p></sc-if>
@@ -856,6 +861,7 @@
                 <button onClick="{{ acceptCand }}" style="flex:1;height:48px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:10px;font:700 14px 'Inter',sans-serif;cursor:pointer" style-hover="border-color:#0E4C92">Aceitar</button>
                 <button onClick="{{ interviewCand }}" style="flex:1;height:48px;background:#D9821F;color:#fff;border:none;border-radius:10px;font:700 15px 'Inter',sans-serif;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,background .2s ease;box-shadow:0 12px 24px -13px rgba(217,130,31,.9)" style-hover="background:#BB6A12">Entrevistar</button>
               </div>
+              <sc-if value="{{ candCanReview }}"><button onClick="{{ reviewCand }}" style="width:100%;height:44px;margin-top:10px;background:#fff;color:#D9821F;border:1.5px solid #E5E7EB;border-radius:10px;font:700 13px 'Inter',sans-serif;cursor:pointer">Avaliar candidato</button></sc-if>
             </div>
             <div style="text-align:center;margin-top:14px;font:400 13px 'JetBrains Mono',monospace;color:#9CA3AF">{{ candCounter }}</div>
           </div>
@@ -870,7 +876,7 @@
                   <div style="display:flex;align-items:center;gap:10px;min-width:0"><span style="width:34px;height:34px;flex:none;border-radius:999px;background:{{ c.color }};color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px 'Inter',sans-serif">{{ c.initials }}</span><span style="font:600 14px 'Inter',sans-serif;color:#1F2937;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ c.name }}</span></div>
                   <div style="font:400 13px 'Inter',sans-serif;color:#4B5563">{{ c.applied }}</div>
                   <div style="font:600 12px 'Inter',sans-serif;color:{{ c.statusColor }}">{{ c.statusLabel }}</div>
-                  <div class="sw-table-actions" style="text-align:right;display:flex;gap:6px;justify-content:flex-end"><button onClick="{{ c.onReject }}" style="height:34px;padding:0 12px;background:#fff;color:#DC2626;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer">✕</button><button onClick="{{ c.onMessage }}" style="height:34px;padding:0 12px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer" title="Mensagem">✉</button><button onClick="{{ c.onAccept }}" style="height:34px;padding:0 14px;background:#D9821F;color:#fff;border:none;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer;transition:transform .18s ease,box-shadow .22s ease,background .2s ease" style-hover="background:#BB6A12">Aceitar</button></div>
+                  <div class="sw-table-actions" style="text-align:right;display:flex;gap:6px;justify-content:flex-end"><button onClick="{{ c.onReject }}" style="height:34px;padding:0 12px;background:#fff;color:#DC2626;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer">✕</button><button onClick="{{ c.onMessage }}" style="height:34px;padding:0 12px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer" title="Mensagem">✉</button><sc-if value="{{ c.canReview }}"><button onClick="{{ c.onReview }}" style="height:34px;padding:0 12px;background:#fff;color:#D9821F;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer" title="Avaliar">★</button></sc-if><button onClick="{{ c.onAccept }}" style="height:34px;padding:0 14px;background:#D9821F;color:#fff;border:none;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer;transition:transform .18s ease,box-shadow .22s ease,background .2s ease" style-hover="background:#BB6A12">Aceitar</button></div>
                 </div>
               </sc-for>
             </div>
@@ -1240,7 +1246,7 @@
       <div style="min-height:720px;animation:screenIn .5s cubic-bezier(.22,1,.36,1) both">
         <div style="display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid #EEF1F5;background:#fff">
           <button onClick="{{ cancelRate }}" style="width:36px;height:36px;flex:none;border:none;border-radius:10px;background:#F3F4F6;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#E5E7EB"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button>
-          <span style="font:700 16px 'Inter',sans-serif;color:#1F2937">Avaliar João Silva</span>
+          <span style="font:700 16px 'Inter',sans-serif;color:#1F2937">Avaliar {{ rateTargetName }}</span>
         </div>
 
         <sc-if value="{{ formVisible }}">
@@ -1256,38 +1262,14 @@
             </div>
 
             <div style="height:1px;background:#EEF1F5;margin:24px 0"></div>
-            <div style="font:800 16px 'Inter',sans-serif;color:#1F2937;margin-bottom:6px">Avaliação detalhada</div>
-            <sc-for list="{{ critList }}" as="c" hint-placeholder-count="4">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #F4F6F9">
-                <span style="font:600 14px 'Inter',sans-serif;color:#374151">{{ c.label }}</span>
-                <div style="display:flex;gap:3px">
-                  <sc-for list="{{ c.stars }}" as="s" hint-placeholder-count="5"><button onClick="{{ s.onClick }}" style="background:none;border:none;cursor:pointer;padding:1px;line-height:0"><svg width="23" height="23" viewBox="0 0 24 24" fill="{{ s.fill }}"><path d="M12 2.6l2.6 5.9 6.4.6-4.85 4.25 1.45 6.25L12 17.9 6.35 19.6l1.45-6.25L3 9.1l6.4-.6z"></path></svg></button></sc-for>
-                </div>
-              </div>
-            </sc-for>
-
-            <div style="height:1px;background:#EEF1F5;margin:24px 0"></div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><span style="font:800 16px 'Inter',sans-serif;color:#1F2937">Comentário <span style="font-weight:400;color:#9CA3AF;font-size:13px">· opcional</span></span><span style="font:600 12px 'JetBrains Mono',monospace;color:{{ commentColor }}">{{ commentLen }}/500</span></div>
             <textarea value="{{ rateComment }}" onInput="{{ onRateComment }}" rows="4" placeholder="Conta como correu o trabalho…" style="width:100%;padding:12px 14px;border:1.5px solid #E5E7EB;border-radius:12px;font:400 14px/1.5 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#0E4C92;box-shadow:0 0 0 3px rgba(14,76,146,.15)"></textarea>
 
-            <div style="height:1px;background:#EEF1F5;margin:24px 0"></div>
-            <div style="font:800 16px 'Inter',sans-serif;color:#1F2937;margin-bottom:3px">Fotos do trabalho</div>
-            <div style="font:400 13px 'Inter',sans-serif;color:#9CA3AF;margin-bottom:12px">Mostra o antes e o depois</div>
-            <div style="display:flex;flex-wrap:wrap;gap:10px">
-              <sc-for list="{{ ratePhotos }}" as="p" hint-placeholder-count="0"><div style="width:84px;height:84px;border-radius:12px;overflow:hidden;background:#EEF1F5;animation:popIn .3s ease both">{{ p.el }}</div></sc-for>
-              <label style="width:84px;height:84px;border:1.5px dashed #C6D2DE;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;color:#0E4C92;background:#F4F9FE;transition:border-color .2s ease" style-hover="border-color:#0E4C92"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg><span style="font:600 10px 'Inter',sans-serif">Adicionar</span><input type="file" accept="image/*" onChange="{{ onRatePhoto }}" style="display:none"></label>
-            </div>
-
-            <div style="height:1px;background:#EEF1F5;margin:24px 0"></div>
-            <div style="font:800 16px 'Inter',sans-serif;color:#1F2937;margin-bottom:12px">Recomendarias o João?</div>
-            <div style="display:flex;gap:10px">
-              <button onClick="{{ setRecYes }}" style="{{ recYesStyle }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11"></path><path d="M15 5.88 14 10h5.83a2 2 0 0 1 2 2.4l-1.4 7a2 2 0 0 1-2 1.6H5V10l4-8a2 2 0 0 1 2.6 2.4z"></path></svg>Sim, recomendo</button>
-              <button onClick="{{ setRecNo }}" style="{{ recNoStyle }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V3"></path><path d="M9 18.12 10 14H4.17a2 2 0 0 1-2-2.4l1.4-7a2 2 0 0 1 2-1.6H19v11l-4 8a2 2 0 0 1-2.6-2.4z"></path></svg>Não</button>
-            </div>
+            <sc-if value="{{ rateError }}"><p style="margin:14px 0 0;font:500 13px 'Inter',sans-serif;color:#DC2626">{{ rateError }}</p></sc-if>
 
             <div style="display:flex;gap:12px;margin-top:28px">
               <button onClick="{{ cancelRate }}" style="flex:1;height:52px;border:1.5px solid #E5E7EB;border-radius:12px;background:#fff;color:#374151;font:700 15px 'Inter',sans-serif;cursor:pointer;transition:border-color .2s ease" style-hover="border-color:#0E4C92">Cancelar</button>
-              <button onClick="{{ submitRate }}" style="flex:1.6;height:52px;border:none;border-radius:12px;background:#D9821F;color:#fff;font:700 16px 'Inter',sans-serif;cursor:pointer;box-shadow:0 12px 24px -13px rgba(217,130,31,.9);transition:transform .15s ease" style-hover="transform:translateY(-1px)">Submeter avaliação</button>
+              <button onClick="{{ submitRate }}" style="flex:1.6;height:52px;border:none;border-radius:12px;background:#D9821F;color:#fff;font:700 16px 'Inter',sans-serif;cursor:pointer;box-shadow:0 12px 24px -13px rgba(217,130,31,.9);transition:transform .15s ease" style-hover="transform:translateY(-1px)">{{ submitRateLabel }}</button>
             </div>
           </div>
         </sc-if>
@@ -1297,9 +1279,6 @@
             <div style="width:96px;height:96px;border-radius:999px;background:#E7F7F0;display:flex;align-items:center;justify-content:center;animation:scaleBounce .6s cubic-bezier(.22,1,.36,1) both"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:30;stroke-dashoffset:30;animation:dash .6s .25s ease forwards"><path d="M20 6 9 17l-5-5"></path></svg></div>
             <h2 style="margin:22px 0 0;font:800 24px 'Inter',sans-serif;color:#1F2937;animation:fadeUp .5s .2s both">Avaliação enviada!</h2>
             <div style="display:flex;gap:4px;margin:16px 0 6px;animation:fadeUp .5s .3s both"><sc-for list="{{ confStars }}" as="s" hint-placeholder-count="5"><svg width="30" height="30" viewBox="0 0 24 24" fill="{{ s.fill }}"><path d="M12 2.6l2.6 5.9 6.4.6-4.85 4.25 1.45 6.25L12 17.9 6.35 19.6l1.45-6.25L3 9.1l6.4-.6z"></path></svg></sc-for></div>
-            <div style="font:800 17px 'Inter',sans-serif;color:{{ confColor }};animation:fadeUp .5s .35s both">{{ confLabel }}</div>
-            <p style="margin:14px 0 0;font:400 15px/1.55 'Inter',sans-serif;color:#4B5563;animation:fadeUp .5s .4s both">&ldquo;{{ confComment }}&rdquo;</p>
-            <p style="margin:18px 0 0;font:400 14px/1.5 'Inter',sans-serif;color:#9CA3AF;animation:fadeUp .5s .45s both">O João vai receber a tua avaliação e pode responder com um comentário público.</p>
             <button onClick="{{ backHome }}" style="width:100%;max-width:300px;height:52px;margin-top:26px;border:none;border-radius:13px;background:#0E4C92;color:#fff;font:700 16px 'Inter',sans-serif;cursor:pointer;box-shadow:0 12px 24px -13px rgba(14,76,146,.9);animation:fadeUp .5s .5s both">Voltar ao início</button>
           </div>
         </sc-if>
@@ -1310,29 +1289,32 @@
     <sc-if value="{{ isReviews }}">
       <div style="min-height:720px;padding:26px 22px 40px;animation:screenIn .5s cubic-bezier(.22,1,.36,1) both">
         <div style="max-width:600px;margin:0 auto">
-          <h1 style="margin:0 0 18px;font:800 24px 'Inter',sans-serif;color:#1F2937;letter-spacing:-.4px">Avaliações</h1>
-          <div style="display:flex;gap:22px;align-items:center;background:#fff;border:1px solid #EAEDF2;border-radius:18px;padding:20px 22px;box-shadow:0 1px 2px rgba(9,42,74,.05)">
-            <div style="text-align:center;flex:none">
-              <div style="font:800 40px 'Inter',sans-serif;color:#1F2937;line-height:1">{{ revAvg }}</div>
-              <div style="display:flex;gap:2px;justify-content:center;margin:6px 0 4px"><svg width="15" height="15" viewBox="0 0 24 24" fill="#10B981"><path d="M12 2.6l2.6 5.9 6.4.6-4.85 4.25 1.45 6.25L12 17.9 6.35 19.6l1.45-6.25L3 9.1l6.4-.6z"></path></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10B981"><path d="M12 2.6l2.6 5.9 6.4.6-4.85 4.25 1.45 6.25L12 17.9 6.35 19.6l1.45-6.25L3 9.1l6.4-.6z"></path></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10B981"><path d="M12 2.6l2.6 5.9 6.4.6-4.85 4.25 1.45 6.25L12 17.9 6.35 19.6l1.45-6.25L3 9.1l6.4-.6z"></path></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10B981"><path d="M12 2.6l2.6 5.9 6.4.6-4.85 4.25 1.45 6.25L12 17.9 6.35 19.6l1.45-6.25L3 9.1l6.4-.6z"></path></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2.6l2.6 5.9 6.4.6-4.85 4.25 1.45 6.25L12 17.9 6.35 19.6l1.45-6.25L3 9.1l6.4-.6z"></path></svg></div>
-              <div style="font:500 12px 'Inter',sans-serif;color:#9CA3AF">{{ revTotal }} avaliações</div>
+          <h1 style="margin:0 0 4px;font:800 24px 'Inter',sans-serif;color:#1F2937;letter-spacing:-.4px">Avaliações</h1>
+          <p style="margin:0 0 18px;font:500 14px 'Inter',sans-serif;color:#6B7280">{{ reviewsForName }}</p>
+          <sc-if value="{{ reviewsLoading }}"><p style="text-align:center;color:#9CA3AF;font:500 14px 'Inter',sans-serif;margin-top:40px">A carregar…</p></sc-if>
+          <sc-if value="{{ reviewsEmpty }}"><p style="text-align:center;color:#9CA3AF;font:500 14px 'Inter',sans-serif;margin-top:40px">Ainda sem avaliações.</p></sc-if>
+          <sc-if value="{{ reviewsHasData }}">
+            <div style="display:flex;gap:22px;align-items:center;background:#fff;border:1px solid #EAEDF2;border-radius:18px;padding:20px 22px;box-shadow:0 1px 2px rgba(9,42,74,.05)">
+              <div style="text-align:center;flex:none">
+                <div style="font:800 40px 'Inter',sans-serif;color:#1F2937;line-height:1">{{ revAvg }}</div>
+                <div style="font:500 12px 'Inter',sans-serif;color:#9CA3AF;margin-top:6px">{{ revTotal }}</div>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+                <sc-for list="{{ dist }}" as="d" hint-placeholder-count="5">
+                  <div style="display:flex;align-items:center;gap:9px">
+                    <span style="font:700 12px 'Inter',sans-serif;color:#6B7280;width:10px">{{ d.star }}</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2.6l2.6 5.9 6.4.6-4.85 4.25 1.45 6.25L12 17.9 6.35 19.6l1.45-6.25L3 9.1l6.4-.6z"></path></svg>
+                    <div style="flex:1;height:8px;background:#EEF1F5;border-radius:99px;overflow:hidden"><div style="{{ d.barStyle }}"></div></div>
+                    <span style="font:600 11px 'Inter',sans-serif;color:#9CA3AF;width:26px;text-align:right">{{ d.count }}</span>
+                  </div>
+                </sc-for>
+              </div>
             </div>
-            <div style="flex:1;display:flex;flex-direction:column;gap:6px">
-              <sc-for list="{{ dist }}" as="d" hint-placeholder-count="5">
-                <div style="display:flex;align-items:center;gap:9px">
-                  <span style="font:700 12px 'Inter',sans-serif;color:#6B7280;width:10px">{{ d.star }}</span>
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2.6l2.6 5.9 6.4.6-4.85 4.25 1.45 6.25L12 17.9 6.35 19.6l1.45-6.25L3 9.1l6.4-.6z"></path></svg>
-                  <div style="flex:1;height:8px;background:#EEF1F5;border-radius:99px;overflow:hidden"><div style="{{ d.barStyle }}"></div></div>
-                  <span style="font:600 11px 'Inter',sans-serif;color:#9CA3AF;width:56px;text-align:right">{{ d.pct }} ({{ d.count }})</span>
-                </div>
-              </sc-for>
-            </div>
-          </div>
+          </sc-if>
 
-          <div style="font:700 13px 'Inter',sans-serif;color:#9CA3AF;letter-spacing:.05em;margin:24px 4px 12px">AVALIAÇÕES RECENTES</div>
-          <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:20px">
             <sc-for list="{{ reviewsView }}" as="r" hint-placeholder-count="3">
-              <div style="background:#fff;border:1px solid #EAEDF2;border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(9,42,74,.05);transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-2px);box-shadow:0 16px 30px -20px rgba(9,42,74,.4)">
+              <div style="background:#fff;border:1px solid #EAEDF2;border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(9,42,74,.05)">
                 <div style="display:flex;gap:12px;align-items:center">
                   <div style="{{ r.avatarStyle }}">{{ r.initials }}</div>
                   <div style="flex:1;min-width:0">
@@ -1340,87 +1322,9 @@
                     <div style="font:600 12px 'Inter',sans-serif;color:#9CA3AF">{{ r.author }} · {{ r.when }}</div>
                   </div>
                 </div>
-                <div style="margin-top:10px;font:800 15px 'Inter',sans-serif;color:#1F2937">{{ r.title }}</div>
-                <p style="margin:4px 0 0;font:400 14px/1.55 'Inter',sans-serif;color:#4B5563;text-wrap:pretty">{{ r.text }}</p>
-                <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:11px">
-                  <sc-for list="{{ r.crit }}" as="cr" hint-placeholder-count="3">
-                    <div style="display:flex;align-items:center;gap:6px"><span style="font:500 12px 'Inter',sans-serif;color:#6B7280">{{ cr.label }}</span><span style="display:flex;gap:1px"><sc-for list="{{ cr.stars }}" as="s" hint-placeholder-count="5"><svg width="12" height="12" viewBox="0 0 24 24" fill="{{ s.fill }}"><path d="M12 2.6l2.6 5.9 6.4.6-4.85 4.25 1.45 6.25L12 17.9 6.35 19.6l1.45-6.25L3 9.1l6.4-.6z"></path></svg></sc-for></span></div>
-                  </sc-for>
-                </div>
-                <div style="display:flex;gap:8px;margin-top:14px">
-                  <button onClick="{{ r.onLike }}" style="{{ r.likeStyle }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11"></path><path d="M15 5.88 14 10h5.83a2 2 0 0 1 2 2.4l-1.4 7a2 2 0 0 1-2 1.6H5V10l4-8a2 2 0 0 1 2.6 2.4z"></path></svg>{{ r.usefulLabel }}</button>
-                  <button onClick="{{ r.onReply }}" style="height:34px;padding:0 13px;border:1.5px solid #E5E7EB;border-radius:9px;background:#fff;color:#6B7280;font:600 12px 'Inter',sans-serif;cursor:pointer;transition:border-color .2s ease" style-hover="border-color:#0E4C92;color:#0E4C92">Responder</button>
-                  <sc-if value="{{ r.canDispute }}"><button onClick="{{ r.onDispute }}" style="height:34px;padding:0 13px;border:none;border-radius:9px;background:transparent;color:#B91C1C;font:600 12px 'Inter',sans-serif;cursor:pointer;margin-left:auto">Contestar</button></sc-if>
-                </div>
-                <sc-if value="{{ r.hasReply }}">
-                  <div style="margin-top:12px;background:#F5F8FB;border-radius:12px;border-left:3px solid #0E4C92;padding:12px 14px">
-                    <div style="font:700 12px 'Inter',sans-serif;color:#0E4C92">Resposta de {{ r.replyAuthor }} · {{ r.replyWhen }}</div>
-                    <p style="margin:4px 0 0;font:400 13px/1.5 'Inter',sans-serif;color:#4B5563;text-wrap:pretty">{{ r.replyText }}</p>
-                  </div>
-                </sc-if>
-                <sc-if value="{{ r.replying }}">
-                  <div style="margin-top:12px">
-                    <textarea value="{{ reviewReplyText }}" onInput="{{ onReplyText }}" rows="3" placeholder="Escreve uma resposta pública…" style="width:100%;padding:11px 13px;border:1.5px solid #E5E7EB;border-radius:11px;font:400 14px/1.5 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#0E4C92;box-shadow:0 0 0 3px rgba(14,76,146,.15)"></textarea>
-                    <div style="display:flex;gap:8px;margin-top:8px;justify-content:flex-end">
-                      <button onClick="{{ cancelReply }}" style="height:38px;padding:0 15px;border:1.5px solid #E5E7EB;border-radius:9px;background:#fff;color:#374151;font:700 13px 'Inter',sans-serif;cursor:pointer">Cancelar</button>
-                      <button onClick="{{ sendReply }}" style="height:38px;padding:0 18px;border:none;border-radius:9px;background:#0E4C92;color:#fff;font:700 13px 'Inter',sans-serif;cursor:pointer;box-shadow:0 10px 20px -12px rgba(14,76,146,.9)">Enviar resposta</button>
-                    </div>
-                  </div>
-                </sc-if>
+                <sc-if value="{{ r.hasComment }}"><p style="margin:10px 0 0;font:400 14px/1.55 'Inter',sans-serif;color:#4B5563;text-wrap:pretty">{{ r.text }}</p></sc-if>
               </div>
             </sc-for>
-          </div>
-          <button onClick="{{ loadMore }}" style="width:100%;height:48px;margin-top:16px;border:1.5px solid #E5E7EB;border-radius:12px;background:#fff;color:#374151;font:700 14px 'Inter',sans-serif;cursor:pointer;transition:border-color .2s ease" style-hover="border-color:#0E4C92">Carregar mais</button>
-        </div>
-      </div>
-    </sc-if>
-
-    <!-- ================= RATING REQUEST MODAL ================= -->
-    <sc-if value="{{ rateReqOpen }}">
-      <div onClick="{{ closeRateReq }}" style="position:absolute;inset:0;z-index:70;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeUp .2s ease both">
-        <div onClick="{{ stopProp }}" style="width:100%;max-width:420px;background:#fff;border-radius:22px;padding:26px 24px;text-align:center;box-shadow:0 30px 60px -24px rgba(9,42,74,.5);animation:popIn .3s cubic-bezier(.22,1,.36,1) both">
-          <div style="font:800 22px 'Inter',sans-serif;color:#1F2937">Como correu?</div>
-          <div style="margin:6px 0 2px;font:500 14px 'Inter',sans-serif;color:#6B7280">Reparação de hoje · Casa da Sra. Maria</div>
-          <div style="display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#F5F8FB;border-radius:999px;padding:6px 14px 6px 6px">
-            <div style="width:32px;height:32px;border-radius:999px;background:#0E4C92;color:#fff;display:flex;align-items:center;justify-content:center;font:800 12px 'Inter',sans-serif">JS</div>
-            <span style="font:700 13px 'Inter',sans-serif;color:#374151">João Silva · Técnico</span>
-          </div>
-          <div style="display:flex;justify-content:center;gap:5px;margin:20px 0 8px">
-            <sc-for list="{{ overallStars }}" as="s" hint-placeholder-count="5">
-              <button onClick="{{ s.onClick }}" onMouseEnter="{{ s.onEnter }}" onMouseLeave="{{ s.onLeave }}" style="background:none;border:none;cursor:pointer;padding:2px;line-height:0;transition:transform .12s ease" style-hover="transform:scale(1.14)"><svg width="40" height="40" viewBox="0 0 24 24" fill="{{ s.fill }}"><path d="M12 2.6l2.6 5.9 6.4.6-4.85 4.25 1.45 6.25L12 17.9 6.35 19.6l1.45-6.25L3 9.1l6.4-.6z"></path></svg></button>
-            </sc-for>
-          </div>
-          <div style="font:800 15px 'Inter',sans-serif;color:{{ overallColor }};min-height:20px">{{ overallText }}</div>
-          <div style="display:flex;flex-direction:column;gap:10px;margin-top:20px">
-            <button onClick="{{ rateNow }}" style="width:100%;height:50px;border:none;border-radius:12px;background:#D9821F;color:#fff;font:700 15px 'Inter',sans-serif;cursor:pointer;box-shadow:0 12px 24px -13px rgba(217,130,31,.9)">Avaliar agora</button>
-            <button onClick="{{ rateLater }}" style="width:100%;height:46px;border:none;border-radius:12px;background:transparent;color:#6B7280;font:700 14px 'Inter',sans-serif;cursor:pointer" style-hover="color:#1F2937">Deixar para depois</button>
-          </div>
-        </div>
-      </div>
-    </sc-if>
-
-    <!-- ================= DISPUTE MODAL ================= -->
-    <sc-if value="{{ disputeOpen }}">
-      <div onClick="{{ closeDispute }}" style="position:absolute;inset:0;z-index:70;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeUp .2s ease both">
-        <div onClick="{{ stopProp }}" style="width:100%;max-width:480px;background:#fff;border-radius:20px;padding:24px;box-shadow:0 30px 60px -24px rgba(9,42,74,.5);animation:popIn .3s cubic-bezier(.22,1,.36,1) both;max-height:86%;overflow-y:auto" class="sw-scroll">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-            <span style="font:800 20px 'Inter',sans-serif;color:#1F2937">Contestar avaliação</span>
-            <button onClick="{{ closeDispute }}" style="width:32px;height:32px;border:none;border-radius:9px;background:#F3F4F6;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#E5E7EB"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
-          </div>
-          <div style="background:#F9FAFB;border:1px solid #EEF1F5;border-radius:14px;padding:14px 16px">
-            <div style="display:flex;gap:11px;align-items:center">
-              <div style="{{ disputeReview.avatarStyle }}">{{ disputeReview.initials }}</div>
-              <div><div style="display:flex;gap:2px"><sc-for list="{{ disputeReview.stars }}" as="s" hint-placeholder-count="5"><svg width="14" height="14" viewBox="0 0 24 24" fill="{{ s.fill }}"><path d="M12 2.6l2.6 5.9 6.4.6-4.85 4.25 1.45 6.25L12 17.9 6.35 19.6l1.45-6.25L3 9.1l6.4-.6z"></path></svg></sc-for></div><div style="margin-top:2px;font:600 12px 'Inter',sans-serif;color:#9CA3AF">{{ disputeReview.author }} · {{ disputeReview.when }}</div></div>
-            </div>
-            <p style="margin:9px 0 0;font:400 13px/1.5 'Inter',sans-serif;color:#4B5563">&ldquo;{{ disputeReview.text }}&rdquo;</p>
-          </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;margin:18px 0 8px"><span style="font:700 14px 'Inter',sans-serif;color:#1F2937">Explica porque discordas</span><span style="font:600 12px 'JetBrains Mono',monospace;color:#9CA3AF">{{ disputeLen }}/500</span></div>
-          <textarea value="{{ disputeText }}" onInput="{{ onDisputeText }}" rows="4" placeholder="Porque achas que esta avaliação é injusta? Explica a tua perspetiva. Será revista pela nossa equipa. (mín. 50 caracteres)" style="width:100%;padding:12px 14px;border:1.5px solid #E5E7EB;border-radius:12px;font:400 14px/1.5 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#0E4C92;box-shadow:0 0 0 3px rgba(14,76,146,.15)"></textarea>
-          <button onClick="{{ attachDispute }}" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;margin-top:12px;border:1.5px dashed #C6D2DE;border-radius:11px;background:#F4F9FE;color:#0E4C92;font:700 13px 'Inter',sans-serif;cursor:pointer;transition:border-color .2s ease" style-hover="border-color:#0E4C92"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.05 12.25 20.2a5 5 0 0 1-7.07-7.07l9.19-9.19a3.33 3.33 0 0 1 4.71 4.71l-9.2 9.19a1.67 1.67 0 0 1-2.36-2.36l8.49-8.48"></path></svg>Anexar evidência (opcional)</button>
-          <div style="margin-top:14px;font:500 12px 'Inter',sans-serif;color:#9CA3AF;text-align:center">Apenas 1 disputa por avaliação</div>
-          <div style="display:flex;gap:10px;margin-top:14px">
-            <button onClick="{{ closeDispute }}" style="flex:1;height:50px;border:1.5px solid #E5E7EB;border-radius:12px;background:#fff;color:#374151;font:700 15px 'Inter',sans-serif;cursor:pointer;transition:border-color .2s ease" style-hover="border-color:#0E4C92">Cancelar</button>
-            <button onClick="{{ submitDispute }}" style="{{ disputeBtnStyle }}">Submeter disputa</button>
           </div>
         </div>
       </div>
@@ -2057,8 +1961,9 @@ class Component extends DCLogic {
       myApplicationsData:null, applicationsLoading:true,
       savedJobsData:null, savedLoading:true, savedJobIds:{},
       statApplications:0, statSaved:0,
-      rateOverall:0, rateHover:0, rateCrit:{com:0,pont:0,qual:0,prof:0}, rateComment:'', rateRecommend:null, ratePhotos:[], rateSubmitted:false, rateReqOpen:false,
-      reviewLiked:{}, reviewReplies:{}, reviewReplyFor:null, reviewReplyText:'', disputeOpen:false, disputeFor:null, disputeText:'',
+      rateOverall:0, rateHover:0, rateComment:'', rateSubmitted:false, rateSaving:false, rateError:null,
+      rateTargetAppId:null, rateTargetRevieweeId:null, rateTargetName:'', myReviewedAppIds:new Set(),
+      reviewsForId:null, reviewsForName:'', reviewsData:[], reviewsLoading:true,
       analyticsTab:'overview',
       settingsView:'home', deleteOpen:false, deleteReason:'', deleteSaving:false,
       notifPrefs:{push:true,jobs:true,resp:true,msgs:true,cands:true,email:true,news:true,sms:false,smsUrgent:false},
@@ -2112,11 +2017,15 @@ class Component extends DCLogic {
   async loadMyApplications(){
     if(!this.state.session) return;
     this.setState({applicationsLoading:true});
+    const myId=this.state.session.user.id;
     const { data } = await sb.from('applications')
-      .select('id, status, created_at, job_id, jobs(id, title, companies(id, name))')
-      .eq('candidate_id', this.state.session.user.id)
+      .select('id, status, created_at, job_id, jobs(id, title, companies(id, name, owner_id))')
+      .eq('candidate_id', myId)
       .order('created_at', {ascending:false});
-    this.setState({ myApplicationsData:data||[], applicationsLoading:false });
+    const appIds=(data||[]).map(a=>a.id);
+    const { data:myReviews } = appIds.length ? await sb.from('reviews').select('application_id').eq('reviewer_id', myId).in('application_id', appIds) : {data:[]};
+    const reviewedSet=new Set((myReviews||[]).map(r=>r.application_id));
+    this.setState({ myApplicationsData:data||[], applicationsLoading:false, myReviewedAppIds:reviewedSet });
   }
   async loadSavedJobs(){
     if(!this.state.session) return;
@@ -2288,11 +2197,14 @@ class Component extends DCLogic {
     const candidateIds=[...new Set((apps||[]).map(a=>a.candidate_id))];
     const { data:profiles } = candidateIds.length ? await sb.from('public_profiles').select('id,full_name').in('id',candidateIds) : {data:[]};
     const nameById = new Map((profiles||[]).map(p=>[p.id,p.full_name]));
+    const appIds=(apps||[]).map(a=>a.id);
+    const { data:myReviews } = appIds.length ? await sb.from('reviews').select('application_id').eq('reviewer_id', this.state.session.user.id).in('application_id', appIds) : {data:[]};
+    const reviewedSet=new Set((myReviews||[]).map(r=>r.application_id));
     const applicants = (apps||[]).map(a=>({
       id:a.id, candidate_id:a.candidate_id, name:nameById.get(a.candidate_id)||'Candidato', initials:(nameById.get(a.candidate_id)||'??').slice(0,2).toUpperCase(),
       color:colorForName(nameById.get(a.candidate_id)||''), status:a.status, applied:relativeTimePt(a.created_at)
     }));
-    this.setState({screeningApplicants:applicants, screeningJobTitle:job?.title||'', screeningLoading:false, screeningJobId:jobId});
+    this.setState({screeningApplicants:applicants, screeningJobTitle:job?.title||'', screeningLoading:false, screeningJobId:jobId, myReviewedAppIds:reviewedSet});
   }
   async setApplicationStatus(appId, status){
     this.setState({screeningBusyId:appId});
@@ -2351,7 +2263,6 @@ class Component extends DCLogic {
   go(k){
     const st={screen:k,toast:this.state.toast};
     if(k==='verify')st.verifyStep=0;
-    if(k==='rating'&&!this.state.rateSubmitted)st.rateReqOpen=true;
     this.setState(st);
     if(k==='jobs')this.loadJobsData();
     if(k==='dashboard')this.loadCompanyAndDashboard();
@@ -2366,7 +2277,35 @@ class Component extends DCLogic {
   loadJobs(){ this.loadJobsData(); }
   showToast(m){ this.setState({toast:m}); clearTimeout(this._tt); this._tt=setTimeout(()=>this.setState({toast:null}),2600); }
   nowClock(){ const d=new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
-  resetRate(){ this.setState({rateOverall:0,rateHover:0,rateCrit:{com:0,pont:0,qual:0,prof:0},rateComment:'',rateRecommend:null,ratePhotos:[],rateSubmitted:false,rateReqOpen:false}); }
+  resetRate(){ this.setState({rateOverall:0,rateHover:0,rateComment:'',rateSubmitted:false,rateError:null}); }
+  openRateScreen(applicationId, revieweeId, revieweeName){
+    this.setState({screen:'rating', rateTargetAppId:applicationId, rateTargetRevieweeId:revieweeId, rateTargetName:revieweeName,
+      rateOverall:0, rateHover:0, rateComment:'', rateSubmitted:false, rateError:null});
+  }
+  async submitReview(){
+    if(!this.state.rateOverall){ this.showToast('Escolhe uma classificação'); return; }
+    this.setState({rateSaving:true, rateError:null});
+    const { error } = await sb.from('reviews').insert({
+      application_id:this.state.rateTargetAppId, reviewer_id:this.state.session.user.id,
+      reviewee_id:this.state.rateTargetRevieweeId, rating:this.state.rateOverall,
+      comment:(this.state.rateComment||'').trim()||null
+    });
+    this.setState({rateSaving:false});
+    if(error){
+      this.setState({rateError: error.code==='23505' ? 'Já avaliaste esta candidatura.' : 'Não foi possível enviar a avaliação.'});
+      return;
+    }
+    this.setState(s=>({rateSubmitted:true, myReviewedAppIds:new Set([...s.myReviewedAppIds, s.rateTargetAppId])}));
+  }
+  async loadReviewsFor(userId, name){
+    this.setState({screen:'reviews', reviewsForId:userId, reviewsForName:name, reviewsLoading:true});
+    const { data } = await sb.from('reviews').select('id,rating,comment,created_at,reviewer_id').eq('reviewee_id',userId).order('created_at',{ascending:false});
+    const reviewerIds=[...new Set((data||[]).map(r=>r.reviewer_id))];
+    const { data:profiles } = reviewerIds.length ? await sb.from('public_profiles').select('id,full_name').in('id',reviewerIds) : {data:[]};
+    const nameById=new Map((profiles||[]).map(p=>[p.id,p.full_name]));
+    const reviews=(data||[]).map(r=>({...r, reviewerName:nameById.get(r.reviewer_id)||'Utilizador'}));
+    this.setState({reviewsData:reviews, reviewsLoading:false});
+  }
   async toggleNotif(k){
     const next={...this.state.notifPrefs,[k]:!this.state.notifPrefs[k]};
     this.setState({notifPrefs:next});
@@ -2421,12 +2360,6 @@ class Component extends DCLogic {
     URL.revokeObjectURL(url);
     this.showToast('Ficheiro com os teus dados descarregado.');
   }
-  reviews(){ return [
-    {id:1,rating:5,title:'Trabalho excelente',author:'TechCorp Angola',initials:'TC',color:'#0E4C92',when:'há 2 dias',text:'João chegou no horário e o trabalho ficou impecável. Recomendo sem hesitar!',com:5,pont:5,qual:5,useful:12},
-    {id:2,rating:5,title:'Grande profissional',author:'Maria Silva',initials:'MS',color:'#BE123C',when:'há 1 semana',text:'Muito profissional e rápido. Vou voltar a trabalhar com ele de certeza.',com:5,pont:4,qual:5,useful:8},
-    {id:3,rating:4,title:'Bom, mas atrasado',author:'Carlos Neves',initials:'CN',color:'#0F766E',when:'há 2 semanas',text:'Bom trabalho, mas chegou 15 min atrasado. De resto, 5 estrelas.',com:4,pont:3,qual:5,useful:3,reply:{author:'João Silva',when:'ontem',text:'Obrigado pelo feedback, Carlos. Tens razão sobre o atraso — apanhei trânsito na hora de ponta. Vou organizar-me melhor da próxima vez!'}},
-    {id:4,rating:2,title:'Ficou aquém',author:'Cliente Anónimo',initials:'CA',color:'#6B7280',when:'há 3 dias',text:'O resultado ficou abaixo do que esperava e não recomendo.',com:2,pont:2,qual:1,useful:0}
-  ]; }
   async loadChats(){
     if(!this.state.session) return;
     this.setState({chatsLoading:true});
@@ -2593,7 +2526,9 @@ class Component extends DCLogic {
     const tableCandidates=(S.screeningApplicants||[]).map(c=>({...c,
       statusLabel:APP_STATUS_LABEL_MAP[c.status]||c.status, statusColor:APP_STATUS_COLOR_MAP[c.status]||'#6B7280',
       onAccept:()=>this.setApplicationStatus(c.id,'accepted'), onReject:()=>this.setApplicationStatus(c.id,'rejected'),
-      onMessage:()=>{ if(S.company&&c.candidate_id) this.startConversation(c.candidate_id, S.company.id, S.screeningJobId); }}));
+      onMessage:()=>{ if(S.company&&c.candidate_id) this.startConversation(c.candidate_id, S.company.id, S.screeningJobId); },
+      canReview: c.status==='accepted' && !(S.myReviewedAppIds&&S.myReviewedAppIds.has(c.id)),
+      onReview:()=>this.openRateScreen(c.id, c.candidate_id, c.name)}));
     const screenFilters=[];
 
     // app shell — used to be a centered, rounded "device mockup" card
@@ -2724,28 +2659,18 @@ class Component extends DCLogic {
     const rov=S.rateOverall||0, rhv=S.rateHover||0, rdisp=rhv||rov;
     const overallStars=[1,2,3,4,5].map(n=>({n,fill:n<=rdisp?(rhv?'#FCD34D':starColor[rov]):'#D8DEE7',
       onClick:()=>this.setState({rateOverall:n}),onEnter:()=>this.setState({rateHover:n}),onLeave:()=>this.setState({rateHover:0})}));
-    const rc=S.rateCrit||{};
-    const critList=[['com','Comunicação'],['pont','Pontualidade'],['qual','Qualidade do trabalho'],['prof','Profissionalismo']].map(([k,label])=>{ const v=rc[k]||0; return {key:k,label,
-      stars:[1,2,3,4,5].map(n=>({n,fill:n<=v?starColor[v]:'#D8DEE7',onClick:()=>this.setState({rateCrit:{...rc,[k]:n}})}))}; });
     const rcm=S.rateComment||'';
-    const ratePhotosView=(S.ratePhotos||[]).map((src,i)=>({i,el:React.createElement('img',{src,alt:'',style:{width:'100%',height:'100%',objectFit:'cover',display:'block'}})}));
     const confStars=[1,2,3,4,5].map(n=>({fill:n<=rov?starColor[rov]:'#E5E7EB'}));
-    const dist=[[5,75,95],[4,15,19],[3,8,10],[2,1,1],[1,1,2]].map(([star,pct,count])=>({star,pct:pct+'%',count,
-      barStyle:`width:${pct}%;height:100%;background:${starColor[star]};border-radius:99px;transition:width .6s cubic-bezier(.22,1,.36,1)`}));
-    const RL=S.reviewLiked||{}, RR=S.reviewReplies||{};
-    const reviewsView=this.reviews().map(r=>{ const liked=!!RL[r.id]; const reply=RR[r.id]||r.reply||null; const cnt=r.useful+(liked?1:0);
-      return {...r,
-        stars:[1,2,3,4,5].map(n=>({fill:n<=r.rating?starColor[r.rating]:'#E5E7EB'})),
-        crit:[['Comunicação',r.com],['Pontualidade',r.pont],['Qualidade',r.qual]].map(([lab,v])=>({label:lab,stars:[1,2,3,4,5].map(n=>({fill:n<=v?starColor[v]:'#E5E7EB'}))})),
-        avatarStyle:`width:40px;height:40px;flex:none;border-radius:999px;background:${r.color};color:#fff;display:flex;align-items:center;justify-content:center;font:800 14px 'Inter',sans-serif`,
-        liked,usefulLabel:cnt?('Útil · '+cnt):'Útil',
-        likeStyle:`display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:9px;cursor:pointer;font:600 12px 'Inter',sans-serif;border:1.5px solid ${liked?'#D9821F':'#E5E7EB'};background:${liked?'#FBEEDB':'#fff'};color:${liked?'#9C6410':'#6B7280'}`,
-        onLike:()=>{const m={...RL};m[r.id]=!m[r.id];this.setState({reviewLiked:m});},
-        hasReply:!!reply,replyAuthor:reply?reply.author:'',replyWhen:reply?reply.when:'',replyText:reply?reply.text:'',
-        replying:S.reviewReplyFor===r.id,onReply:()=>this.setState({reviewReplyFor:r.id,reviewReplyText:''}),
-        canDispute:r.rating<=3,onDispute:()=>this.setState({disputeOpen:true,disputeFor:r.id,disputeText:''})}; });
-    const dReview=this.reviews().find(r=>r.id===S.disputeFor)||this.reviews()[3];
-    const dtext=S.disputeText||'';
+    const reviewsData=S.reviewsData||[];
+    const revCount=reviewsData.length;
+    const revAvgNum=revCount?(reviewsData.reduce((sum,r)=>sum+r.rating,0)/revCount):0;
+    const dist=[5,4,3,2,1].map(star=>{ const count=reviewsData.filter(r=>r.rating===star).length; const pct=revCount?Math.round(count/revCount*100):0;
+      return {star,count,barStyle:`width:${pct}%;height:100%;background:${starColor[star]};border-radius:99px;transition:width .6s cubic-bezier(.22,1,.36,1)`}; });
+    const reviewsView=reviewsData.map(r=>({
+      stars:[1,2,3,4,5].map(n=>({fill:n<=r.rating?starColor[r.rating]:'#E5E7EB'})),
+      avatarStyle:`width:40px;height:40px;flex:none;border-radius:999px;background:${colorForName(r.reviewerName)};color:#fff;display:flex;align-items:center;justify-content:center;font:800 14px 'Inter',sans-serif`,
+      initials:(r.reviewerName||'?').slice(0,2).toUpperCase(), author:r.reviewerName, when:relativeTimePt(r.created_at),
+      hasComment:!!r.comment, text:r.comment||'' }));
     const home=S.role==='recruiter'?'dashboard':'jobs';
     // ---- Analytics ----
     const anTab=S.analyticsTab||'overview';
@@ -2857,31 +2782,17 @@ class Component extends DCLogic {
       sendBtnStyle:`width:46px;height:46px;flex:none;border:none;border-radius:13px;display:flex;align-items:center;justify-content:center;transition:transform .15s ease,background .2s ease;background:${canSend?'#D9821F':'#E5E7EB'};cursor:${canSend?'pointer':'not-allowed'};box-shadow:${canSend?'0 9px 18px -9px rgba(217,130,31,.95)':'none'}`,
       stopProp:(e)=>e.stopPropagation(),
       isRating:S.screen==='rating',isReviews:S.screen==='reviews',
-      rateReqOpen:S.rateReqOpen,closeRateReq:()=>this.setState({rateReqOpen:false}),rateNow:()=>this.setState({rateReqOpen:false}),
-      rateLater:()=>this.setState({rateReqOpen:false,screen:home}),
-      formVisible:!S.rateSubmitted,rateSubmitted:S.rateSubmitted,
+      formVisible:!S.rateSubmitted,rateSubmitted:S.rateSubmitted,rateTargetName:S.rateTargetName,rateError:S.rateError,
       overallStars,overallText:rdisp?starText[rdisp]:'Toca nas estrelas',overallColor:rdisp?starColor[rdisp]:'#9CA3AF',
-      critList,rateComment:rcm,onRateComment:(e)=>this.setState({rateComment:(e.target.value||'').slice(0,500)}),
+      rateComment:rcm,onRateComment:(e)=>this.setState({rateComment:(e.target.value||'').slice(0,500)}),
       commentLen:rcm.length,commentColor:rcm.length>400?'#D9821F':'#9CA3AF',
-      ratePhotos:ratePhotosView,onRatePhoto:(e)=>{const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>this.setState({ratePhotos:[...(S.ratePhotos||[]),rd.result]});rd.readAsDataURL(f);},
-      rateRecYes:S.rateRecommend==='yes',rateRecNo:S.rateRecommend==='no',
-      setRecYes:()=>this.setState({rateRecommend:'yes'}),setRecNo:()=>this.setState({rateRecommend:'no'}),
-      recYesStyle:`flex:1;height:48px;border-radius:11px;cursor:pointer;font:700 14px 'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid ${S.rateRecommend==='yes'?'#10B981':'#E5E7EB'};background:${S.rateRecommend==='yes'?'#E7F7F0':'#fff'};color:${S.rateRecommend==='yes'?'#047857':'#6B7280'}`,
-      recNoStyle:`flex:1;height:48px;border-radius:11px;cursor:pointer;font:700 14px 'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid ${S.rateRecommend==='no'?'#EF4444':'#E5E7EB'};background:${S.rateRecommend==='no'?'#FEECEC':'#fff'};color:${S.rateRecommend==='no'?'#B91C1C':'#6B7280'}`,
-      submitRate:()=>{ if(!this.state.rateOverall){this.showToast('Escolhe uma classificação');return;} this.setState({rateSubmitted:true}); },
+      submitRate:()=>this.submitReview(),submitRateLabel:S.rateSaving?'A enviar…':'Submeter avaliação',
       cancelRate:()=>{ this.resetRate(); this.setState({screen:home}); },
-      confStars,confLabel:starText[rov]||'',confColor:starColor[rov]||'#9CA3AF',confComment:rcm||'Sem comentário.',
+      confStars,
       backHome:()=>{ this.resetRate(); this.setState({screen:home}); },
-      revAvg:'4.8',revTotal:'127',dist,reviewsView,loadMore:()=>this.showToast('A carregar mais avaliações…'),
-      reviewReplyText:S.reviewReplyText,onReplyText:(e)=>this.setState({reviewReplyText:e.target.value}),
-      sendReply:()=>{ const id=S.reviewReplyFor; const t=(S.reviewReplyText||'').trim(); if(!t)return; const m={...(S.reviewReplies||{})}; m[id]={author:'João Silva',when:'agora',text:t}; this.setState({reviewReplies:m,reviewReplyFor:null,reviewReplyText:''}); this.showToast('Resposta publicada'); },
-      cancelReply:()=>this.setState({reviewReplyFor:null,reviewReplyText:''}),
-      disputeOpen:S.disputeOpen,closeDispute:()=>this.setState({disputeOpen:false}),attachDispute:()=>this.showToast('Evidência anexada'),
-      disputeReview:{...dReview,stars:[1,2,3,4,5].map(n=>({fill:n<=dReview.rating?starColor[dReview.rating]:'#E5E7EB'})),avatarStyle:`width:40px;height:40px;flex:none;border-radius:999px;background:${dReview.color};color:#fff;display:flex;align-items:center;justify-content:center;font:800 14px 'Inter',sans-serif`},
-      disputeText:dtext,onDisputeText:(e)=>this.setState({disputeText:(e.target.value||'').slice(0,500)}),
-      disputeLen:dtext.length,disputeCanSubmit:dtext.trim().length>=50,
-      disputeBtnStyle:`flex:1.4;height:50px;border:none;border-radius:12px;font:700 15px 'Inter',sans-serif;transition:transform .15s ease;${dtext.trim().length>=50?'background:#D9821F;color:#fff;cursor:pointer;box-shadow:0 12px 24px -13px rgba(217,130,31,.9)':'background:#E5E7EB;color:#9CA3AF;cursor:not-allowed'}`,
-      submitDispute:()=>{ if(dtext.trim().length<50){this.showToast('Explica melhor (mín. 50 caracteres)');return;} this.setState({disputeOpen:false}); this.showToast('Disputa enviada · a nossa equipa vai rever'); },
+      reviewsForName:S.reviewsForName,reviewsLoading:S.reviewsLoading,
+      reviewsEmpty:!S.reviewsLoading&&reviewsData.length===0,reviewsHasData:!S.reviewsLoading&&reviewsData.length>0,
+      revAvg:revAvgNum?revAvgNum.toFixed(1):'—',revTotal:revCount===1?'1 avaliação':revCount+' avaliações',dist,reviewsView,
       isAnalytics:S.screen==='analytics',analyticsSubTabs,
       anOverview:anTab==='overview',anJobs:anTab==='jobs',anCandidates:anTab==='candidates',anEarnings:anTab==='earnings',anRecs:anTab==='recs',anBench:anTab==='bench',
       overviewKpis,imprPts,appsPts,earnPts,earnArea,topJobs,jobsRows,jobsInsights,funnel,candMetrics,quality,candInsights,earnKpis,tiers,payHistory,recs,benchBars,
@@ -2900,6 +2811,7 @@ class Component extends DCLogic {
       editOpen:S.editOpen,editName:S.editName,editHeadline:S.editHeadline,editBio:S.editBio,editSkillsText:S.editSkillsText,
       editSaveError:S.editSaveError,editSaveCta:S.editSaving?'A guardar…':'Guardar alterações',
       openEdit:()=>this.setState({editOpen:true,editName:profileName,editHeadline:myProfile?.headline||'',editBio:myProfile?.bio||'',editSkillsText:seekerSkillsReal.join(', '),editSaveError:null}),
+      openMyReviews:()=>this.loadReviewsFor(S.session.user.id, profileName),
       closeEdit:()=>this.setState({editOpen:false}),
       onEditName:(e)=>this.setState({editName:e.target.value}),onEditHeadline:(e)=>this.setState({editHeadline:e.target.value}),onEditBio:(e)=>this.setState({editBio:e.target.value}),
       onEditSkillsText:(e)=>this.setState({editSkillsText:e.target.value}),
@@ -2912,11 +2824,14 @@ class Component extends DCLogic {
         const companyName=a.jobs?.companies?.name||'—';
         const st=APP_STATUS_LABEL_MAP[a.status]||a.status, stColor=APP_STATUS_COLOR_MAP[a.status]||'#6B7280';
         const companyId=a.jobs?.companies?.id, jobId=a.jobs?.id||a.job_id;
+        const companyOwnerId=a.jobs?.companies?.owner_id;
         return { title:a.jobs?.title||'Vaga removida', company:companyName, applied:relativeTimePt(a.created_at),
           logo:companyName.slice(0,2).toUpperCase(), logoBg:colorForName(companyName),
           statusLabel:st, statusColor:stColor, statusBg:stColor+'1A',
           canMessage:!!(companyId&&jobId),
-          onMessage:()=>{ if(companyId&&jobId) this.startConversation(this.state.session.user.id, companyId, jobId); } };
+          onMessage:()=>{ if(companyId&&jobId) this.startConversation(this.state.session.user.id, companyId, jobId); },
+          canReview: a.status==='accepted' && !!companyOwnerId && !(S.myReviewedAppIds&&S.myReviewedAppIds.has(a.id)),
+          onReview:()=>this.openRateScreen(a.id, companyOwnerId, companyName) };
       }),
       // saved jobs
       savedLoading:S.savedLoading,
@@ -2964,6 +2879,7 @@ class Component extends DCLogic {
       cpWebsite:(S.company&&S.company.website)||'',cpWebsiteHref:(S.company&&S.company.website)?(/^https?:\/\//i.test(S.company.website)?S.company.website:('https://'+S.company.website)):'',
       cpAbout:(S.company&&S.company.about)||'',cpEmptyAbout:!(S.company&&S.company.about),
       openCompanyEdit:()=>this.openCompanyEditModal(),closeCompanyEdit:()=>this.closeCompanyEditModal(),
+      openCompanyReviews:()=>{ if(S.company) this.loadReviewsFor(S.company.owner_id, S.company.name); },
       companyEditOpen:S.companyEditOpen,companyEditError:S.companyEditError,
       cpEditName:S.cpEditName,onCpEditName:(e)=>this.setState({cpEditName:e.target.value}),
       cpEditLocation:S.cpEditLocation,onCpEditLocation:(e)=>this.setState({cpEditLocation:e.target.value}),
@@ -3147,6 +3063,8 @@ class Component extends DCLogic {
       nextCand:()=>this.setState({candIndex:S.candIndex+1}),
       interviewCand:()=>{ if(!cand.id)return; this.setApplicationStatus(cand.id,'interview'); },
       messageCand:()=>{ if(S.company&&cand.candidate_id) this.startConversation(cand.candidate_id, S.company.id, S.screeningJobId); },
+      candCanReview: cand.status==='accepted' && !(S.myReviewedAppIds&&S.myReviewedAppIds.has(cand.id)),
+      reviewCand:()=>{ if(cand.id&&cand.candidate_id) this.openRateScreen(cand.id, cand.candidate_id, cand.name); },
       screenFilters,tableCandidates
     };
   }
