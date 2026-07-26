@@ -2809,7 +2809,7 @@ class Component extends DCLogic {
           }
           return; // handleSession (auth listener) takes care of redirecting
         }
-        const { error }=await sb.auth.signUp({email,password:S.password,options:{data:{
+        const { data, error }=await sb.auth.signUp({email,password:S.password,options:{data:{
           full_name:(S.fullName||'').trim(), role:isRecruiter?'company':'candidate'
         }}});
         this.setState({authLoading:false});
@@ -2817,7 +2817,11 @@ class Component extends DCLogic {
           this.setState({errors:{email:/registered/i.test(error.message)?'Já existe uma conta com este email.':error.message}});
           return;
         }
-        this.setState({authStep:'otp'});
+        // With email confirmation off, signUp already returns an active
+        // session — handleSession's auth listener redirects on its own,
+        // no code to type. Only show the OTP step if a session didn't
+        // come back (confirmation still required).
+        if(!data.session) this.setState({authStep:'otp'});
       },
       backToForm:()=>this.setState({authStep:'form',errors:{}}),
       otpDestination:S.email,
