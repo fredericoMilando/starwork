@@ -1113,16 +1113,18 @@
       <div style="min-height:720px;padding:26px 24px 40px;animation:screenIn .5s cubic-bezier(.22,1,.36,1) both">
         <div style="max-width:560px;margin:0 auto">
           <h1 style="margin:0 0 18px;font:800 24px 'Inter',sans-serif;color:#1F2937;letter-spacing:-.4px">Notificações</h1>
+          <sc-if value="{{ notificationsLoading }}"><p style="text-align:center;color:#9CA3AF;font:500 14px 'Inter',sans-serif;margin-top:40px">A carregar…</p></sc-if>
+          <sc-if value="{{ notifyEmpty }}"><p style="text-align:center;color:#9CA3AF;font:500 14px 'Inter',sans-serif;margin-top:40px">Ainda não tens notificações.</p></sc-if>
           <sc-for list="{{ notifyGroups }}" as="g" hint-placeholder-count="2">
             <div style="margin-bottom:22px">
               <div style="font:700 12px 'Inter',sans-serif;color:#9CA3AF;letter-spacing:.06em;margin-bottom:10px">{{ g.label }}</div>
               <div style="display:flex;flex-direction:column;gap:10px">
                 <sc-for list="{{ g.items }}" as="n" hint-placeholder-count="3">
-                  <div style="display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid #E9EDF2;border-radius:14px;box-shadow:0 1px 2px rgba(9,42,74,.05);padding:14px 16px;animation:popIn .45s cubic-bezier(.22,1,.36,1) both;transition:transform .25s ease,box-shadow .25s ease" style-hover="transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(9,42,74,.4)">
+                  <button onClick="{{ n.onClick }}" style="display:flex;gap:13px;align-items:flex-start;text-align:left;background:#fff;border:1px solid #E9EDF2;border-radius:14px;box-shadow:0 1px 2px rgba(9,42,74,.05);padding:14px 16px;cursor:pointer;animation:popIn .45s cubic-bezier(.22,1,.36,1) both;transition:transform .25s ease,box-shadow .25s ease" style-hover="transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(9,42,74,.4)">
                     <div style="{{ n.iconStyle }}">{{ n.icon }}</div>
                     <div style="flex:1"><div style="font:700 14px 'Inter',sans-serif;color:#1F2937">{{ n.title }}</div><div style="margin-top:2px;font:500 13px 'Inter',sans-serif;color:#6B7280">{{ n.sub }}</div></div>
                     <div style="font:600 12px 'JetBrains Mono',monospace;color:#9CA3AF">{{ n.time }}</div>
-                  </div>
+                  </button>
                 </sc-for>
               </div>
             </div>
@@ -2057,6 +2059,7 @@ class Component extends DCLogic {
       onbStep:'welcome', howIndex:0,
       chatsData:[], chatsLoading:true, activeConversationId:null,
       chatMessagesData:[], chatMessagesLoading:false, msgDraft:'', chatQuery:'',
+      notificationsData:[], notificationsLoading:true, unreadNotifCount:0,
       filters:{cat:null,local:null,sal:null,tipo:null}, filterOpen:null,
       editOpen:false, editName:'', editHeadline:'', editBio:'', editSkillsText:'', editSaveError:null, editSaving:false,
       myProfileData:null, profileLoading:true,
@@ -2101,6 +2104,8 @@ class Component extends DCLogic {
     }
     if(role==='recruiter') this.loadCompanyAndDashboard();
     else this.loadSavedJobs();
+    this.loadUnreadNotifCount();
+    this.subscribeToNotifications();
   }
   async loadMyProfile(){
     if(!this.state.session) return;
@@ -2306,8 +2311,10 @@ class Component extends DCLogic {
     this.setState(s=>({ screeningApplicants: s.screeningApplicants.map(a=>a.id===appId?{...a,status}:a) }));
   }
   async doSignOut(){
+    this.unsubscribeConversation();
+    if(this._notifChannel){ sb.removeChannel(this._notifChannel); this._notifChannel=null; }
     await sb.auth.signOut();
-    this.setState({screen:'onboarding', onbStep:'welcome', profile:null, company:null});
+    this.setState({screen:'onboarding', onbStep:'welcome', profile:null, company:null, unreadNotifCount:0});
   }
   ldStatuses(){ return ['A verificar autenticação…','A carregar o teu perfil…','A buscar vagas para ti…','A atualizar notificações…','A sincronizar mensagens…','A finalizar…']; }
   ldTips(){ return ['Podes guardar vagas para ver mais tarde.','O teu rating conta — responde às avaliações.','Completa o teu perfil para mais matches.','Ativa notificações para não perder oportunidades.','Trabalha com confiança — o GPS regista tudo.']; }
@@ -2439,6 +2446,36 @@ class Component extends DCLogic {
     if(error) this.showToast('N\u00E3o foi poss\u00EDvel enviar a mensagem.');
   }
   insertEmoji(){ this.setState(s=>({msgDraft:(s.msgDraft||'')+'🙂'})); }
+  async loadUnreadNotifCount(){
+    if(!this.state.session) return;
+    const { count } = await sb.from('notifications').select('id',{count:'exact',head:true}).eq('user_id',this.state.session.user.id).is('read_at',null);
+    this.setState({unreadNotifCount:count||0});
+  }
+  subscribeToNotifications(){
+    if(this._notifChannel) return;
+    const myId=this.state.session.user.id;
+    this._notifChannel=sb.channel('notif-'+myId).on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:'user_id=eq.'+myId},(payload)=>{
+      this.setState(s=>({unreadNotifCount:(s.unreadNotifCount||0)+1, notificationsData: s.screen==='notify'?[payload.new,...s.notificationsData]:s.notificationsData}));
+    }).subscribe();
+  }
+  async loadNotifications(){
+    if(!this.state.session) return;
+    this.setState({notificationsLoading:true});
+    const myId=this.state.session.user.id;
+    const { data } = await sb.from('notifications').select('*').eq('user_id',myId).order('created_at',{ascending:false}).limit(50);
+    this.setState({notificationsData:data||[], notificationsLoading:false});
+    const unreadIds=(data||[]).filter(n=>!n.read_at).map(n=>n.id);
+    if(unreadIds.length){
+      await sb.from('notifications').update({read_at:new Date().toISOString()}).in('id',unreadIds);
+      this.setState({unreadNotifCount:0});
+    }
+  }
+  onNotificationClick(n){
+    const data=n.data||{};
+    if(n.type==='new_message' && data.conversation_id){ this.openConversation(data.conversation_id); return; }
+    if(n.type==='new_application' && data.job_id){ this.loadScreening(data.job_id); this.setState({screen:'screening'}); return; }
+    if(n.type==='application_status'){ this.setState({screen:'applications'}); this.loadMyApplications(); return; }
+  }
   async startConversation(candidateId, companyId, jobId){
     const { data:existing } = await sb.from('conversations').select('id').eq('candidate_id',candidateId).eq('company_id',companyId).eq('job_id',jobId).maybeSingle();
     let convId=existing?.id;
@@ -2469,7 +2506,7 @@ class Component extends DCLogic {
     const topBtnStyle=`position:relative;width:38px;height:38px;border-radius:999px;border:none;background:#fff;box-shadow:0 4px 12px -4px rgba(9,42,74,.3);cursor:pointer;font-size:16px`;
     const goNotify=()=>this.go('notify');
     const goSettings=()=>this.go('settings');
-    const hasUnreadNotif=false;
+    const hasUnreadNotif=(S.unreadNotifCount||0)>0;
     const tabDef=(key,icon,label)=>({key,icon,label,onClick:()=>this.go(key)});
     const seekerTabItems=[tabDef('jobs','🔎','Vagas'),tabDef('saved','♥','Guardadas'),tabDef('applications','▤','Candidaturas'),tabDef('chats','✉','Mensagens'),tabDef('profile','◑','Perfil')];
     const recruiterTabItems=[tabDef('dashboard','▦','Dashboard'),tabDef('post','＋','Publicar'),tabDef('chats','✉','Mensagens'),tabDef('companyprofile','▢','Empresa')];
@@ -2554,20 +2591,15 @@ class Component extends DCLogic {
       {title:'A caminho',time:trkActive?'09:20':'—',state:trkTransit?'active':trkArrived?'done':'pending'},
       {title:trkArrived?'João chegou':'Chegada estimada',time:trkArrived?'14:31':'14:32',state:trkArrived?'done':'pending'}
     ]);
-    const nIcon=(bg,col,ch)=>`width:34px;height:34px;flex:none;border-radius:10px;background:${bg};color:${col};display:flex;align-items:center;justify-content:center;font:800 15px 'Inter',sans-serif`;
-    const notifSeeker={label:'HOJE',items:[
-      ...(trkArrived?[{icon:'✓',iconStyle:nIcon('#E7F7F0','#10B981'),title:'Chegaste com sucesso',sub:'Casa da Sra. Maria · 1 min de antecedência',time:'14:31'}]:[]),
-      ...(trkActive?[{icon:'',iconStyle:nIcon('#FEF7E6','#FBBF24'),title:'A caminho do trabalho',sub:'ETA 14:32 · 3.2 km',time:'09:20'}]:[]),
-      {icon:'✓',iconStyle:nIcon('#E9F1FA','#0E4C92'),title:'Trabalho aceite',sub:'TechHome Services · 50.000 AKZ',time:'09:00'}
-    ]};
-    const notifRecruiter={label:'TRABALHO DE HOJE',items:[
-      ...(trkArrived?[{icon:'✓',iconStyle:nIcon('#E7F7F0','#10B981'),title:'João Silva chegou',sub:'Casa da Sra. Maria · 1 min de antecedência',time:'14:31'}]:[]),
-      ...(trkActive?[{icon:'',iconStyle:nIcon('#FEF7E6','#FBBF24'),title:'João saiu para o trabalho',sub:'ETA 14:32 · a caminho',time:'09:15'}]:[]),
-      {icon:'✓',iconStyle:nIcon('#E9F1FA','#0E4C92'),title:'João aceitou o trabalho',sub:'Instalação & reparação',time:'09:00'}
-    ]};
-    const notifyGroups=[isRecruiter?notifRecruiter:notifSeeker,{label:'ONTEM',items:[
-      {icon:'✓',iconStyle:nIcon('#E7F7F0','#10B981'),title:isRecruiter?'Ana concluiu limpeza':'Concluíste limpeza residencial',sub:'Miramar · 5★ recebidas',time:'16:40'}
-    ]}];
+    const nIcon=(bg,col)=>`width:34px;height:34px;flex:none;border-radius:10px;background:${bg};color:${col};display:flex;align-items:center;justify-content:center;font:800 15px 'Inter',sans-serif`;
+    const NOTIF_ICON_MAP={new_application:['👤','#E9F1FA','#0E4C92'],application_status:['✓','#E7F7F0','#10B981'],new_message:['✉','#FEF7E6','#B45309']};
+    const notifDateKey=(iso)=>{ const d=new Date(iso); const today=new Date(); const yest=new Date(); yest.setDate(today.getDate()-1);
+      const same=(a,b)=>a.toDateString()===b.toDateString();
+      if(same(d,today)) return 'HOJE'; if(same(d,yest)) return 'ONTEM'; return 'ANTERIORES'; };
+    const notifItems=(S.notificationsData||[]).map(n=>{ const [ic,bg,col]=NOTIF_ICON_MAP[n.type]||['🔔','#F3F4F6','#6B7280'];
+      return { icon:ic, iconStyle:nIcon(bg,col), title:n.title, sub:n.body||'', time:relativeTimePt(n.created_at),
+        unread:!n.read_at, group:notifDateKey(n.created_at), onClick:()=>this.onNotificationClick(n) }; });
+    const notifyGroups=['HOJE','ONTEM','ANTERIORES'].map(label=>({label,items:notifItems.filter(n=>n.group===label)})).filter(g=>g.items.length);
 
     // ---- Onboarding ----
     const onbStep=S.onbStep||'welcome';
@@ -2885,7 +2917,8 @@ class Component extends DCLogic {
       cycleMapStyle:()=>{const i=mapStyles.indexOf(S.mapStyle);this.setState({mapStyle:mapStyles[(i+1)%3]});},
       mapZoomIn:()=>this.showToast('Aproximou'),mapZoomOut:()=>this.showToast('Afastou'),mapRecenter:()=>this.showToast('Centrado no João'),
       trkEtaMin,trkDistKm,trkSpeed,trkArriveClock:'14:32',trkBadgeStyle,trkBadgeDot,trkBadgeLabel:blab,
-      wkTimeline,coTimeline,notifyGroups,
+      wkTimeline,coTimeline,notifyGroups,notificationsLoading:S.notificationsLoading,
+      notifyEmpty:!S.notificationsLoading&&notifyGroups.length===0,
       audioIcon:S.gpsAudio?'🔊':'🔈',
       audioBtnStyle:`width:34px;height:34px;border:none;border-radius:9px;background:#fff;color:${S.gpsAudio?'#0E4C92':'#9CA3AF'};font-size:14px;cursor:pointer;box-shadow:0 4px 12px -6px rgba(9,42,74,.5)`,
       toggleAudio:()=>this.setState({gpsAudio:!S.gpsAudio}),
