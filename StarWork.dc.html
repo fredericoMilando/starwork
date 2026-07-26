@@ -291,7 +291,7 @@
       </div>
       <sc-if value="{{ forgotOpen }}">
         <div onClick="{{ closeForgot }}" style="position:absolute;inset:0;background:rgba(9,26,48,.55);display:flex;align-items:center;justify-content:center;padding:24px;z-index:60;animation:fadeUp .2s ease">
-          <div style="width:100%;max-width:390px;background:#fff;border-radius:16px;padding:26px;box-shadow:0 20px 50px rgba(15,23,42,.25)">
+          <div onClick="{{ stopProp }}" style="width:100%;max-width:390px;background:#fff;border-radius:16px;padding:26px;box-shadow:0 20px 50px rgba(15,23,42,.25)">
             <h2 style="margin:0 0 6px;font:800 20px 'Inter',sans-serif;color:#1F2937">Repor palavra-passe</h2>
             <sc-if value="{{ forgotSent }}">
               <p style="margin:0;font:500 14px/1.5 'Inter',sans-serif;color:#047857">Link enviado · vê a tua caixa de email.</p>
