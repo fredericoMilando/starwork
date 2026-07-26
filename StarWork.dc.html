@@ -618,6 +618,7 @@
                 <div style="width:44px;height:44px;flex:none;border-radius:10px;background:{{ a.logoBg }};display:flex;align-items:center;justify-content:center;color:#fff;font:700 15px 'Inter',sans-serif">{{ a.logo }}</div>
                 <div style="flex:1;min-width:160px"><div style="font:700 15px 'Inter',sans-serif;color:#1F2937">{{ a.title }}</div><div style="font:400 13px 'Inter',sans-serif;color:#6B7280;margin-top:2px">{{ a.company }} · candidataste-te {{ a.applied }}</div></div>
                 <span style="border-radius:20px;padding:6px 12px;font:600 12px 'Inter',sans-serif;background:{{ a.statusBg }};color:{{ a.statusColor }}">{{ a.statusLabel }}</span>
+                <sc-if value="{{ a.canMessage }}"><button onClick="{{ a.onMessage }}" style="height:36px;padding:0 14px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:8px;font:600 12px 'Inter',sans-serif;cursor:pointer">Mensagem</button></sc-if>
               </div>
             </sc-for>
           </div>
@@ -851,6 +852,7 @@
               <p style="margin:0 0 20px;font:500 15px 'Inter',sans-serif;color:#6B7280">Candidatou-se {{ cand.applied }}</p>
               <div style="display:flex;gap:10px">
                 <button onClick="{{ rejectCand }}" style="flex:none;width:52px;height:48px;background:#fff;color:#DC2626;border:1.5px solid #E5E7EB;border-radius:8px;font:700 18px 'Inter',sans-serif;cursor:pointer" style-hover="border-color:#DC2626;background:#FEF2F2">✕</button>
+                <button onClick="{{ messageCand }}" style="flex:none;width:52px;height:48px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:8px;font:700 14px 'Inter',sans-serif;cursor:pointer" style-hover="border-color:#0E4C92" title="Mensagem">✉</button>
                 <button onClick="{{ acceptCand }}" style="flex:1;height:48px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:10px;font:700 14px 'Inter',sans-serif;cursor:pointer" style-hover="border-color:#0E4C92">Aceitar</button>
                 <button onClick="{{ interviewCand }}" style="flex:1;height:48px;background:#D9821F;color:#fff;border:none;border-radius:10px;font:700 15px 'Inter',sans-serif;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,background .2s ease;box-shadow:0 12px 24px -13px rgba(217,130,31,.9)" style-hover="background:#BB6A12">Entrevistar</button>
               </div>
@@ -868,7 +870,7 @@
                   <div style="display:flex;align-items:center;gap:10px;min-width:0"><span style="width:34px;height:34px;flex:none;border-radius:999px;background:{{ c.color }};color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px 'Inter',sans-serif">{{ c.initials }}</span><span style="font:600 14px 'Inter',sans-serif;color:#1F2937;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ c.name }}</span></div>
                   <div style="font:400 13px 'Inter',sans-serif;color:#4B5563">{{ c.applied }}</div>
                   <div style="font:600 12px 'Inter',sans-serif;color:{{ c.statusColor }}">{{ c.statusLabel }}</div>
-                  <div class="sw-table-actions" style="text-align:right;display:flex;gap:6px;justify-content:flex-end"><button onClick="{{ c.onReject }}" style="height:34px;padding:0 12px;background:#fff;color:#DC2626;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer">✕</button><button onClick="{{ c.onAccept }}" style="height:34px;padding:0 14px;background:#D9821F;color:#fff;border:none;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer;transition:transform .18s ease,box-shadow .22s ease,background .2s ease" style-hover="background:#BB6A12">Aceitar</button></div>
+                  <div class="sw-table-actions" style="text-align:right;display:flex;gap:6px;justify-content:flex-end"><button onClick="{{ c.onReject }}" style="height:34px;padding:0 12px;background:#fff;color:#DC2626;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer">✕</button><button onClick="{{ c.onMessage }}" style="height:34px;padding:0 12px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer" title="Mensagem">✉</button><button onClick="{{ c.onAccept }}" style="height:34px;padding:0 14px;background:#D9821F;color:#fff;border:none;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer;transition:transform .18s ease,box-shadow .22s ease,background .2s ease" style-hover="background:#BB6A12">Aceitar</button></div>
                 </div>
               </sc-for>
             </div>
@@ -1135,10 +1137,6 @@
         <div style="padding:22px 22px 15px;border-bottom:1px solid #EEF1F5;flex:none">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px">
             <h1 style="margin:0;font:800 24px 'Inter',sans-serif;color:#1F2937;letter-spacing:-.4px">Mensagens</h1>
-            <div style="display:flex;gap:8px">
-              <button onClick="{{ showMsgNotif }}" title="Simular notifica&ccedil;&atilde;o" style="height:36px;padding:0 12px;border:1.5px solid #E5E7EB;border-radius:9px;background:#fff;cursor:pointer;font:600 12px 'Inter',sans-serif;color:#6B7280;display:flex;align-items:center;gap:6px;transition:border-color .2s ease,color .2s ease" style-hover="border-color:#0E4C92;color:#0E4C92"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg>Simular</button>
-              <button title="Nova conversa" style="width:36px;height:36px;border:none;border-radius:9px;background:#0E4C92;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px -9px rgba(14,76,146,.9)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
-            </div>
           </div>
           <label style="display:flex;align-items:center;gap:9px;height:44px;padding:0 14px;background:#F3F4F6;border-radius:12px">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
@@ -1146,9 +1144,11 @@
           </label>
         </div>
         <div class="sw-scroll" style="flex:1;overflow-y:auto;padding:15px 16px 30px">
-          <div style="font:700 12px 'Inter',sans-serif;color:#9CA3AF;letter-spacing:.06em;margin:2px 4px 11px">RECENTES</div>
+          <sc-if value="{{ chatsLoading }}">
+            <div style="text-align:center;padding:64px 20px;color:#9CA3AF;font:500 14px 'Inter',sans-serif">A carregar…</div>
+          </sc-if>
           <sc-if value="{{ convosEmpty }}">
-            <div style="text-align:center;padding:64px 20px;color:#9CA3AF;font:500 15px 'Inter',sans-serif">Nenhuma conversa. Come&ccedil;a uma nova!</div>
+            <div style="text-align:center;padding:64px 20px;color:#9CA3AF;font:500 15px 'Inter',sans-serif">Ainda não tens nenhuma conversa. Candidata-te a uma vaga ou envia uma mensagem a um candidato para começar.</div>
           </sc-if>
           <div style="display:flex;flex-direction:column;gap:9px">
             <sc-for list="{{ convos }}" as="c" hint-placeholder-count="4">
@@ -1184,43 +1184,28 @@
             <div style="position:relative;flex:none"><div style="{{ chatAvatarStyle }}">{{ chatInitials }}</div><span style="{{ chatHeaderDot }}"></span></div>
             <div style="min-width:0"><div style="font:700 15px 'Inter',sans-serif;color:#1F2937;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ chatName }}</div><div style="{{ chatStatusStyle }}">{{ chatStatusText }}</div></div>
           </button>
-          <button onClick="{{ callChat }}" style="width:38px;height:38px;flex:none;border:none;border-radius:10px;background:#F3F4F6;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s ease" style-hover="background:#E5E7EB"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E4C92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"></path></svg></button>
           <button onClick="{{ openInfo }}" style="width:38px;height:38px;flex:none;border:none;border-radius:10px;background:#F3F4F6;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s ease" style-hover="background:#E5E7EB"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></button>
         </div>
         <div class="sw-scroll" style="flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,#FBFCFD,#F5F8FB)">
-          <div style="align-self:center;margin:2px 0 8px;padding:4px 13px;background:#EAEEF3;border-radius:999px;font:600 11px 'Inter',sans-serif;color:#8A93A0">Hoje</div>
+          <sc-if value="{{ chatMessagesLoading }}">
+            <div style="text-align:center;padding:30px 0;color:#9CA3AF;font:500 13px 'Inter',sans-serif">A carregar…</div>
+          </sc-if>
           <sc-for list="{{ chatMsgs }}" as="m" hint-placeholder-count="5">
             <div style="{{ m.rowStyle }}">
               <sc-if value="{{ m.showAvatar }}"><div style="{{ m.miniAvatarStyle }}">{{ m.initials }}</div></sc-if>
               <sc-if value="{{ m.hideAvatar }}"><div style="{{ m.spacerStyle }}"></div></sc-if>
               <div style="{{ m.bubbleStyle }}">
-                <sc-if value="{{ m.isImage }}"><div style="{{ m.imgStyle }}"></div></sc-if>
-                <sc-if value="{{ m.isFile }}"><div style="display:flex;align-items:center;gap:9px;padding:2px 2px 4px"><div style="width:34px;height:34px;flex:none;border-radius:9px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"></path><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"></path></svg></div><span style="font:600 13px 'Inter',sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px">{{ m.fileName }}</span></div></sc-if>
                 <sc-if value="{{ m.hasText }}"><div style="text-wrap:pretty">{{ m.text }}</div></sc-if>
-                <sc-if value="{{ m.hasCaption }}"><div style="text-wrap:pretty">{{ m.caption }}</div></sc-if>
                 <div style="{{ m.metaStyle }}">
                   <span>{{ m.time }}</span>
-                  <sc-if value="{{ m.showSending }}"><span style="width:11px;height:11px;border:1.6px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:999px;animation:spin .7s linear infinite;display:inline-block"></span></sc-if>
                   <sc-if value="{{ m.showSingle }}"><svg width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="{{ m.tickColor }}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4.5 4.5 8 13 1"></path></svg></sc-if>
                   <sc-if value="{{ m.showDouble }}"><svg width="18" height="9" viewBox="0 0 18 9" fill="none" stroke="{{ m.tickColor }}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4.5 4 7.5 10 1"></path><path d="M7.5 4.5 10.5 7.5 17 1"></path></svg></sc-if>
                 </div>
               </div>
             </div>
           </sc-for>
-          <sc-if value="{{ typingOn }}">
-            <div style="display:flex;gap:7px;align-items:flex-end;animation:msgIn .2s ease both">
-              <div style="{{ typingAvatarStyle }}">{{ typingInitials }}</div>
-              <div style="background:#F0F2F5;border-radius:16px 16px 16px 5px;padding:12px 14px;display:flex;gap:4px;align-items:center">
-                <span style="width:7px;height:7px;border-radius:999px;background:#9AA3AE;animation:typingBounce 1.2s infinite"></span>
-                <span style="width:7px;height:7px;border-radius:999px;background:#9AA3AE;animation:typingBounce 1.2s .18s infinite"></span>
-                <span style="width:7px;height:7px;border-radius:999px;background:#9AA3AE;animation:typingBounce 1.2s .36s infinite"></span>
-              </div>
-            </div>
-          </sc-if>
         </div>
         <div style="flex:none;padding:11px 13px;border-top:1px solid #EEF1F5;background:#fff;display:flex;align-items:flex-end;gap:8px">
-          <button onClick="{{ openMedia }}" title="Anexar" style="width:40px;height:40px;flex:none;border:none;border-radius:11px;background:#F3F4F6;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s ease" style-hover="background:#E5E7EB"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.05 12.25 20.2a5 5 0 0 1-7.07-7.07l9.19-9.19a3.33 3.33 0 0 1 4.71 4.71l-9.2 9.19a1.67 1.67 0 0 1-2.36-2.36l8.49-8.48"></path></svg></button>
-          <button onClick="{{ openMedia }}" title="C&acirc;mara" style="width:40px;height:40px;flex:none;border:none;border-radius:11px;background:#F3F4F6;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s ease" style-hover="background:#E5E7EB"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg></button>
           <div style="flex:1;display:flex;align-items:flex-end;gap:4px;background:#F3F4F6;border-radius:22px;padding:4px 6px 4px 14px">
             <textarea value="{{ msgDraft }}" onInput="{{ onMsgInput }}" onKeyDown="{{ onMsgKey }}" rows="1" placeholder="Escrever mensagem&hellip;" style="flex:1;border:none;background:transparent;outline:none;resize:none;font:400 14px/1.4 'Inter',sans-serif;color:#1F2937;max-height:96px;padding:8px 0"></textarea>
             <button onClick="{{ insertEmoji }}" title="Emoji" style="width:32px;height:32px;flex:none;border:none;border-radius:999px;background:transparent;cursor:pointer;font-size:17px;line-height:1;color:#9CA3AF;transition:transform .15s ease" style-hover="transform:scale(1.12)">&#128578;</button>
@@ -1241,116 +1226,12 @@
           <div style="display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border:1px solid #EAEDF2;border-radius:20px;padding:26px 22px;box-shadow:0 1px 2px rgba(9,42,74,.05)">
             <div style="{{ infoBigAvatar }}">{{ infoInitials }}</div>
             <div style="margin-top:14px;font:800 21px 'Inter',sans-serif;color:#1F2937">{{ infoName }}</div>
-            <div style="margin-top:3px;font:500 14px 'Inter',sans-serif;color:#6B7280">{{ infoRole }}</div>
-            <div style="margin-top:9px;{{ infoStatusStyle }}"><span style="{{ infoStatusDot }}"></span>{{ infoStatusLabel }}</div>
-            <div style="margin-top:16px;display:flex;gap:28px">
-              <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div style="display:flex;align-items:center;gap:5px"><svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24" stroke="none"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.8 5.7 20.6l1.6-6.9L2 9.1l7-.6z"></path></svg><span style="font:800 17px 'Inter',sans-serif;color:#1F2937">{{ infoRating }}</span></div><span style="font:500 11px 'Inter',sans-serif;color:#9CA3AF">{{ infoReviews }} avalia&ccedil;&otilde;es</span></div>
-              <div style="width:1px;background:#EDEFF2"></div>
-              <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><span style="font:800 17px 'Inter',sans-serif;color:#1F2937">{{ infoYears }} anos</span><span style="font:500 11px 'Inter',sans-serif;color:#9CA3AF">experi&ecirc;ncia</span></div>
-            </div>
-            <div style="margin-top:20px;display:flex;gap:10px;width:100%">
-              <button onClick="{{ callChat }}" style="flex:1;height:46px;border:none;border-radius:11px;background:#0E4C92;color:#fff;font:700 14px 'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 10px 20px -12px rgba(14,76,146,.9)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"></path></svg>Ligar</button>
-              <button onClick="{{ locChat }}" style="flex:1;height:46px;border:1.5px solid #E5E7EB;border-radius:11px;background:#fff;color:#374151;font:700 14px 'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:border-color .2s ease" style-hover="border-color:#0E4C92"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E4C92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>Localiza&ccedil;&atilde;o</button>
-            </div>
-          </div>
-          <div style="margin-top:22px;background:#fff;border:1px solid #EAEDF2;border-radius:18px;padding:18px 20px;box-shadow:0 1px 2px rgba(9,42,74,.05)">
-            <div style="font:700 12px 'Inter',sans-serif;color:#9CA3AF;letter-spacing:.06em;margin-bottom:6px">&Uacute;LTIMAS CONVERSAS</div>
-            <sc-for list="{{ infoRecent }}" as="r" hint-placeholder-count="3">
-              <div style="display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #F1F3F6">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><path d="M20 6 9 17l-5-5"></path></svg>
-                <div style="flex:1"><div style="font:500 14px 'Inter',sans-serif;color:#374151;text-wrap:pretty">&ldquo;{{ r.text }}&rdquo;</div><div style="margin-top:2px;font:600 11px 'JetBrains Mono',monospace;color:#9CA3AF">Hoje {{ r.time }}</div></div>
-              </div>
-            </sc-for>
-          </div>
-          <div style="margin-top:22px">
-            <div style="font:700 12px 'Inter',sans-serif;color:#9CA3AF;letter-spacing:.06em;margin:0 2px 10px">A&Ccedil;&Otilde;ES</div>
-            <div style="display:flex;gap:10px">
-              <button onClick="{{ muteChat }}" style="flex:1;height:52px;border:1.5px solid #E5E7EB;border-radius:12px;background:#fff;color:#374151;font:600 13px 'Inter',sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:border-color .2s ease" style-hover="border-color:#0E4C92"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.7 21a2 2 0 0 1-3.4 0"></path><path d="M18 8a6 6 0 0 0-9.3-5"></path><path d="M6 8c0 7-3 9-3 9h13"></path><path d="m2 2 20 20"></path></svg>Silenciar</button>
-              <button onClick="{{ blockChat }}" style="flex:1;height:52px;border:1.5px solid #E5E7EB;border-radius:12px;background:#fff;color:#DC2626;font:600 13px 'Inter',sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:border-color .2s ease" style-hover="border-color:#DC2626"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m5.6 5.6 12.8 12.8"></path></svg>Bloquear</button>
-              <button onClick="{{ reportChat }}" style="flex:1;height:52px;border:1.5px solid #E5E7EB;border-radius:12px;background:#fff;color:#374151;font:600 13px 'Inter',sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:border-color .2s ease" style-hover="border-color:#D9821F"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>Denunciar</button>
-            </div>
+            <sc-if value="{{ infoRole }}"><div style="margin-top:3px;font:500 14px 'Inter',sans-serif;color:#6B7280">{{ infoRole }}</div></sc-if>
           </div>
         </div>
       </div>
     </sc-if>
 
-    <!-- ================= MEDIA PICKER ================= -->
-    <sc-if value="{{ mediaOpen }}">
-      <div onClick="{{ closeMedia }}" style="position:absolute;inset:0;z-index:70;background:rgba(15,23,42,.5);display:flex;align-items:flex-end;justify-content:center;animation:fadeUp .2s ease both">
-        <div onClick="{{ stopProp }}" style="width:100%;max-width:520px;background:#fff;border-radius:24px 24px 0 0;padding:20px 20px 24px;box-shadow:0 -18px 50px rgba(9,42,74,.3);animation:popIn .3s cubic-bezier(.22,1,.36,1) both">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-            <span style="font:800 18px 'Inter',sans-serif;color:#1F2937">Anexar media</span>
-            <button onClick="{{ closeMedia }}" style="width:32px;height:32px;border:none;border-radius:9px;background:#F3F4F6;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#E5E7EB"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
-          </div>
-          <div style="display:flex;gap:8px;margin-bottom:18px">
-            <button onClick="{{ setCamTab }}" style="{{ mediaTabCamStyle }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>Câmara</button>
-            <button onClick="{{ setGalTab }}" style="{{ mediaTabGalStyle }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-5-5L5 21"></path></svg>Galeria</button>
-            <button onClick="{{ setFileTab }}" style="{{ mediaTabFileStyle }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4a2 2 0 0 1 2-2h5l2 3h5a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4z"></path></svg>Ficheiros</button>
-          </div>
-
-          <sc-if value="{{ camTab }}">
-            <div style="border-radius:16px;overflow:hidden;background:#0B1220;aspect-ratio:4/3;position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:16px">
-              <div style="position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 30%,#1E293B,#0B1220)"></div>
-              <div style="position:absolute;left:16px;top:16px;width:22px;height:22px;border-top:3px solid rgba(255,255,255,.5);border-left:3px solid rgba(255,255,255,.5);border-radius:5px 0 0 0"></div>
-              <div style="position:absolute;right:16px;top:16px;width:22px;height:22px;border-top:3px solid rgba(255,255,255,.5);border-right:3px solid rgba(255,255,255,.5);border-radius:0 5px 0 0"></div>
-              <div style="position:absolute;left:16px;bottom:16px;width:22px;height:22px;border-bottom:3px solid rgba(255,255,255,.5);border-left:3px solid rgba(255,255,255,.5);border-radius:0 0 0 5px"></div>
-              <div style="position:absolute;right:16px;bottom:16px;width:22px;height:22px;border-bottom:3px solid rgba(255,255,255,.5);border-right:3px solid rgba(255,255,255,.5);border-radius:0 0 5px 0"></div>
-              <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.55)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg><span style="font:600 12px 'Inter',sans-serif">Visor da câmara</span></div>
-            </div>
-            <button onClick="{{ capturePhoto }}" style="width:100%;height:52px;border:none;border-radius:13px;background:#0E4C92;color:#fff;font:700 15px 'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 12px 24px -13px rgba(14,76,146,.9);transition:transform .15s ease" style-hover="transform:translateY(-1px)"><span style="width:20px;height:20px;border-radius:999px;border:3px solid #fff"></span>Capturar foto</button>
-            <button onClick="{{ closeMedia }}" style="width:100%;height:48px;margin-top:10px;border:1.5px solid #E5E7EB;border-radius:12px;background:#fff;color:#374151;font:700 15px 'Inter',sans-serif;cursor:pointer;transition:border-color .2s ease" style-hover="border-color:#0E4C92">Cancelar</button>
-          </sc-if>
-
-          <sc-if value="{{ galTab }}">
-            <div style="font:700 12px 'Inter',sans-serif;color:#9CA3AF;letter-spacing:.05em;margin-bottom:11px">GALERIA (RECENTES)</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:18px">
-              <sc-for list="{{ mediaTiles }}" as="t" hint-placeholder-count="6">
-                <button onClick="{{ t.onToggle }}" style="{{ t.tileStyle }}">
-                  <sc-if value="{{ t.isCap }}"><span style="position:absolute;left:7px;top:7px;width:22px;height:22px;border-radius:7px;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg></span></sc-if>
-                  <span style="{{ t.checkStyle }}"><sc-if value="{{ t.selected }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>
-                </button>
-              </sc-for>
-            </div>
-            <input value="{{ mediaCaption }}" onInput="{{ onMediaCaption }}" placeholder="Escrever legenda (opcional)&hellip;" style="width:100%;height:46px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:11px;font:400 14px 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#0E4C92;box-shadow:0 0 0 3px rgba(14,76,146,.15)">
-            <div style="display:flex;gap:10px;margin-top:16px">
-              <button onClick="{{ closeMedia }}" style="flex:1;height:50px;border:1.5px solid #E5E7EB;border-radius:12px;background:#fff;color:#374151;font:700 15px 'Inter',sans-serif;cursor:pointer;transition:border-color .2s ease" style-hover="border-color:#0E4C92">Cancelar</button>
-              <button onClick="{{ sendMedia }}" style="flex:1.4;height:50px;border:none;border-radius:12px;background:#D9821F;color:#fff;font:700 15px 'Inter',sans-serif;cursor:pointer;box-shadow:0 12px 24px -13px rgba(217,130,31,.9);transition:transform .15s ease" style-hover="transform:translateY(-1px)">{{ mediaSendLabel }}</button>
-            </div>
-          </sc-if>
-
-          <sc-if value="{{ fileTab }}">
-            <div style="font:700 12px 'Inter',sans-serif;color:#9CA3AF;letter-spacing:.05em;margin-bottom:11px">FICHEIROS RECENTES</div>
-            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
-              <sc-for list="{{ mediaFiles }}" as="f" hint-placeholder-count="4">
-                <button onClick="{{ f.onPick }}" style="display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:1px solid #EAEDF2;border-radius:12px;padding:11px 13px;cursor:pointer;transition:border-color .2s ease,transform .15s ease" style-hover="border-color:#0E4C92;transform:translateY(-1px)">
-                  <div style="{{ f.badgeStyle }}">{{ f.kind }}</div>
-                  <span style="flex:1;font:600 14px 'Inter',sans-serif;color:#1F2937;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ f.name }}</span>
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C7CBD1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
-                </button>
-              </sc-for>
-            </div>
-            <button onClick="{{ closeMedia }}" style="width:100%;height:48px;border:1.5px solid #E5E7EB;border-radius:12px;background:#fff;color:#374151;font:700 15px 'Inter',sans-serif;cursor:pointer;transition:border-color .2s ease" style-hover="border-color:#0E4C92">Cancelar</button>
-          </sc-if>
-        </div>
-      </div>
-    </sc-if>
-
-    <!-- ================= NOTIFICA&Ccedil;&Atilde;O PUSH ================= -->
-    <sc-if value="{{ msgNotifOpen }}">
-      <div style="position:absolute;top:16px;left:50%;z-index:90;width:calc(100% - 32px);max-width:400px;animation:notifDrop .32s cubic-bezier(.22,1,.36,1) both">
-        <div style="display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.6);border-radius:18px;padding:12px 13px;box-shadow:0 22px 50px -18px rgba(9,42,74,.5)">
-          <div style="width:44px;height:44px;flex:none;border-radius:13px;background:#0E4C92;color:#fff;display:flex;align-items:center;justify-content:center;font:800 15px 'Inter',sans-serif">{{ notifInitials }}</div>
-          <div style="flex:1;min-width:0">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font:700 14px 'Inter',sans-serif;color:#1F2937">{{ notifName }}</span><span style="flex:none;font:600 11px 'Inter',sans-serif;color:#9CA3AF">agora</span></div>
-            <div style="margin-top:2px;font:400 13px 'Inter',sans-serif;color:#4B5563;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ notifText }}</div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:6px;flex:none">
-            <button onClick="{{ openFromNotif }}" style="height:30px;padding:0 15px;border:none;border-radius:9px;background:#0E4C92;color:#fff;font:700 12px 'Inter',sans-serif;cursor:pointer">Abrir</button>
-            <button onClick="{{ closeMsgNotif }}" style="height:26px;padding:0 15px;border:none;border-radius:9px;background:transparent;color:#9CA3AF;font:600 11px 'Inter',sans-serif;cursor:pointer">Descartar</button>
-          </div>
-        </div>
-      </div>
-    </sc-if>
 
     <!-- ================= AVALIAR (RATING FORM) ================= -->
     <sc-if value="{{ isRating }}">
@@ -2174,9 +2055,9 @@ class Component extends DCLogic {
       toast:null, splash:(props.showSplash ?? true),
       trackStatus:'scheduled', trackProgress:0, gpsAudio:true, mapStyle:'map',
       onbStep:'welcome', howIndex:0,
-      chatConvo:null, chatMsgs:[], msgDraft:'', typingOn:false, mediaOpen:false,
-      selectedMedia:[], mediaCaption:'', openedChats:{}, chatQuery:'', msgNotifOpen:false,
-      filters:{cat:null,local:null,sal:null,tipo:null}, filterOpen:null, mediaTab:'galeria', captured:[],
+      chatsData:[], chatsLoading:true, activeConversationId:null,
+      chatMessagesData:[], chatMessagesLoading:false, msgDraft:'', chatQuery:'',
+      filters:{cat:null,local:null,sal:null,tipo:null}, filterOpen:null,
       editOpen:false, editName:'', editHeadline:'', editBio:'', editSkillsText:'', editSaveError:null, editSaving:false,
       myProfileData:null, profileLoading:true,
       myApplicationsData:null, applicationsLoading:true,
@@ -2236,7 +2117,7 @@ class Component extends DCLogic {
     if(!this.state.session) return;
     this.setState({applicationsLoading:true});
     const { data } = await sb.from('applications')
-      .select('id, status, created_at, jobs(id, title, companies(name))')
+      .select('id, status, created_at, job_id, jobs(id, title, companies(id, name))')
       .eq('candidate_id', this.state.session.user.id)
       .order('created_at', {ascending:false});
     this.setState({ myApplicationsData:data||[], applicationsLoading:false });
@@ -2412,7 +2293,7 @@ class Component extends DCLogic {
     const { data:profiles } = candidateIds.length ? await sb.from('public_profiles').select('id,full_name').in('id',candidateIds) : {data:[]};
     const nameById = new Map((profiles||[]).map(p=>[p.id,p.full_name]));
     const applicants = (apps||[]).map(a=>({
-      id:a.id, name:nameById.get(a.candidate_id)||'Candidato', initials:(nameById.get(a.candidate_id)||'??').slice(0,2).toUpperCase(),
+      id:a.id, candidate_id:a.candidate_id, name:nameById.get(a.candidate_id)||'Candidato', initials:(nameById.get(a.candidate_id)||'??').slice(0,2).toUpperCase(),
       color:colorForName(nameById.get(a.candidate_id)||''), status:a.status, applied:relativeTimePt(a.created_at)
     }));
     this.setState({screeningApplicants:applicants, screeningJobTitle:job?.title||'', screeningLoading:false, screeningJobId:jobId});
@@ -2487,19 +2368,6 @@ class Component extends DCLogic {
   loadJobs(){ this.loadJobsData(); }
   showToast(m){ this.setState({toast:m}); clearTimeout(this._tt); this._tt=setTimeout(()=>this.setState({toast:null}),2600); }
   nowClock(){ const d=new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
-  conversations(){ return [
-    {id:'maria',name:'Maria Silva',initials:'MS',color:'#0E4C92',role:'Cliente · Reparações',status:'online',last:'Trabalho completo! Valeu!',time:'14:31',unread:1,dir:'in',rating:'4.8',reviews:120,years:5},
-    {id:'joao',name:'João Pedro',initials:'JP',color:'#0E7490',role:'Cliente · Canalização',status:'online',last:'Poderia ser amanhã às 10h?',time:'Ontem',unread:0,dir:'out',lastStatus:'read',rating:'4.6',reviews:64,years:3},
-    {id:'techhome',name:'TechHome Services',initials:'TH',color:'#B45309',role:'Empresa parceira',status:'away',last:'Obrigado! Vamos em breve.',time:'2 d',unread:0,dir:'in',rating:'4.9',reviews:210,years:8},
-    {id:'carlos',name:'Carlos Neves',initials:'CN',color:'#6B7280',role:'Cliente',status:'offline',last:'Quando tem disponibilidade?',time:'1 sem',unread:0,dir:'in',rating:'4.4',reviews:18,years:1}
-  ]; }
-  seedThread(c){ return [
-    {id:1,side:'in',text:'Oi João! Tudo bem?',time:'10:30',status:'read'},
-    {id:2,side:'out',text:'Oi! Tudo bem sim.',time:'10:36',status:'read'},
-    {id:3,side:'in',text:'Preciso de uma reparação hoje. Podes vir?',time:'10:37',status:'read'},
-    {id:4,side:'out',text:'Posso sim! Que horas?',time:'10:38',status:'read'},
-    {id:5,side:'in',text:c&&c.last?c.last:'Trabalho completo! Valeu!',time:'14:31',status:'read'}
-  ]; }
   resetRate(){ this.setState({rateOverall:0,rateHover:0,rateCrit:{com:0,pont:0,qual:0,prof:0},rateComment:'',rateRecommend:null,ratePhotos:[],rateSubmitted:false,rateReqOpen:false}); }
   toggleNotif(k){ this.setState(s=>({notifPrefs:{...s.notifPrefs,[k]:!s.notifPrefs[k]}})); this.showToast('Preferência atualizada'); }
   togglePref(k){ this.setState(s=>({prefs:{...s.prefs,[k]:!s.prefs[k]}})); }
@@ -2512,30 +2380,75 @@ class Component extends DCLogic {
     {id:3,rating:4,title:'Bom, mas atrasado',author:'Carlos Neves',initials:'CN',color:'#0F766E',when:'há 2 semanas',text:'Bom trabalho, mas chegou 15 min atrasado. De resto, 5 estrelas.',com:4,pont:3,qual:5,useful:3,reply:{author:'João Silva',when:'ontem',text:'Obrigado pelo feedback, Carlos. Tens razão sobre o atraso — apanhei trânsito na hora de ponta. Vou organizar-me melhor da próxima vez!'}},
     {id:4,rating:2,title:'Ficou aquém',author:'Cliente Anónimo',initials:'CA',color:'#6B7280',when:'há 3 dias',text:'O resultado ficou abaixo do que esperava e não recomendo.',com:2,pont:2,qual:1,useful:0}
   ]; }
-  autoReply(){ const r=['Perfeito, muito obrigada!','Ótimo, fico à espera.','Combinado então.','Boa! Até já.']; return r[Math.floor(Math.random()*r.length)]; }
-  updateMsg(id,status){ this.setState(s=>({chatMsgs:s.chatMsgs.map(m=>m.id===id?{...m,status}:m)})); }
-  openChat(c){ const opened={...(this.state.openedChats||{})}; opened[c.id]=true; [this._m1,this._m2,this._m3,this._m4].forEach(clearTimeout); this.setState({screen:'chatthread',chatConvo:c,chatMsgs:this.seedThread(c),typingOn:false,mediaOpen:false,openedChats:opened,msgDraft:''}); }
-  sendMsg(){ const t=(this.state.msgDraft||'').trim(); if(!t)return; const id=Date.now(); const clk=this.nowClock();
-    this.setState(s=>({chatMsgs:[...s.chatMsgs,{id,side:'out',text:t,time:clk,status:'sending'}],msgDraft:''}));
-    [this._m1,this._m2,this._m3,this._m4].forEach(clearTimeout);
-    this._m1=setTimeout(()=>this.updateMsg(id,'sent'),500);
-    this._m2=setTimeout(()=>this.updateMsg(id,'delivered'),1150);
-    this._m3=setTimeout(()=>{ this.updateMsg(id,'read'); this.setState({typingOn:true}); },1950);
-    this._m4=setTimeout(()=>{ const rid=Date.now()+1; this.setState(s=>({typingOn:false,chatMsgs:[...s.chatMsgs,{id:rid,side:'in',text:this.autoReply(),time:this.nowClock(),status:'read'}]})); },3400);
+  async loadChats(){
+    if(!this.state.session) return;
+    this.setState({chatsLoading:true});
+    const myId=this.state.session.user.id;
+    const { data:convRows } = await sb.from('conversations').select('id,candidate_id,company_id,job_id,last_message_at,jobs(title),companies(name)').order('last_message_at',{ascending:false});
+    const rows=convRows||[];
+    const candidateIds=[...new Set(rows.map(r=>r.candidate_id))];
+    const { data:profiles } = candidateIds.length ? await sb.from('public_profiles').select('id,full_name').in('id',candidateIds) : {data:[]};
+    const nameById=new Map((profiles||[]).map(p=>[p.id,p.full_name]));
+    const convIds=rows.map(r=>r.id);
+    const lastMsgByConv=new Map(), unreadByConv=new Map();
+    if(convIds.length){
+      const { data:msgRows } = await sb.from('messages').select('conversation_id,content,created_at,sender_id,read_at').in('conversation_id',convIds).order('created_at',{ascending:true});
+      (msgRows||[]).forEach(m=>{
+        lastMsgByConv.set(m.conversation_id, m);
+        if(m.sender_id!==myId && !m.read_at) unreadByConv.set(m.conversation_id, (unreadByConv.get(m.conversation_id)||0)+1);
+      });
+    }
+    const chats=rows.map(r=>{
+      const isCandidateSide=r.candidate_id===myId;
+      const otherName=isCandidateSide?(r.companies?.name||'Empresa'):(nameById.get(r.candidate_id)||'Candidato');
+      const last=lastMsgByConv.get(r.id);
+      return { id:r.id, otherName, jobTitle:r.jobs?.title||'', last_message_at:r.last_message_at,
+        lastText:last?last.content:'', lastIsMine:last?last.sender_id===myId:false,
+        unread:unreadByConv.get(r.id)||0 };
+    });
+    this.setState({chatsData:chats, chatsLoading:false});
   }
-  openMedia(){ this.setState({mediaOpen:true,selectedMedia:[],mediaCaption:''}); }
-  toggleMedia(i){ const sel=[...(this.state.selectedMedia||[])]; const idx=sel.indexOf(i); idx>=0?sel.splice(idx,1):sel.push(i); this.setState({selectedMedia:sel}); }
-  sendMedia(){ const sel=this.state.selectedMedia||[]; if(!sel.length){ this.showToast('Escolhe pelo menos uma foto'); return; } const id=Date.now(); const cap=(this.state.mediaCaption||'').trim(); const clk=this.nowClock();
-    this.setState(s=>({mediaOpen:false,chatMsgs:[...s.chatMsgs,{id,side:'out',type:'image',photos:sel.length,caption:cap,time:clk,status:'sending'}]}));
-    [this._m1,this._m2,this._m3].forEach(clearTimeout);
-    this._m1=setTimeout(()=>this.updateMsg(id,'sent'),800);
-    this._m2=setTimeout(()=>this.updateMsg(id,'delivered'),1600);
-    this._m3=setTimeout(()=>this.updateMsg(id,'read'),2400);
+  async openConversation(convId){
+    if(this._msgChannel) this.unsubscribeConversation();
+    this.setState({screen:'chatthread', activeConversationId:convId, chatMessagesLoading:true, chatMessagesData:[], msgDraft:''});
+    await this.loadConversationMessages(convId);
+    this.subscribeToConversation(convId);
   }
-  insertEmoji(){ this.setState(s=>({msgDraft:(s.msgDraft||'')+'\uD83D\uDE42'})); }
-  showMsgNotif(){ this.setState({msgNotifOpen:true}); clearTimeout(this._mn); this._mn=setTimeout(()=>this.setState({msgNotifOpen:false}),5000); }
-  capturePhoto(){ const c=[...(this.state.captured||[])]; const id=100+c.length; c.push(id); this.setState({captured:c,selectedMedia:[...(this.state.selectedMedia||[]),id],mediaTab:'galeria'}); this.showToast('Foto capturada'); }
-  sendFile(name){ const id=Date.now(); const clk=this.nowClock(); this.setState(s=>({mediaOpen:false,chatMsgs:[...s.chatMsgs,{id,side:'out',type:'file',fileName:name,time:clk,status:'sending'}]})); [this._m1,this._m2,this._m3].forEach(clearTimeout); this._m1=setTimeout(()=>this.updateMsg(id,'sent'),700); this._m2=setTimeout(()=>this.updateMsg(id,'delivered'),1500); this._m3=setTimeout(()=>this.updateMsg(id,'read'),2300); }
+  async loadConversationMessages(convId){
+    const { data } = await sb.from('messages').select('id,sender_id,content,created_at,read_at').eq('conversation_id',convId).order('created_at',{ascending:true});
+    this.setState({chatMessagesData:data||[], chatMessagesLoading:false});
+    const myId=this.state.session.user.id;
+    const unreadIds=(data||[]).filter(m=>m.sender_id!==myId && !m.read_at).map(m=>m.id);
+    if(unreadIds.length) await sb.from('messages').update({read_at:new Date().toISOString()}).in('id',unreadIds);
+  }
+  subscribeToConversation(convId){
+    this._msgChannel=sb.channel('conv-'+convId).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'conversation_id=eq.'+convId},(payload)=>{
+      this.setState(s=>({chatMessagesData:[...(s.chatMessagesData||[]), payload.new]}));
+      const myId=this.state.session.user.id;
+      if(payload.new.sender_id!==myId) sb.from('messages').update({read_at:new Date().toISOString()}).eq('id',payload.new.id).then(()=>{});
+    }).subscribe();
+  }
+  unsubscribeConversation(){ if(this._msgChannel){ sb.removeChannel(this._msgChannel); this._msgChannel=null; } }
+  backToChatsList(){ this.unsubscribeConversation(); this.setState({screen:'chats', activeConversationId:null}); this.loadChats(); }
+  async sendMessage(){
+    const text=(this.state.msgDraft||'').trim();
+    const convId=this.state.activeConversationId;
+    if(!text || !convId) return;
+    this.setState({msgDraft:''});
+    const { error } = await sb.from('messages').insert({ conversation_id:convId, sender_id:this.state.session.user.id, content:text });
+    if(error) this.showToast('N\u00E3o foi poss\u00EDvel enviar a mensagem.');
+  }
+  insertEmoji(){ this.setState(s=>({msgDraft:(s.msgDraft||'')+'🙂'})); }
+  async startConversation(candidateId, companyId, jobId){
+    const { data:existing } = await sb.from('conversations').select('id').eq('candidate_id',candidateId).eq('company_id',companyId).eq('job_id',jobId).maybeSingle();
+    let convId=existing?.id;
+    if(!convId){
+      const { data, error } = await sb.from('conversations').insert({ candidate_id:candidateId, company_id:companyId, job_id:jobId }).select().single();
+      if(error){ this.showToast('N\u00E3o foi poss\u00EDvel iniciar a conversa.'); return; }
+      convId=data.id;
+    }
+    this.openConversation(convId);
+  }
   otpInput(e){
     const el=e.target; const v=el.value.replace(/[^0-9]/g,'').slice(-1); el.value=v;
     if(!this._otpDigits) this._otpDigits=['','','','','',''];
@@ -2602,7 +2515,8 @@ class Component extends DCLogic {
     const cand=pendingApplicants[S.candIndex%(pendingApplicants.length||1)]||{name:'',initials:'',color:primary,headline:'',match:0,years:0,rating:'',reviews:0,bio:'',applied:''};
     const tableCandidates=(S.screeningApplicants||[]).map(c=>({...c,
       statusLabel:APP_STATUS_LABEL_MAP[c.status]||c.status, statusColor:APP_STATUS_COLOR_MAP[c.status]||'#6B7280',
-      onAccept:()=>this.setApplicationStatus(c.id,'accepted'), onReject:()=>this.setApplicationStatus(c.id,'rejected')}));
+      onAccept:()=>this.setApplicationStatus(c.id,'accepted'), onReject:()=>this.setApplicationStatus(c.id,'rejected'),
+      onMessage:()=>{ if(S.company&&c.candidate_id) this.startConversation(c.candidate_id, S.company.id, S.screeningJobId); }}));
     const screenFilters=[];
 
     // app shell — used to be a centered, rounded "device mockup" card
@@ -2686,53 +2600,32 @@ class Component extends DCLogic {
     const toAuthSignup=()=>this.setState({screen:'auth',authTab:'signup',authStep:'form',errors:{}});
 
     // ---- Messaging ----
-    const statusMeta={online:['Online','#10B981'],away:['Ausente','#FBBF24'],offline:['Offline','#B6BCC4']};
-    const mconvos=this.conversations();
-    const openedChats=S.openedChats||{};
-    const convosView=mconvos.map(c=>{
-      const [slab,scol]=statusMeta[c.status];
-      const unread=openedChats[c.id]?0:c.unread;
-      return {...c, statusLabel:slab, statusColor:scol, unread, hasUnread:unread>0,
-        isRead:c.dir==='out'&&c.lastStatus==='read'&&unread===0,
-        avatarStyle:`width:48px;height:48px;flex:none;border-radius:999px;background:${c.color};color:#fff;display:flex;align-items:center;justify-content:center;font:800 16px 'Inter',sans-serif`,
-        dotStyle:`position:absolute;right:-1px;bottom:-1px;width:14px;height:14px;border-radius:999px;border:2.5px solid #fff;background:${scol}${c.status==='online'?';animation:sbPulse 2.4s infinite':''}`,
-        onOpen:()=>this.openChat(c)};
-    });
+    const myId=S.session?.user?.id;
     const chatQ=(S.chatQuery||'').toLowerCase().trim();
+    const convosView=(S.chatsData||[]).map(c=>({
+      id:c.id, name:c.otherName, role:c.jobTitle||'', last:c.lastText||'Sem mensagens ainda',
+      time:c.last_message_at?relativeTimePt(c.last_message_at):'',
+      unread:c.unread, hasUnread:c.unread>0, isRead:c.lastIsMine&&c.unread===0&&!!c.lastText,
+      initials:(c.otherName||'?').slice(0,2).toUpperCase(),
+      avatarStyle:`width:48px;height:48px;flex:none;border-radius:999px;background:${colorForName(c.otherName)};color:#fff;display:flex;align-items:center;justify-content:center;font:800 16px 'Inter',sans-serif`,
+      dotStyle:'display:none',
+      onOpen:()=>this.openConversation(c.id)}));
     const convosFiltered=chatQ?convosView.filter(c=>(c.name+' '+c.last).toLowerCase().includes(chatQ)):convosView;
-    const cc=S.chatConvo||mconvos[0];
-    const [cclab,cccol]=statusMeta[cc.status];
-    const grads4=['linear-gradient(135deg,#0E4C92,#2A86D0)','linear-gradient(135deg,#0F766E,#14B8A6)','linear-gradient(135deg,#B45309,#F59E0B)','linear-gradient(135deg,#BE123C,#FB7185)'];
-    let _prevSide=null;
-    const chatMsgsView=S.chatMsgs.map(m=>{
-      const out=m.side==='out'; const showAvatar=!out&&_prevSide!==m.side; _prevSide=m.side;
-      const isImage=m.type==='image'; const st=m.status;
-      const tickColor=st==='read'?'#BFE3FF':'rgba(255,255,255,.82)';
-      return {...m, isOut:out,isIn:!out,isImage,isFile:m.type==='file',hasText:!isImage&&m.type!=='file'&&!!m.text,hasCaption:isImage&&!!m.caption,
-        showAvatar,hideAvatar:!out&&!showAvatar,initials:cc.initials,
-        miniAvatarStyle:`width:26px;height:26px;flex:none;border-radius:999px;background:${cc.color};color:#fff;display:flex;align-items:center;justify-content:center;font:700 11px 'Inter',sans-serif`,
+    const activeChat=(S.chatsData||[]).find(c=>c.id===S.activeConversationId)||{otherName:'',jobTitle:''};
+    let _prevSender=null;
+    const chatMsgsView=(S.chatMessagesData||[]).map(m=>{
+      const out=m.sender_id===myId; const showAvatar=!out&&_prevSender!==m.sender_id; _prevSender=m.sender_id;
+      return { id:m.id, isOut:out, hasText:!!m.content, text:m.content, isImage:false, isFile:false, hasCaption:false,
+        time:new Date(m.created_at).toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'}),
+        showAvatar, hideAvatar:!out&&!showAvatar, initials:(activeChat.otherName||'?').slice(0,2).toUpperCase(),
+        miniAvatarStyle:`width:26px;height:26px;flex:none;border-radius:999px;background:${colorForName(activeChat.otherName)};color:#fff;display:flex;align-items:center;justify-content:center;font:700 11px 'Inter',sans-serif`,
         spacerStyle:'width:26px;flex:none',
         rowStyle:`display:flex;gap:7px;align-items:flex-end;justify-content:${out?'flex-end':'flex-start'};animation:msgIn .22s ease both`,
         bubbleStyle:`max-width:76%;${out?'background:#D9821F;color:#fff;border-radius:16px 16px 5px 16px;box-shadow:0 2px 7px -3px rgba(217,130,31,.6)':'background:#F0F2F5;color:#1F2937;border-radius:16px 16px 16px 5px'};padding:8px 12px 6px`,
         metaStyle:`display:flex;align-items:center;gap:4px;justify-content:flex-end;margin-top:3px;font:500 10.5px 'Inter',sans-serif;color:${out?'rgba(255,255,255,.85)':'#9CA3AF'}`,
-        imgStyle:`width:210px;max-width:58vw;height:150px;border-radius:11px;background:${grads4[(m.id||0)%4]}${m.caption?';margin-bottom:6px':''}`,
-        showSending:out&&st==='sending',showSingle:out&&st==='sent',showDouble:out&&(st==='delivered'||st==='read'),tickColor};
+        showSending:false, showSingle:out&&!m.read_at, showDouble:out&&!!m.read_at, tickColor:m.read_at?'#BFE3FF':'rgba(255,255,255,.82)' };
     });
     const canSend=(S.msgDraft||'').trim().length>0;
-    const grads6=['linear-gradient(135deg,#0E4C92,#3B82F6)','linear-gradient(135deg,#0F766E,#2DD4BF)','linear-gradient(135deg,#B45309,#FBBF24)','linear-gradient(135deg,#BE123C,#FB7185)','linear-gradient(135deg,#6D28D9,#A78BFA)','linear-gradient(135deg,#155E75,#22D3EE)'];
-    const mediaSel=S.selectedMedia||[];
-    const gradCap='linear-gradient(135deg,#0E7A5A,#10B981)';
-    const capturedArr=S.captured||[];
-    const mediaTiles=[...capturedArr,0,1,2,3,4,5].map(i=>{ const sel=mediaSel.includes(i); const isCap=i>=100; return {i,selected:sel,isCap,
-      tileStyle:`position:relative;aspect-ratio:1;border-radius:12px;background:${isCap?gradCap:grads6[i]};cursor:pointer;border:3px solid ${sel?'#D9821F':'transparent'};transition:border-color .15s ease,transform .15s ease`,
-      checkStyle:`position:absolute;right:7px;top:7px;width:23px;height:23px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:${sel?'#D9821F':'rgba(255,255,255,.55)'};border:1.5px solid ${sel?'#D9821F':'rgba(255,255,255,.9)'};transition:background .15s ease`,
-      onToggle:()=>this.toggleMedia(i)}; });
-    const mediaTab=S.mediaTab||'galeria';
-    const mtab=(k)=>`flex:1;height:44px;border-radius:11px;cursor:pointer;font:${mediaTab===k?'700':'600'} 13px 'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:7px;border:1.5px solid ${mediaTab===k?'#0E4C92':'#E5E7EB'};background:${mediaTab===k?'#E9F1FA':'#fff'};color:${mediaTab===k?'#0E4C92':'#6B7280'}`;
-    const fileDefs=[['Fatura_reparação.pdf','PDF','#DC2626'],['Orçamento.docx','DOC','#0E4C92'],['Foto_antes.png','IMG','#0F766E'],['Comprovativo.pdf','PDF','#DC2626']];
-    const mediaFiles=fileDefs.map(([name,kind,color])=>({name,kind,
-      badgeStyle:`width:40px;height:40px;flex:none;border-radius:9px;background:${color}1A;color:${color};font:800 11px 'Inter',sans-serif;display:flex;align-items:center;justify-content:center`,
-      onPick:()=>this.sendFile(name)}));
     // ---- Job filters ----
     const filterDefs=[
       {key:'local',label:'Localização',options:['Luanda','Talatona','Benguela','Maianga','Ingombota','Kilamba']},
@@ -2753,7 +2646,6 @@ class Component extends DCLogic {
     const initials=(profileName||'').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'?';
     const seekerSkillsReal=myProfile?.skills||[];
     const profileMemberSince=myProfile?.created_at?new Date(myProfile.created_at).getFullYear():'';
-    const infoRecent=this.seedThread(cc).slice(-3).reverse().map(m=>({text:m.text,time:m.time}));
     // ---- Ratings & Reviews ----
     const starColor=['#D8DEE7','#EF4444','#FB923C','#FCD34D','#FBBF24','#10B981'];
     const starText=['','Péssimo','Fraco','Razoável','Muito bom','Excelente'];
@@ -2885,27 +2777,21 @@ class Component extends DCLogic {
       twoFATog,twoFAOn:S.twoFA,twoFALabel:S.twoFA?'Ativada':'Desativada',
       deleteOpen:S.deleteOpen,openDelete:()=>this.setState({deleteOpen:true}),closeDelete:()=>this.setState({deleteOpen:false}),confirmDelete:()=>this.deleteAccount(),
       logout:()=>this.logout(),
-      faqTopics,openSupportChat:()=>this.openChat(this.conversations()[0]),emailSupport:()=>this.showToast('A abrir o teu email…'),reportBug:()=>this.showToast('A abrir formulário de bug…'),communityLink:()=>this.showToast('A abrir a comunidade…'),careersLink:()=>this.showToast('A abrir carreiras…'),blogLink:()=>this.showToast('A abrir o blog…'),
-      convos:convosFiltered,convosEmpty:convosFiltered.length===0,chatQuery:S.chatQuery,
+      faqTopics,openSupportChat:()=>this.setState({screen:'chats'}),emailSupport:()=>this.showToast('A abrir o teu email…'),reportBug:()=>this.showToast('A abrir formulário de bug…'),communityLink:()=>this.showToast('A abrir a comunidade…'),careersLink:()=>this.showToast('A abrir carreiras…'),blogLink:()=>this.showToast('A abrir o blog…'),
+      convos:convosFiltered,convosEmpty:!S.chatsLoading&&convosFiltered.length===0,chatsLoading:S.chatsLoading,chatQuery:S.chatQuery,
       onChatSearch:(e)=>this.setState({chatQuery:e.target.value}),
-      backToChats:()=>this.setState({screen:'chats'}),openInfo:()=>this.setState({screen:'chatinfo'}),
-      chatName:cc.name,chatInitials:cc.initials,
-      chatAvatarStyle:`width:40px;height:40px;flex:none;border-radius:999px;background:${cc.color};color:#fff;display:flex;align-items:center;justify-content:center;font:800 15px 'Inter',sans-serif`,
-      chatHeaderDot:`position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:999px;border:2px solid #fff;background:${S.typingOn?'#D9821F':cccol}`,
-      chatStatusText:S.typingOn?'A escrever…':cclab,
-      chatStatusStyle:`font:600 12px 'Inter',sans-serif;color:${S.typingOn?'#D9821F':cccol}`,
-      chatMsgs:chatMsgsView,typingOn:S.typingOn,typingInitials:cc.initials,
-      typingAvatarStyle:`width:26px;height:26px;flex:none;border-radius:999px;background:${cc.color};color:#fff;display:flex;align-items:center;justify-content:center;font:700 11px 'Inter',sans-serif`,
+      backToChats:()=>this.backToChatsList(),openInfo:()=>this.setState({screen:'chatinfo'}),
+      chatName:activeChat.otherName||'Conversa',chatInitials:(activeChat.otherName||'?').slice(0,2).toUpperCase(),
+      chatAvatarStyle:`width:40px;height:40px;flex:none;border-radius:999px;background:${colorForName(activeChat.otherName)};color:#fff;display:flex;align-items:center;justify-content:center;font:800 15px 'Inter',sans-serif`,
+      chatHeaderDot:'display:none',
+      chatStatusText:activeChat.jobTitle||'',
+      chatStatusStyle:`font:600 12px 'Inter',sans-serif;color:#9CA3AF`,
+      chatMsgs:chatMsgsView,chatMessagesLoading:S.chatMessagesLoading,
       msgDraft:S.msgDraft,onMsgInput:(e)=>this.setState({msgDraft:e.target.value}),
-      onMsgKey:(e)=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); this.sendMsg(); } },
-      canSend,sendMsg:()=>this.sendMsg(),openMedia:()=>this.openMedia(),insertEmoji:()=>this.insertEmoji(),
+      onMsgKey:(e)=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); this.sendMessage(); } },
+      canSend,sendMsg:()=>this.sendMessage(),insertEmoji:()=>this.insertEmoji(),
       sendBtnStyle:`width:46px;height:46px;flex:none;border:none;border-radius:13px;display:flex;align-items:center;justify-content:center;transition:transform .15s ease,background .2s ease;background:${canSend?'#D9821F':'#E5E7EB'};cursor:${canSend?'pointer':'not-allowed'};box-shadow:${canSend?'0 9px 18px -9px rgba(217,130,31,.95)':'none'}`,
-      mediaOpen:S.mediaOpen,closeMedia:()=>this.setState({mediaOpen:false}),sendMedia:()=>this.sendMedia(),
-      mediaTiles,mediaCaption:S.mediaCaption,onMediaCaption:(e)=>this.setState({mediaCaption:e.target.value}),
-      camTab:mediaTab==='camara',galTab:mediaTab==='galeria',fileTab:mediaTab==='ficheiros',
-      mediaTabCamStyle:mtab('camara'),mediaTabGalStyle:mtab('galeria'),mediaTabFileStyle:mtab('ficheiros'),
-      setCamTab:()=>this.setState({mediaTab:'camara'}),setGalTab:()=>this.setState({mediaTab:'galeria'}),setFileTab:()=>this.setState({mediaTab:'ficheiros'}),
-      capturePhoto:()=>this.capturePhoto(),mediaFiles,stopProp:(e)=>e.stopPropagation(),
+      stopProp:(e)=>e.stopPropagation(),
       isRating:S.screen==='rating',isReviews:S.screen==='reviews',
       rateReqOpen:S.rateReqOpen,closeRateReq:()=>this.setState({rateReqOpen:false}),rateNow:()=>this.setState({rateReqOpen:false}),
       rateLater:()=>this.setState({rateReqOpen:false,screen:home}),
@@ -2961,9 +2847,12 @@ class Component extends DCLogic {
       myApplications:(S.myApplicationsData||[]).map(a=>{
         const companyName=a.jobs?.companies?.name||'—';
         const st=APP_STATUS_LABEL_MAP[a.status]||a.status, stColor=APP_STATUS_COLOR_MAP[a.status]||'#6B7280';
+        const companyId=a.jobs?.companies?.id, jobId=a.jobs?.id||a.job_id;
         return { title:a.jobs?.title||'Vaga removida', company:companyName, applied:relativeTimePt(a.created_at),
           logo:companyName.slice(0,2).toUpperCase(), logoBg:colorForName(companyName),
-          statusLabel:st, statusColor:stColor, statusBg:stColor+'1A' };
+          statusLabel:st, statusColor:stColor, statusBg:stColor+'1A',
+          canMessage:!!(companyId&&jobId),
+          onMessage:()=>{ if(companyId&&jobId) this.startConversation(this.state.session.user.id, companyId, jobId); } };
       }),
       // saved jobs
       savedLoading:S.savedLoading,
@@ -2977,16 +2866,8 @@ class Component extends DCLogic {
           onUnsave:()=>this.unsaveJob(s.id) };
       }),
       saveEdit:()=>this.saveMyProfile(),
-      mediaSendLabel:mediaSel.length?('Enviar '+mediaSel.length+(mediaSel.length>1?' fotos':' foto')):'Enviar fotos',
-      msgNotifOpen:S.msgNotifOpen,showMsgNotif:()=>this.showMsgNotif(),closeMsgNotif:()=>this.setState({msgNotifOpen:false}),
-      notifName:mconvos[0].name,notifInitials:mconvos[0].initials,notifText:'Oi João! Pode vir hoje?',
-      openFromNotif:()=>this.openChat(mconvos[0]),
-      infoName:cc.name,infoInitials:cc.initials,infoRole:cc.role,infoRating:cc.rating,infoReviews:cc.reviews,infoYears:cc.years,infoRecent,
-      infoBigAvatar:`width:84px;height:84px;flex:none;border-radius:999px;background:${cc.color};color:#fff;display:flex;align-items:center;justify-content:center;font:800 30px 'Inter',sans-serif`,
-      infoStatusStyle:`display:inline-flex;align-items:center;gap:6px;font:700 12px 'Inter',sans-serif;color:${cccol}`,
-      infoStatusDot:`width:8px;height:8px;border-radius:999px;background:${cccol}`,infoStatusLabel:cclab,
-      muteChat:()=>this.showToast('Conversa silenciada'),blockChat:()=>this.showToast('Contacto bloqueado'),reportChat:()=>this.showToast('Denúncia enviada à moderação'),
-      callChat:()=>this.showToast('A ligar…'),locChat:()=>this.showToast('A abrir localização…'),
+      infoName:activeChat.otherName||'',infoInitials:(activeChat.otherName||'?').slice(0,2).toUpperCase(),infoRole:activeChat.jobTitle||'',
+      infoBigAvatar:`width:84px;height:84px;flex:none;border-radius:999px;background:${colorForName(activeChat.otherName)};color:#fff;display:flex;align-items:center;justify-content:center;font:800 30px 'Inter',sans-serif`,
       isWorkTrack:S.screen==='worktrack',isCompanyTrack:S.screen==='companytrack',isNotify:S.screen==='notify',
       isLoading:S.screen==='loading',
       ldSplash:S.ldView==='splash',ldProgress:S.ldView==='progress',ldStages:S.ldView==='stages',ldComplete:S.ldView==='complete',ldError:S.ldView==='error',
@@ -3011,7 +2892,7 @@ class Component extends DCLogic {
       openNativeGps:()=>this.showToast('A abrir navegação nativa…'),
       startWork:()=>this.startWork(),arriveWork:()=>this.arriveWork(false),cancelWork:()=>this.cancelWork(),resetWork:()=>this.resetWork(),
       contactEmployer:()=>this.showToast('A ligar à Sra. Maria…'),
-      callWorker:()=>this.showToast('A ligar ao João…'),msgWorker:()=>this.openChat(this.conversations()[0]),
+      callWorker:()=>this.showToast('A ligar ao João…'),msgWorker:()=>this.setState({screen:'chats'}),
       isOnboarding:S.screen==='onboarding',isAuth:S.screen==='auth',isVerify:S.screen==='verify',isJobs:S.screen==='jobs',isJobDetail:S.screen==='jobdetail',isProfile:S.screen==='profile',isPost:S.screen==='post',isDashboard:S.screen==='dashboard',isScreening:S.screen==='screening',
       isApplications:S.screen==='applications',isSaved:S.screen==='saved',isCompanyProfile:S.screen==='companyprofile',
       cpName:(S.company&&S.company.name)||'',cpLocation:(S.company&&S.company.location)||'',
@@ -3200,6 +3081,7 @@ class Component extends DCLogic {
       acceptCand:()=>{ if(!cand.id)return; this.setApplicationStatus(cand.id,'accepted'); },
       nextCand:()=>this.setState({candIndex:S.candIndex+1}),
       interviewCand:()=>{ if(!cand.id)return; this.setApplicationStatus(cand.id,'interview'); },
+      messageCand:()=>{ if(S.company&&cand.candidate_id) this.startConversation(cand.candidate_id, S.company.id, S.screeningJobId); },
       screenFilters,tableCandidates
     };
   }
