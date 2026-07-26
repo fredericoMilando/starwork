@@ -1698,35 +1698,18 @@
             </div>
             <div style="font:700 12px 'Inter',sans-serif;color:#9CA3AF;letter-spacing:.05em;margin:22px 4px 10px">EMAIL</div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #EAEDF2;border-radius:13px;padding:14px 16px;box-shadow:0 1px 2px rgba(9,42,74,.05)"><span style="font:600 14px 'Inter',sans-serif;color:#374151">Notificações por email</span><button onClick="{{ emailTog.onClick }}" style="{{ emailTog.trackStyle }}"><span style="{{ emailTog.knobStyle }}"></span></button></div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #EAEDF2;border-radius:13px;padding:14px 16px;margin-top:10px;box-shadow:0 1px 2px rgba(9,42,74,.05)"><span style="font:600 14px 'Inter',sans-serif;color:#374151">Frequência</span><select value="{{ emailFreq }}" onChange="{{ onEmailFreq }}" style="height:38px;padding:0 12px;border:1.5px solid #E5E7EB;border-radius:9px;font:600 13px 'Inter',sans-serif;color:#1F2937;background:#fff;outline:none;cursor:pointer"><option value="immediate">Imediato</option><option value="daily">Diário</option><option value="weekly">Semanal</option></select></div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #EAEDF2;border-radius:13px;padding:14px 16px;margin-top:10px;box-shadow:0 1px 2px rgba(9,42,74,.05)"><span style="font:600 14px 'Inter',sans-serif;color:#374151">Newsletter semanal (dicas)</span><button onClick="{{ newsTog.onClick }}" style="{{ newsTog.trackStyle }}"><span style="{{ newsTog.knobStyle }}"></span></button></div>
             <div style="font:700 12px 'Inter',sans-serif;color:#9CA3AF;letter-spacing:.05em;margin:22px 4px 10px">SMS</div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #EAEDF2;border-radius:13px;padding:14px 16px;box-shadow:0 1px 2px rgba(9,42,74,.05)"><div><div style="font:600 14px 'Inter',sans-serif;color:#374151">Notificações por SMS</div><div style="margin-top:2px;font:500 12px 'Inter',sans-serif;color:#9CA3AF">Pode ter custos · desativado por omissão</div></div><button onClick="{{ smsTog.onClick }}" style="{{ smsTog.trackStyle }}"><span style="{{ smsTog.knobStyle }}"></span></button></div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #EAEDF2;border-radius:13px;padding:14px 16px;margin-top:10px;box-shadow:0 1px 2px rgba(9,42,74,.05)"><span style="font:600 14px 'Inter',sans-serif;color:#374151">Apenas mensagens urgentes</span><button onClick="{{ smsUrgentTog.onClick }}" style="{{ smsUrgentTog.trackStyle }}"><span style="{{ smsUrgentTog.knobStyle }}"></span></button></div>
-            <button onClick="{{ savePrefsToast }}" style="width:100%;height:52px;margin-top:22px;border:none;border-radius:12px;background:#D9821F;color:#fff;font:700 15px 'Inter',sans-serif;cursor:pointer;box-shadow:0 12px 24px -14px rgba(217,130,31,.9)">Guardar preferências</button>
           </div>
         </sc-if>
 
-        <!-- PRIVACY -->
+        <!-- PRIVACY / DADOS -->
         <sc-if value="{{ setPrivacyView }}">
-          <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #EEF1F5;background:#fff"><button onClick="{{ backToSettings }}" style="width:36px;height:36px;flex:none;border:none;border-radius:10px;background:#F3F4F6;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#E5E7EB"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button><span style="font:700 16px 'Inter',sans-serif;color:#1F2937">Privacidade & Segurança</span></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #EEF1F5;background:#fff"><button onClick="{{ backToSettings }}" style="width:36px;height:36px;flex:none;border:none;border-radius:10px;background:#F3F4F6;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#E5E7EB"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button><span style="font:700 16px 'Inter',sans-serif;color:#1F2937">Privacidade & Dados</span></div>
           <div style="padding:22px;max-width:600px;margin:0 auto">
-            <div style="background:#fff;border:1px solid #EAEDF2;border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(9,42,74,.05)">
-              <div style="font:800 15px 'Inter',sans-serif;color:#1F2937;margin-bottom:6px">Quem pode ver o meu perfil</div>
-              <sc-for list="{{ profVis }}" as="o" hint-placeholder-count="4"><button onClick="{{ o.onClick }}" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:10px 0"><span style="{{ o.dotStyle }}"><sc-if value="{{ o.sel }}"><span style="width:10px;height:10px;border-radius:999px;background:#0E4C92"></span></sc-if></span><span style="font:600 14px 'Inter',sans-serif;color:#374151">{{ o.label }}</span></button></sc-for>
-            </div>
-            <div style="background:#fff;border:1px solid #EAEDF2;border-radius:16px;padding:16px 18px;margin-top:14px;box-shadow:0 1px 2px rgba(9,42,74,.05)">
-              <div style="font:800 15px 'Inter',sans-serif;color:#1F2937;margin-bottom:6px">Quem me pode enviar mensagens</div>
-              <sc-for list="{{ msgVis }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.onClick }}" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:10px 0"><span style="{{ o.dotStyle }}"><sc-if value="{{ o.sel }}"><span style="width:10px;height:10px;border-radius:999px;background:#0E4C92"></span></sc-if></span><span style="font:600 14px 'Inter',sans-serif;color:#374151">{{ o.label }}</span></button></sc-for>
-            </div>
-            <div style="font:700 12px 'Inter',sans-serif;color:#9CA3AF;letter-spacing:.05em;margin:22px 4px 10px">BLOQUEADOS · {{ blockedCount }}</div>
-            <div style="display:flex;flex-direction:column;gap:10px">
-              <sc-for list="{{ blockedView }}" as="b" hint-placeholder-count="2">
-                <div style="display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #EAEDF2;border-radius:14px;padding:13px 16px;box-shadow:0 1px 2px rgba(9,42,74,.05)"><div style="{{ b.avatarStyle }}">{{ b.initials }}</div><div style="flex:1;min-width:0"><div style="font:700 14px 'Inter',sans-serif;color:#1F2937">{{ b.name }}</div><div style="margin-top:2px;font:500 12px 'Inter',sans-serif;color:#9CA3AF">{{ b.type }} · bloqueado {{ b.when }}</div></div><button onClick="{{ b.onUnblock }}" style="flex:none;height:36px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:9px;background:#fff;color:#0E4C92;font:700 12px 'Inter',sans-serif;cursor:pointer" style-hover="border-color:#0E4C92">Desbloquear</button></div>
-              </sc-for>
-            </div>
-            <div style="background:#F5F8FB;border:1px solid #E4ECF4;border-radius:16px;padding:16px 18px;margin-top:16px"><div style="font:700 14px 'Inter',sans-serif;color:#1F2937">Os teus dados (RGPD)</div><div style="margin-top:3px;font:500 13px/1.5 'Inter',sans-serif;color:#6B7280">Recebe um ficheiro .zip com tudo sobre a tua conta.</div><button onClick="{{ exportData }}" style="height:42px;padding:0 16px;margin-top:12px;border:none;border-radius:10px;background:#0E4C92;color:#fff;font:700 13px 'Inter',sans-serif;cursor:pointer;box-shadow:0 10px 20px -12px rgba(14,76,146,.9)">Enviar por email</button></div>
-            <button onClick="{{ savePrefsToast }}" style="width:100%;height:52px;margin-top:20px;border:none;border-radius:12px;background:#D9821F;color:#fff;font:700 15px 'Inter',sans-serif;cursor:pointer;box-shadow:0 12px 24px -14px rgba(217,130,31,.9)">Guardar alterações</button>
+            <div style="background:#F5F8FB;border:1px solid #E4ECF4;border-radius:16px;padding:16px 18px"><div style="font:700 14px 'Inter',sans-serif;color:#1F2937">Os teus dados (RGPD)</div><div style="margin-top:3px;font:500 13px/1.5 'Inter',sans-serif;color:#6B7280">Descarrega um ficheiro .json com o teu perfil, candidaturas, vagas guardadas e notificações.</div><button onClick="{{ exportData }}" style="height:42px;padding:0 16px;margin-top:12px;border:none;border-radius:10px;background:#0E4C92;color:#fff;font:700 13px 'Inter',sans-serif;cursor:pointer;box-shadow:0 10px 20px -12px rgba(14,76,146,.9)">Descarregar os meus dados</button></div>
           </div>
         </sc-if>
 
@@ -1735,42 +1718,18 @@
           <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #EEF1F5;background:#fff"><button onClick="{{ backToSettings }}" style="width:36px;height:36px;flex:none;border:none;border-radius:10px;background:#F3F4F6;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#E5E7EB"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button><span style="font:700 16px 'Inter',sans-serif;color:#1F2937">Conta</span></div>
           <div style="padding:22px;max-width:600px;margin:0 auto">
             <div style="background:#fff;border:1px solid #EAEDF2;border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(9,42,74,.05)">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #F1F3F6"><div><div style="font:500 12px 'Inter',sans-serif;color:#9CA3AF">Email</div><div style="margin-top:2px;font:700 14px 'Inter',sans-serif;color:#1F2937">joao@email.com</div></div><button onClick="{{ changeEmail }}" style="height:36px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:9px;background:#fff;color:#0E4C92;font:700 12px 'Inter',sans-serif;cursor:pointer" style-hover="border-color:#0E4C92">Alterar</button></div>
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px"><div><div style="font:500 12px 'Inter',sans-serif;color:#9CA3AF">Telefone</div><div style="margin-top:2px;font:700 14px 'JetBrains Mono',monospace;color:#1F2937">+244 923 456 789</div></div><button onClick="{{ changePhone }}" style="height:36px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:9px;background:#fff;color:#0E4C92;font:700 12px 'Inter',sans-serif;cursor:pointer" style-hover="border-color:#0E4C92">Alterar</button></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><div style="font:500 12px 'Inter',sans-serif;color:#9CA3AF">Email</div><div style="margin-top:2px;font:700 14px 'Inter',sans-serif;color:#1F2937">{{ settingsEmail }}</div></div><button onClick="{{ changeEmail }}" style="height:36px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:9px;background:#fff;color:#0E4C92;font:700 12px 'Inter',sans-serif;cursor:pointer" style-hover="border-color:#0E4C92">Alterar</button></div>
             </div>
             <div style="background:#fff;border:1px solid #EAEDF2;border-radius:16px;padding:16px 18px;margin-top:14px;box-shadow:0 1px 2px rgba(9,42,74,.05)">
               <div style="font:800 15px 'Inter',sans-serif;color:#1F2937">Palavra-passe</div>
-              <div style="margin-top:3px;font:500 13px 'Inter',sans-serif;color:#9CA3AF">Última alteração há 3 meses</div>
-              <div style="margin-top:8px;display:inline-flex;align-items:center;gap:6px;background:#FEF7E6;color:#92610A;border-radius:8px;padding:6px 10px;font:600 12px 'Inter',sans-serif">Recomendamos alterar regularmente</div>
               <button onClick="{{ changePassword }}" style="display:block;height:44px;padding:0 16px;margin-top:14px;border:1.5px solid #E5E7EB;border-radius:10px;background:#fff;color:#0E4C92;font:700 13px 'Inter',sans-serif;cursor:pointer" style-hover="border-color:#0E4C92">Alterar palavra-passe</button>
-            </div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #EAEDF2;border-radius:16px;padding:16px 18px;margin-top:14px;box-shadow:0 1px 2px rgba(9,42,74,.05)"><div><div style="font:800 15px 'Inter',sans-serif;color:#1F2937">Autenticação 2FA</div><div style="margin-top:2px;font:500 13px 'Inter',sans-serif;color:#9CA3AF">{{ twoFALabel }} · aumenta a segurança</div></div><button onClick="{{ twoFATog.onClick }}" style="{{ twoFATog.trackStyle }}"><span style="{{ twoFATog.knobStyle }}"></span></button></div>
-            <div style="font:700 12px 'Inter',sans-serif;color:#9CA3AF;letter-spacing:.05em;margin:22px 4px 10px">ATIVIDADE RECENTE</div>
-            <div style="background:#fff;border:1px solid #EAEDF2;border-radius:16px;padding:6px 18px;box-shadow:0 1px 2px rgba(9,42,74,.05)">
-              <sc-for list="{{ activity }}" as="a" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #F4F6F9"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 6 9 17l-5-5"></path></svg><span style="flex:1;font:600 14px 'Inter',sans-serif;color:#374151">{{ a.dev }}</span><span style="font:500 12px 'Inter',sans-serif;color:#9CA3AF">{{ a.when }}</span></div></sc-for>
             </div>
             <div style="border:1.5px solid #F3D2D2;border-radius:16px;padding:18px;margin-top:22px;background:#FFFBFB">
               <div style="display:inline-flex;align-items:center;gap:7px;color:#DC2626;font:800 12px 'Inter',sans-serif;letter-spacing:.04em"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.3 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.3a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>ZONA DE PERIGO</div>
               <div style="margin-top:12px;font:800 16px 'Inter',sans-serif;color:#1F2937">Apagar conta</div>
-              <div style="margin-top:4px;font:500 13px/1.5 'Inter',sans-serif;color:#6B7280">Esta ação é irreversível. Serão apagados o perfil, mensagens, histórico de trabalhos e dados pessoais.</div>
+              <div style="margin-top:4px;font:500 13px/1.5 'Inter',sans-serif;color:#6B7280">Vamos registar o teu pedido de eliminação e a nossa equipa processa-o em breve. Vais ser desconectado imediatamente.</div>
               <button onClick="{{ openDelete }}" style="width:100%;height:50px;margin-top:16px;border:none;border-radius:12px;background:#DC2626;color:#fff;font:700 15px 'Inter',sans-serif;cursor:pointer;transition:background .2s ease" style-hover="background:#B91C1C">Apagar a minha conta</button>
             </div>
-          </div>
-        </sc-if>
-
-        <!-- PREFERENCES -->
-        <sc-if value="{{ setPrefsView }}">
-          <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #EEF1F5;background:#fff"><button onClick="{{ backToSettings }}" style="width:36px;height:36px;flex:none;border:none;border-radius:10px;background:#F3F4F6;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#E5E7EB"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button><span style="font:700 16px 'Inter',sans-serif;color:#1F2937">Preferências</span></div>
-          <div style="padding:22px;max-width:600px;margin:0 auto">
-            <div style="background:#fff;border:1px solid #EAEDF2;border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(9,42,74,.05)"><div style="font:800 15px 'Inter',sans-serif;color:#1F2937;margin-bottom:10px">Idioma</div><select value="{{ prefLang }}" onChange="{{ onLang }}" style="width:100%;height:46px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;font:600 14px 'Inter',sans-serif;color:#1F2937;background:#fff;outline:none;cursor:pointer"><option value="pt_AO">Português (Angola)</option><option value="pt_PT">Português (Portugal)</option><option value="en_UK">English (UK)</option><option value="en_US">English (US)</option></select></div>
-            <div style="background:#fff;border:1px solid #EAEDF2;border-radius:16px;padding:16px 18px;margin-top:14px;box-shadow:0 1px 2px rgba(9,42,74,.05)"><div style="font:800 15px 'Inter',sans-serif;color:#1F2937;margin-bottom:6px">Aparência</div><sc-for list="{{ themeOpts }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.onClick }}" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:10px 0"><span style="{{ o.dotStyle }}"><sc-if value="{{ o.sel }}"><span style="width:10px;height:10px;border-radius:999px;background:#0E4C92"></span></sc-if></span><span style="font:600 14px 'Inter',sans-serif;color:#374151">{{ o.label }}</span></button></sc-for></div>
-            <div style="display:flex;gap:12px;margin-top:14px;flex-wrap:wrap">
-              <div style="flex:1;min-width:150px;background:#fff;border:1px solid #EAEDF2;border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(9,42,74,.05)"><div style="font:700 13px 'Inter',sans-serif;color:#374151;margin-bottom:8px">Fuso horário</div><select value="{{ prefTz }}" onChange="{{ onTz }}" style="width:100%;height:44px;padding:0 12px;border:1.5px solid #E5E7EB;border-radius:10px;font:600 13px 'Inter',sans-serif;color:#1F2937;background:#fff;outline:none;cursor:pointer"><option value="utc1">UTC+1 · Luanda</option><option value="utc0">UTC+0 · Lisboa</option><option value="utc2">UTC+2 · Maputo</option></select></div>
-              <div style="flex:1;min-width:150px;background:#fff;border:1px solid #EAEDF2;border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(9,42,74,.05)"><div style="font:700 13px 'Inter',sans-serif;color:#374151;margin-bottom:8px">Moeda</div><select value="{{ prefCurrency }}" onChange="{{ onCurrency }}" style="width:100%;height:44px;padding:0 12px;border:1.5px solid #E5E7EB;border-radius:10px;font:600 13px 'Inter',sans-serif;color:#1F2937;background:#fff;outline:none;cursor:pointer"><option value="AKZ">AKZ (Kwanza)</option><option value="USD">USD (Dólar)</option><option value="EUR">EUR (Euro)</option></select></div>
-            </div>
-            <div style="background:#fff;border:1px solid #EAEDF2;border-radius:16px;padding:16px 18px;margin-top:14px;box-shadow:0 1px 2px rgba(9,42,74,.05)"><div style="font:700 13px 'Inter',sans-serif;color:#374151;margin-bottom:8px">Formato de data</div><select value="{{ prefDate }}" onChange="{{ onDate }}" style="width:100%;height:44px;padding:0 12px;border:1.5px solid #E5E7EB;border-radius:10px;font:600 13px 'Inter',sans-serif;color:#1F2937;background:#fff;outline:none;cursor:pointer"><option value="DD/MM/YYYY">DD/MM/AAAA</option><option value="MM/DD/YYYY">MM/DD/AAAA</option><option value="YYYY-MM-DD">AAAA-MM-DD</option></select></div>
-            <div style="background:#fff;border:1px solid #EAEDF2;border-radius:16px;padding:16px 18px;margin-top:14px;box-shadow:0 1px 2px rgba(9,42,74,.05)"><div style="font:800 15px 'Inter',sans-serif;color:#1F2937;margin-bottom:6px">Acessibilidade</div><sc-for list="{{ accessOpts }}" as="o" hint-placeholder-count="4"><button onClick="{{ o.onClick }}" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:10px 0"><span style="{{ o.boxStyle }}"><sc-if value="{{ o.on }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span><span style="font:600 14px 'Inter',sans-serif;color:#374151">{{ o.label }}</span></button></sc-for></div>
-            <button onClick="{{ savePrefsToast }}" style="width:100%;height:52px;margin-top:20px;border:none;border-radius:12px;background:#D9821F;color:#fff;font:700 15px 'Inter',sans-serif;cursor:pointer;box-shadow:0 12px 24px -14px rgba(217,130,31,.9)">Guardar preferências</button>
           </div>
         </sc-if>
 
@@ -1807,10 +1766,42 @@
         <div onClick="{{ stopProp }}" style="width:100%;max-width:420px;background:#fff;border-radius:20px;padding:26px 24px;text-align:center;box-shadow:0 30px 60px -24px rgba(9,42,74,.5);animation:popIn .3s cubic-bezier(.22,1,.36,1) both">
           <div style="width:60px;height:60px;margin:0 auto;border-radius:999px;background:#FEECEC;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path></svg></div>
           <div style="margin-top:16px;font:800 20px 'Inter',sans-serif;color:#1F2937">Apagar a conta?</div>
-          <p style="margin:8px 0 0;font:400 14px/1.55 'Inter',sans-serif;color:#6B7280">Esta ação é irreversível. A conta será apagada em 30 dias — podes recuperá-la nesse período.</p>
-          <div style="display:flex;flex-direction:column;gap:10px;margin-top:22px">
-            <button onClick="{{ confirmDelete }}" style="width:100%;height:50px;border:none;border-radius:12px;background:#DC2626;color:#fff;font:700 15px 'Inter',sans-serif;cursor:pointer;transition:background .2s ease" style-hover="background:#B91C1C">Sim, apagar a minha conta</button>
+          <p style="margin:8px 0 0;font:400 14px/1.55 'Inter',sans-serif;color:#6B7280">Vamos registar o teu pedido e a equipa StarWork processa-o em breve. Vais ser desconectado de imediato.</p>
+          <textarea value="{{ deleteReason }}" onInput="{{ onDeleteReason }}" rows="2" placeholder="Motivo (opcional)…" style="width:100%;margin-top:14px;padding:10px 12px;border:1.5px solid #E5E7EB;border-radius:10px;font:400 13px/1.4 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff;text-align:left"></textarea>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
+            <button onClick="{{ confirmDelete }}" style="width:100%;height:50px;border:none;border-radius:12px;background:#DC2626;color:#fff;font:700 15px 'Inter',sans-serif;cursor:pointer;transition:background .2s ease" style-hover="background:#B91C1C">{{ deleteCta }}</button>
             <button onClick="{{ closeDelete }}" style="width:100%;height:48px;border:1.5px solid #E5E7EB;border-radius:12px;background:#fff;color:#374151;font:700 15px 'Inter',sans-serif;cursor:pointer">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ================= CHANGE EMAIL MODAL ================= -->
+    <sc-if value="{{ changeEmailOpen }}">
+      <div onClick="{{ closeChangeEmail }}" style="position:absolute;inset:0;z-index:70;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeUp .2s ease both">
+        <div onClick="{{ stopProp }}" style="width:100%;max-width:420px;background:#fff;border-radius:20px;padding:24px;box-shadow:0 30px 60px -24px rgba(9,42,74,.5);animation:popIn .3s cubic-bezier(.22,1,.36,1) both">
+          <div style="font:800 20px 'Inter',sans-serif;color:#1F2937;margin-bottom:14px">Alterar email</div>
+          <sc-if value="{{ changeEmailError }}"><p style="margin:0 0 12px;font:500 13px 'Inter',sans-serif;color:#DC2626">{{ changeEmailError }}</p></sc-if>
+          <label style="display:block"><span style="display:block;font:600 13px 'Inter',sans-serif;color:#374151;margin-bottom:7px">Novo email</span><input value="{{ newEmail }}" onInput="{{ onNewEmail }}" type="email" style="width:100%;height:48px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;font:400 15px 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff"></label>
+          <p style="margin:10px 0 0;font:400 12px/1.5 'Inter',sans-serif;color:#9CA3AF">Vamos enviar um email de confirmação para o novo endereço.</p>
+          <div style="display:flex;gap:10px;margin-top:20px">
+            <button onClick="{{ closeChangeEmail }}" style="flex:1;height:50px;border:1.5px solid #E5E7EB;border-radius:12px;background:#fff;color:#374151;font:700 15px 'Inter',sans-serif;cursor:pointer">Cancelar</button>
+            <button onClick="{{ submitChangeEmail }}" style="flex:1.4;height:50px;border:none;border-radius:12px;background:#0E4C92;color:#fff;font:700 15px 'Inter',sans-serif;cursor:pointer;box-shadow:0 12px 24px -13px rgba(14,76,146,.9)">{{ changeEmailCta }}</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ================= CHANGE PASSWORD MODAL ================= -->
+    <sc-if value="{{ changePasswordOpen }}">
+      <div onClick="{{ closeChangePassword }}" style="position:absolute;inset:0;z-index:70;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeUp .2s ease both">
+        <div onClick="{{ stopProp }}" style="width:100%;max-width:420px;background:#fff;border-radius:20px;padding:24px;box-shadow:0 30px 60px -24px rgba(9,42,74,.5);animation:popIn .3s cubic-bezier(.22,1,.36,1) both">
+          <div style="font:800 20px 'Inter',sans-serif;color:#1F2937;margin-bottom:14px">Alterar palavra-passe</div>
+          <sc-if value="{{ changePasswordError }}"><p style="margin:0 0 12px;font:500 13px 'Inter',sans-serif;color:#DC2626">{{ changePasswordError }}</p></sc-if>
+          <label style="display:block"><span style="display:block;font:600 13px 'Inter',sans-serif;color:#374151;margin-bottom:7px">Nova palavra-passe</span><input value="{{ newPassword2 }}" onInput="{{ onNewPassword2 }}" type="password" style="width:100%;height:48px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;font:400 15px 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff"></label>
+          <div style="display:flex;gap:10px;margin-top:20px">
+            <button onClick="{{ closeChangePassword }}" style="flex:1;height:50px;border:1.5px solid #E5E7EB;border-radius:12px;background:#fff;color:#374151;font:700 15px 'Inter',sans-serif;cursor:pointer">Cancelar</button>
+            <button onClick="{{ submitChangePassword }}" style="flex:1.4;height:50px;border:none;border-radius:12px;background:#0E4C92;color:#fff;font:700 15px 'Inter',sans-serif;cursor:pointer;box-shadow:0 12px 24px -13px rgba(14,76,146,.9)">{{ changePasswordCta }}</button>
           </div>
         </div>
       </div>
@@ -2069,10 +2060,10 @@ class Component extends DCLogic {
       rateOverall:0, rateHover:0, rateCrit:{com:0,pont:0,qual:0,prof:0}, rateComment:'', rateRecommend:null, ratePhotos:[], rateSubmitted:false, rateReqOpen:false,
       reviewLiked:{}, reviewReplies:{}, reviewReplyFor:null, reviewReplyText:'', disputeOpen:false, disputeFor:null, disputeText:'',
       analyticsTab:'overview',
-      settingsView:'home', emailFreq:'immediate', profileVis:'public', msgVis:'everyone', twoFA:false, deleteOpen:false,
+      settingsView:'home', deleteOpen:false, deleteReason:'', deleteSaving:false,
       notifPrefs:{push:true,jobs:true,resp:true,msgs:true,cands:true,email:true,news:true,sms:false,smsUrgent:false},
-      prefs:{lang:'pt_AO',theme:'dark',tz:'utc1',currency:'AKZ',dateFmt:'DD/MM/YYYY',largeFont:false,contrast:false,reduceAnim:false,captions:false},
-      blocked:[{id:1,name:'TechCorp Angola',type:'Empresa',when:'há 3 dias',initials:'TC',color:'#0E4C92'},{id:2,name:'Carlos Neves',type:'Pessoa',when:'há 1 semana',initials:'CN',color:'#0F766E'}],
+      changeEmailOpen:false, newEmail:'', changeEmailError:null, changeEmailSaving:false,
+      changePasswordOpen:false, newPassword2:'', changePasswordError:null, changePasswordSaving:false,
       ldView:(()=>{ try{ if(/(?:screen=)?splash/i.test(location.hash||'')) return 'splash'; }catch(e){} return 'progress'; })(), ldProgress:42, ldStatusIdx:1, ldTipIdx:0, ldRunning:false, ldRetrying:false
     };
   }
@@ -2095,10 +2086,10 @@ class Component extends DCLogic {
   async handleSession(session){
     this.setState({session, authChecked:true});
     if(!session){ this.setState({profile:null, company:null}); return; }
-    const { data:profile, error } = await sb.from('profiles').select('id, role, full_name, verification_status').eq('id', session.user.id).single();
+    const { data:profile, error } = await sb.from('profiles').select('id, role, full_name, verification_status, notif_prefs').eq('id', session.user.id).single();
     if(error || !profile) return;
     const role = profile.role==='company' ? 'recruiter' : 'seeker';
-    this.setState({ profile, role });
+    this.setState({ profile, role, notifPrefs: profile.notif_prefs||this.state.notifPrefs });
     if(this.state.screen==='onboarding' || this.state.screen==='auth' || this.state.screen==='loading'){
       this.go(role==='recruiter' ? 'dashboard' : 'jobs');
     }
@@ -2376,11 +2367,60 @@ class Component extends DCLogic {
   showToast(m){ this.setState({toast:m}); clearTimeout(this._tt); this._tt=setTimeout(()=>this.setState({toast:null}),2600); }
   nowClock(){ const d=new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
   resetRate(){ this.setState({rateOverall:0,rateHover:0,rateCrit:{com:0,pont:0,qual:0,prof:0},rateComment:'',rateRecommend:null,ratePhotos:[],rateSubmitted:false,rateReqOpen:false}); }
-  toggleNotif(k){ this.setState(s=>({notifPrefs:{...s.notifPrefs,[k]:!s.notifPrefs[k]}})); this.showToast('Preferência atualizada'); }
-  togglePref(k){ this.setState(s=>({prefs:{...s.prefs,[k]:!s.prefs[k]}})); }
-  unblock(id){ this.setState(s=>({blocked:s.blocked.filter(b=>b.id!==id)})); this.showToast('Utilizador desbloqueado'); }
-  deleteAccount(){ this.setState({deleteOpen:false,screen:'onboarding',onbStep:'welcome',settingsView:'home'}); this.showToast('A tua conta será apagada em 30 dias · podes recuperar'); }
-  logout(){ this.setState({screen:'onboarding',onbStep:'welcome',settingsView:'home'}); this.showToast('Sessão terminada'); }
+  async toggleNotif(k){
+    const next={...this.state.notifPrefs,[k]:!this.state.notifPrefs[k]};
+    this.setState({notifPrefs:next});
+    const { error } = await sb.from('profiles').update({notif_prefs:next}).eq('id', this.state.session.user.id);
+    this.showToast(error?'Não foi possível guardar a preferência.':'Preferência atualizada');
+  }
+  openChangeEmail(){ this.setState({changeEmailOpen:true, newEmail:this.state.session?.user?.email||'', changeEmailError:null}); }
+  closeChangeEmail(){ this.setState({changeEmailOpen:false}); }
+  async submitChangeEmail(){
+    const email=(this.state.newEmail||'').trim();
+    if(!email || !email.includes('@')){ this.setState({changeEmailError:'Introduz um email válido.'}); return; }
+    this.setState({changeEmailSaving:true, changeEmailError:null});
+    const { error } = await sb.auth.updateUser({ email });
+    this.setState({changeEmailSaving:false});
+    if(error){ this.setState({changeEmailError:'Não foi possível alterar o email.'}); return; }
+    this.setState({changeEmailOpen:false});
+    this.showToast('Enviámos um email de confirmação para o novo endereço.');
+  }
+  openChangePassword(){ this.setState({changePasswordOpen:true, newPassword2:'', changePasswordError:null}); }
+  closeChangePassword(){ this.setState({changePasswordOpen:false}); }
+  async submitChangePassword(){
+    const pwd=this.state.newPassword2||'';
+    if(pwd.length<6){ this.setState({changePasswordError:'A palavra-passe deve ter pelo menos 6 caracteres.'}); return; }
+    this.setState({changePasswordSaving:true, changePasswordError:null});
+    const { error } = await sb.auth.updateUser({ password: pwd });
+    this.setState({changePasswordSaving:false});
+    if(error){ this.setState({changePasswordError:'Não foi possível alterar a palavra-passe.'}); return; }
+    this.setState({changePasswordOpen:false});
+    this.showToast('Palavra-passe atualizada com sucesso.');
+  }
+  async deleteAccount(){
+    this.setState({deleteSaving:true});
+    const { error } = await sb.from('account_deletion_requests').insert({ user_id:this.state.session.user.id, reason:this.state.deleteReason||null });
+    this.setState({deleteSaving:false, deleteOpen:false});
+    if(error){ this.showToast('Não foi possível registar o pedido. Tenta novamente.'); return; }
+    this.showToast('Pedido de eliminação registado. A nossa equipa vai processá-lo em breve.');
+    await this.doSignOut();
+  }
+  async exportMyData(){
+    const myId=this.state.session.user.id;
+    const [{data:profile},{data:applications},{data:saved},{data:notifications}]=await Promise.all([
+      sb.from('profiles').select('*').eq('id',myId).single(),
+      sb.from('applications').select('id,status,created_at,job_id').eq('candidate_id',myId),
+      sb.from('saved_jobs').select('id,job_id,created_at').eq('candidate_id',myId),
+      sb.from('notifications').select('id,type,title,body,created_at,read_at').eq('user_id',myId)
+    ]);
+    const payload={ exported_at:new Date().toISOString(), profile, applications, saved_jobs:saved, notifications };
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url; a.download='starwork-dados-'+myId.slice(0,8)+'.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    this.showToast('Ficheiro com os teus dados descarregado.');
+  }
   reviews(){ return [
     {id:1,rating:5,title:'Trabalho excelente',author:'TechCorp Angola',initials:'TC',color:'#0E4C92',when:'há 2 dias',text:'João chegou no horário e o trabalho ficou impecável. Recomendo sem hesitar!',com:5,pont:5,qual:5,useful:12},
     {id:2,rating:5,title:'Grande profissional',author:'Maria Silva',initials:'MS',color:'#BE123C',when:'há 1 semana',text:'Muito profissional e rápido. Vou voltar a trabalhar com ele de certeza.',com:5,pont:4,qual:5,useful:8},
@@ -2741,30 +2781,19 @@ class Component extends DCLogic {
       knobStyle:`position:absolute;top:3px;left:${on?'23px':'3px'};width:20px;height:20px;border-radius:999px;background:#fff;transition:left .2s ease;box-shadow:0 1px 3px rgba(0,0,0,.25)`});
     const notifTypes=[['jobs','Novas vagas disponíveis'],['resp','Respostas de empregadores'],['msgs','Mensagens novas'],['cands','Candidatos a candidatar-se']].map(([k,label])=>({label,...tog(!!N[k],()=>this.toggleNotif(k))}));
     const pushTog=tog(!!N.push,()=>this.toggleNotif('push')),emailTog=tog(!!N.email,()=>this.toggleNotif('email')),newsTog=tog(!!N.news,()=>this.toggleNotif('news')),smsTog=tog(!!N.sms,()=>this.toggleNotif('sms')),smsUrgentTog=tog(!!N.smsUrgent,()=>this.toggleNotif('smsUrgent'));
-    const radio=(sel)=>`width:22px;height:22px;flex:none;border-radius:999px;border:2px solid ${sel?'#0E4C92':'#C7CBD1'};display:flex;align-items:center;justify-content:center;transition:border-color .2s ease`;
-    const profVis=[['public','Público (qualquer pessoa)'],['employers','Apenas empregadores verificados'],['contacts','Apenas os meus contactos'],['private','Privado (só eu)']].map(([k,label])=>{const sel=S.profileVis===k;return{label,sel,onClick:()=>this.setState({profileVis:k}),dotStyle:radio(sel)};});
-    const msgVis=[['everyone','Qualquer pessoa'],['employers','Apenas empregadores'],['contacts','Apenas os meus contactos']].map(([k,label])=>{const sel=S.msgVis===k;return{label,sel,onClick:()=>this.setState({msgVis:k}),dotStyle:radio(sel)};});
-    const blockedView=(S.blocked||[]).map(b=>({...b,avatarStyle:`width:44px;height:44px;flex:none;border-radius:999px;background:${b.color};color:#fff;display:flex;align-items:center;justify-content:center;font:800 15px 'Inter',sans-serif`,onUnblock:()=>this.unblock(b.id)}));
-    const P=S.prefs||{};
-    const themeOpts=[['light','Claro (light)'],['dark','Escuro (dark)'],['auto','Automático (segue o sistema)']].map(([k,label])=>{const sel=P.theme===k;return{label,sel,onClick:()=>this.setState({prefs:{...P,theme:k}}),dotStyle:radio(sel)};});
-    const chk=(on)=>`width:22px;height:22px;flex:none;border-radius:6px;border:2px solid ${on?'#0E4C92':'#C7CBD1'};background:${on?'#0E4C92':'#fff'};display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s ease`;
-    const accessOpts=[['largeFont','Aumentar tamanho da fonte'],['contrast','Alto contraste'],['reduceAnim','Reduzir animações'],['captions','Legendas nos vídeos']].map(([k,label])=>({label,on:!!P[k],onClick:()=>this.togglePref(k),boxStyle:chk(!!P[k])}));
-    const activity=[['Chrome · Windows','Hoje 14:30'],['iPhone','Ontem 09:15'],['Safari · Mac','há 2 dias']].map(([dev,when])=>({dev,when}));
     const ic=(...ds)=>React.createElement('svg',{width:20,height:20,viewBox:'0 0 24 24',fill:'none',stroke:'#0E4C92',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},ds.map((d,i)=>React.createElement('path',{key:i,d})));
     const settingsSections=[
       {key:'notif',title:'Notificações',sub:'Push, SMS e email',iconEl:ic('M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9','M13.7 21a2 2 0 0 1-3.4 0')},
-      {key:'privacy',title:'Privacidade & Segurança',sub:'Quem vê o teu perfil, bloqueios',iconEl:ic('M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z')},
+      {key:'privacy',title:'Privacidade & Dados',sub:'Descarrega os teus dados (RGPD)',iconEl:ic('M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z')},
       {key:'account',title:'Conta',sub:'Email, palavra-passe, apagar conta',iconEl:ic('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8','M4 21a8 8 0 0 1 16 0')},
-      {key:'prefs',title:'Preferências',sub:'Idioma, tema, acessibilidade',iconEl:ic('M4 6h16','M4 12h16','M4 18h16')},
       {key:'help',title:'Ajuda & Suporte',sub:'FAQ, chat, reportar bug',iconEl:ic('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18','M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3','M12 17h.01')},
       {key:'legal',title:'Informações legais',sub:'Termos, privacidade, versão',iconEl:ic('M14 3v5h5','M7 3h7l5 5v11a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z')}
     ].map(s=>({...s,onClick:()=>{ if(s.key==='legal')this.showToast('StarWork v1.4.0 · Termos e Privacidade'); else this.setState({settingsView:s.key}); }}));
     const faqTopics=[
       {title:'Procuro Trabalho',qs:['Como procurar vagas?','Como candidatar-me?','Como verificar o meu perfil?'],iconEl:ic('M11 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8','M3 21a8 8 0 0 1 13-6')},
       {title:'Procuro Talento',qs:['Como publicar uma vaga?','Como rever candidatos?','Como fazer uma oferta?'],iconEl:ic('M3 7h18v13H3z','M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2')},
-      {title:'Comunicação',qs:['Como enviar mensagens?','Como partilhar fotos?','Como bloquear alguém?'],iconEl:ic('M21 11.5a8.4 8.4 0 0 1-11.9 7.6L3 21l1.9-6.1A8.4 8.4 0 1 1 21 11.5z')}
+      {title:'Comunicação',qs:['Como enviar mensagens?'],iconEl:ic('M21 11.5a8.4 8.4 0 0 1-11.9 7.6L3 21l1.9-6.1A8.4 8.4 0 1 1 21 11.5z')}
     ];
-    const twoFATog=tog(!!S.twoFA,()=>{ this.setState(s=>({twoFA:!s.twoFA})); this.showToast('2FA atualizado'); });
 
     // ---- Loading (pós-login) ----
     const lp=S.ldProgress, lpInt=Math.round(lp);
@@ -2798,17 +2827,20 @@ class Component extends DCLogic {
     return {
       splashOn:this.state.splash, shellStyle, toast:S.toast,
       showTopBar, showTabBar, tabBarItems, topBtnStyle, goNotify, goSettings, hasUnreadNotif,
-      isSettings:S.screen==='settings',settingsHome:S.settingsView==='home',setNotifView:S.settingsView==='notif',setPrivacyView:S.settingsView==='privacy',setAccountView:S.settingsView==='account',setPrefsView:S.settingsView==='prefs',setHelpView:S.settingsView==='help',
+      isSettings:S.screen==='settings',settingsHome:S.settingsView==='home',setNotifView:S.settingsView==='notif',setPrivacyView:S.settingsView==='privacy',setAccountView:S.settingsView==='account',setHelpView:S.settingsView==='help',
       settingsSections,backToSettings:()=>this.setState({settingsView:'home'}),
-      notifTypes,pushTog,emailTog,newsTog,smsTog,smsUrgentTog,emailFreq:S.emailFreq,onEmailFreq:(e)=>this.setState({emailFreq:e.target.value}),
-      savePrefsToast:()=>this.showToast('Preferências guardadas'),
-      profVis,msgVis,blockedView,blockedCount:blockedView.length,exportData:()=>this.showToast('Vais receber os teus dados por email'),
-      themeOpts,accessOpts,activity,prefLang:P.lang,prefTz:P.tz,prefCurrency:P.currency,prefDate:P.dateFmt,
-      onLang:(e)=>this.setState({prefs:{...P,lang:e.target.value}}),onTz:(e)=>this.setState({prefs:{...P,tz:e.target.value}}),onCurrency:(e)=>this.setState({prefs:{...P,currency:e.target.value}}),onDate:(e)=>this.setState({prefs:{...P,dateFmt:e.target.value}}),
-      changeEmail:()=>this.showToast('Verifica o teu email para confirmar'),changePhone:()=>this.showToast('Enviámos um código por SMS'),changePassword:()=>this.showToast('Formulário de palavra-passe aberto'),
-      twoFATog,twoFAOn:S.twoFA,twoFALabel:S.twoFA?'Ativada':'Desativada',
-      deleteOpen:S.deleteOpen,openDelete:()=>this.setState({deleteOpen:true}),closeDelete:()=>this.setState({deleteOpen:false}),confirmDelete:()=>this.deleteAccount(),
-      logout:()=>this.logout(),
+      notifTypes,pushTog,emailTog,newsTog,smsTog,smsUrgentTog,
+      exportData:()=>this.exportMyData(),
+      changeEmail:()=>this.openChangeEmail(),changePassword:()=>this.openChangePassword(),
+      changeEmailOpen:S.changeEmailOpen,newEmail:S.newEmail,onNewEmail:(e)=>this.setState({newEmail:e.target.value}),
+      changeEmailError:S.changeEmailError,changeEmailCta:S.changeEmailSaving?'A guardar…':'Guardar novo email',
+      closeChangeEmail:()=>this.closeChangeEmail(),submitChangeEmail:()=>this.submitChangeEmail(),
+      changePasswordOpen:S.changePasswordOpen,newPassword2:S.newPassword2,onNewPassword2:(e)=>this.setState({newPassword2:e.target.value}),
+      changePasswordError:S.changePasswordError,changePasswordCta:S.changePasswordSaving?'A guardar…':'Guardar nova palavra-passe',
+      closeChangePassword:()=>this.closeChangePassword(),submitChangePassword:()=>this.submitChangePassword(),
+      deleteOpen:S.deleteOpen,openDelete:()=>this.setState({deleteOpen:true,deleteReason:''}),closeDelete:()=>this.setState({deleteOpen:false}),confirmDelete:()=>this.deleteAccount(),
+      deleteReason:S.deleteReason,onDeleteReason:(e)=>this.setState({deleteReason:e.target.value}),deleteCta:S.deleteSaving?'A registar…':'Sim, apagar a minha conta',
+      logout:()=>this.doSignOut(),
       faqTopics,openSupportChat:()=>this.setState({screen:'chats'}),emailSupport:()=>this.showToast('A abrir o teu email…'),reportBug:()=>this.showToast('A abrir formulário de bug…'),communityLink:()=>this.showToast('A abrir a comunidade…'),careersLink:()=>this.showToast('A abrir carreiras…'),blogLink:()=>this.showToast('A abrir o blog…'),
       convos:convosFiltered,convosEmpty:!S.chatsLoading&&convosFiltered.length===0,chatsLoading:S.chatsLoading,chatQuery:S.chatQuery,
       onChatSearch:(e)=>this.setState({chatQuery:e.target.value}),
