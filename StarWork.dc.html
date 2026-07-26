@@ -293,15 +293,42 @@
         <div onClick="{{ closeForgot }}" style="position:absolute;inset:0;background:rgba(9,26,48,.55);display:flex;align-items:center;justify-content:center;padding:24px;z-index:60;animation:fadeUp .2s ease">
           <div style="width:100%;max-width:390px;background:#fff;border-radius:16px;padding:26px;box-shadow:0 20px 50px rgba(15,23,42,.25)">
             <h2 style="margin:0 0 6px;font:800 20px 'Inter',sans-serif;color:#1F2937">Repor palavra-passe</h2>
-            <p style="margin:0 0 18px;font:400 14px/1.5 'Inter',sans-serif;color:#6B7280">Introduz o teu email e enviamos um link de recuperação.</p>
-            <input type="email" placeholder="nome@email.co.ao" style="width:100%;height:48px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;transition:border-color .2s ease,box-shadow .24s ease;font:400 15px 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#0E4C92;box-shadow:0 0 0 3px rgba(14,76,146,.18)">
+            <sc-if value="{{ forgotSent }}">
+              <p style="margin:0;font:500 14px/1.5 'Inter',sans-serif;color:#047857">Link enviado · vê a tua caixa de email.</p>
+            </sc-if>
+            <sc-if value="{{ forgotNotSent }}">
+              <p style="margin:0 0 18px;font:400 14px/1.5 'Inter',sans-serif;color:#6B7280">Introduz o teu email e enviamos um link de recuperação.</p>
+              <input type="email" value="{{ forgotEmail }}" onInput="{{ onForgotEmail }}" placeholder="nome@email.co.ao" style="width:100%;height:48px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;transition:border-color .2s ease,box-shadow .24s ease;font:400 15px 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#0E4C92;box-shadow:0 0 0 3px rgba(14,76,146,.18)">
+              <sc-if value="{{ forgotError }}"><p style="margin:8px 0 0;font:500 13px 'Inter',sans-serif;color:#DC2626">{{ forgotError }}</p></sc-if>
+            </sc-if>
             <div style="display:flex;gap:10px;margin-top:18px">
-              <button onClick="{{ closeForgot }}" style="flex:1;height:46px;background:#fff;color:#374151;border:1.5px solid #E5E7EB;border-radius:10px;transition:border-color .2s ease,background .2s ease,transform .18s ease,box-shadow .2s ease;font:600 14px 'Inter',sans-serif;cursor:pointer" style-hover="background:#F3F4F6">Cancelar</button>
-              <button onClick="{{ sendForgot }}" style="flex:1;height:46px;background:#D9821F;color:#fff;border:none;border-radius:10px;font:700 14px 'Inter',sans-serif;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,background .2s ease;box-shadow:0 12px 24px -13px rgba(217,130,31,.9)" style-hover="background:#BB6A12">Enviar link</button>
+              <button onClick="{{ closeForgot }}" style="flex:1;height:46px;background:#fff;color:#374151;border:1.5px solid #E5E7EB;border-radius:10px;transition:border-color .2s ease,background .2s ease,transform .18s ease,box-shadow .2s ease;font:600 14px 'Inter',sans-serif;cursor:pointer" style-hover="background:#F3F4F6">{{ forgotCloseCta }}</button>
+              <sc-if value="{{ forgotNotSent }}"><button onClick="{{ sendForgot }}" style="flex:1;height:46px;background:#D9821F;color:#fff;border:none;border-radius:10px;font:700 14px 'Inter',sans-serif;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,background .2s ease;box-shadow:0 12px 24px -13px rgba(217,130,31,.9)" style-hover="background:#BB6A12">{{ forgotSendCta }}</button></sc-if>
             </div>
           </div>
         </div>
       </sc-if>
+    </sc-if>
+
+    <!-- ================= NOVA PASSWORD (link de recuperação) ================= -->
+    <sc-if value="{{ isResetPassword }}">
+      <div style="min-height:720px;display:flex;align-items:center;justify-content:center;padding:48px 28px;animation:screenIn .5s cubic-bezier(.22,1,.36,1) both">
+        <div style="width:100%;max-width:400px">
+          <h1 style="margin:0 0 8px;font:800 26px 'Inter',sans-serif;color:#1F2937">Define uma nova password</h1>
+          <sc-if value="{{ resetDone }}">
+            <p style="margin:0 0 20px;font:400 15px/1.5 'Inter',sans-serif;color:#047857">Password atualizada · já podes usá-la para entrar.</p>
+            <button onClick="{{ resetGoLogin }}" style="width:100%;height:52px;background:#0E4C92;color:#fff;border:none;border-radius:10px;font:700 16px 'Inter',sans-serif;cursor:pointer">Ir para o login</button>
+          </sc-if>
+          <sc-if value="{{ resetNotDone }}">
+            <p style="margin:0 0 22px;font:400 15px/1.5 'Inter',sans-serif;color:#6B7280">Escolhe uma password nova para a tua conta.</p>
+            <label style="display:block"><span style="display:block;font:600 13px 'Inter',sans-serif;color:#374151;margin-bottom:7px">Nova password</span>
+              <input type="password" value="{{ newPassword }}" onInput="{{ onNewPassword }}" placeholder="Mínimo 8 caracteres" style="width:100%;height:48px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;font:400 15px 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#0E4C92;box-shadow:0 0 0 3px rgba(14,76,146,.18)">
+              <sc-if value="{{ newPasswordError }}"><span style="display:block;font:500 12px 'Inter',sans-serif;color:#DC2626;margin-top:6px">{{ newPasswordError }}</span></sc-if>
+            </label>
+            <button onClick="{{ submitNewPassword }}" style="width:100%;height:52px;background:#D9821F;color:#fff;border:none;border-radius:10px;font:700 16px 'Inter',sans-serif;cursor:pointer;margin-top:22px;box-shadow:0 12px 24px -13px rgba(217,130,31,.9)" style-hover="background:#BB6A12">{{ resetCta }}</button>
+          </sc-if>
+        </div>
+      </div>
     </sc-if>
 
     <!-- ================= VERIFICAÇÃO ================= -->
@@ -2043,6 +2070,8 @@ class Component extends DCLogic {
       screeningApplicants:[], screeningLoading:true, screeningBusyId:null, screeningJobTitle:'',
       authTab:'signup', authStep:'form', authLoading:false,
       email:'', password:'', errors:{}, forgotOpen:false,
+      forgotEmail:'', forgotSending:false, forgotSent:false, forgotError:null,
+      newPassword:'', newPasswordError:null, newPasswordSaving:false, resetDone:false,
       verifyStep:0, diplomaUploaded:false,
       query:'', sort:'recent', jobsLoading:true,
       selectedJob:null, savedJobs:{}, appliedJobs:{}, tipJob:null,
@@ -2078,7 +2107,10 @@ class Component extends DCLogic {
   // ---------------------------------------------------------------------
   initAuth(){
     sb.auth.getSession().then(({data})=>{ this.handleSession(data.session); });
-    const { data:sub } = sb.auth.onAuthStateChange((_evt, session)=>{ this.handleSession(session); });
+    const { data:sub } = sb.auth.onAuthStateChange((evt, session)=>{
+      if(evt==='PASSWORD_RECOVERY'){ this.setState({screen:'resetPassword', resetDone:false, newPassword:'', newPasswordError:null}); return; }
+      this.handleSession(session);
+    });
     this._authSub = sub.subscription;
   }
   async handleSession(session){
@@ -2787,8 +2819,37 @@ class Component extends DCLogic {
       passwordInputStyle:`width:100%;height:48px;padding:0 14px;border:1.5px solid ${S.errors.password?'#DC2626':'#E5E7EB'};border-radius:8px;font:400 15px 'Inter',sans-serif;color:#1F2937;outline:none;background:${S.errors.password?'#FEF2F2':'#fff'}`,
       onEmail:(e)=>this.setState({email:e.target.value,errors:{...S.errors,email:null}}),
       onPassword:(e)=>this.setState({password:e.target.value,errors:{...S.errors,password:null}}),
-      forgotOpen:S.forgotOpen,openForgot:()=>this.setState({forgotOpen:true}),closeForgot:()=>this.setState({forgotOpen:false}),
-      sendForgot:()=>{this.setState({forgotOpen:false});this.showToast('Link de recuperação enviado · vê a tua caixa de email');},
+      forgotOpen:S.forgotOpen,
+      openForgot:()=>this.setState({forgotOpen:true, forgotEmail:S.email||'', forgotSent:false, forgotError:null}),
+      closeForgot:()=>this.setState({forgotOpen:false}),
+      forgotEmail:S.forgotEmail,onForgotEmail:(e)=>this.setState({forgotEmail:e.target.value, forgotError:null}),
+      forgotSent:S.forgotSent, forgotNotSent:!S.forgotSent, forgotError:S.forgotError,
+      forgotCloseCta:S.forgotSent?'Fechar':'Cancelar',
+      forgotSendCta:S.forgotSending?'A enviar…':'Enviar link',
+      sendForgot: async ()=>{
+        const email=(S.forgotEmail||'').trim();
+        if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ this.setState({forgotError:'Introduz um email válido.'}); return; }
+        this.setState({forgotSending:true, forgotError:null});
+        const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + window.location.pathname });
+        this.setState({forgotSending:false});
+        if(error){ this.setState({forgotError:'Não foi possível enviar o link. Tenta novamente.'}); return; }
+        this.setState({forgotSent:true});
+      },
+      // reset password (after clicking the recovery link)
+      isResetPassword:S.screen==='resetPassword',
+      resetDone:S.resetDone, resetNotDone:!S.resetDone,
+      newPassword:S.newPassword, onNewPassword:(e)=>this.setState({newPassword:e.target.value, newPasswordError:null}),
+      newPasswordError:S.newPasswordError,
+      resetCta:S.newPasswordSaving?'A guardar…':'Guardar nova password',
+      submitNewPassword: async ()=>{
+        if(!S.newPassword||S.newPassword.length<8){ this.setState({newPasswordError:'Mínimo 8 caracteres.'}); return; }
+        this.setState({newPasswordSaving:true, newPasswordError:null});
+        const { error } = await sb.auth.updateUser({ password:S.newPassword });
+        this.setState({newPasswordSaving:false});
+        if(error){ this.setState({newPasswordError:'Não foi possível atualizar a password. Tenta pedir um novo link.'}); return; }
+        this.setState({resetDone:true});
+      },
+      resetGoLogin:()=>{ sb.auth.signOut(); this.setState({screen:'auth', authTab:'login', resetDone:false}); },
       fullName:S.fullName,onFullName:(e)=>this.setState({fullName:e.target.value}),
       submitAuth: async ()=>{
         const errors={}; const email=(S.email||'').trim();
