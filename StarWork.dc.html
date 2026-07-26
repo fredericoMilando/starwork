@@ -608,58 +608,34 @@
     <sc-if value="{{ isProfile }}">
       <div class="sw-screen-pad" style="min-height:720px;padding:30px 28px 40px;animation:screenIn .5s cubic-bezier(.22,1,.36,1) both">
         <div style="max-width:820px;margin:0 auto">
+          <sc-if value="{{ profileLoading }}"><p style="text-align:center;color:#9CA3AF;font:500 14px 'Inter',sans-serif;margin-top:60px">A carregar…</p></sc-if>
+          <sc-if value="{{ profileLoaded }}">
           <div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">
-            <div style="width:88px;height:88px;flex:none;border-radius:999px;overflow:hidden;background:#0E4C92;display:flex;align-items:center;justify-content:center;color:#fff;font:800 32px 'Inter',sans-serif">{{ profileAvatar }}<sc-if value="{{ noPhoto }}" hint-placeholder-val="{{ true }}">{{ profileInitials }}</sc-if></div>
+            <div style="width:88px;height:88px;flex:none;border-radius:999px;overflow:hidden;background:#0E4C92;display:flex;align-items:center;justify-content:center;color:#fff;font:800 32px 'Inter',sans-serif">{{ profileInitials }}</div>
             <div style="flex:1;min-width:220px">
               <h1 style="margin:0;font:800 26px 'Inter',sans-serif;color:#1F2937">{{ profileName }}</h1>
-              <p style="margin:5px 0 12px;font:500 15px 'Inter',sans-serif;color:#6B7280">{{ profileHeadline }}</p>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <span onMouseEnter="{{ tipNif }}" onMouseLeave="{{ tipOff }}" style="position:relative;display:inline-flex;align-items:center;gap:6px;background:#E7F7F0;color:#047857;border-radius:20px;padding:6px 12px;font:600 12px 'Inter',sans-serif;cursor:default"><span style="width:15px;height:15px;border-radius:999px;background:#10B981;color:#fff;display:flex;align-items:center;justify-content:center;font-size:9px;animation:sbPulse 1.3s ease-out 1">✓</span>NIF Verificado<sc-if value="{{ showTipNif }}"><span style="position:absolute;top:32px;left:0;white-space:nowrap;background:#1F2937;color:#fff;font:500 11px 'Inter',sans-serif;padding:6px 9px;border-radius:6px;z-index:5">Verificado 15 Jul 2026</span></sc-if></span>
-                <span onMouseEnter="{{ tipDip }}" onMouseLeave="{{ tipOff }}" style="position:relative;display:inline-flex;align-items:center;gap:6px;background:#E7F7F0;color:#047857;border-radius:20px;padding:6px 12px;font:600 12px 'Inter',sans-serif;cursor:default"><span style="width:15px;height:15px;border-radius:999px;background:#10B981;color:#fff;display:flex;align-items:center;justify-content:center;font-size:9px;animation:sbPulse 1.3s ease-out 1">✓</span>Diploma Verificado<sc-if value="{{ showTipDip }}"><span style="position:absolute;top:32px;left:0;white-space:nowrap;background:#1F2937;color:#fff;font:500 11px 'Inter',sans-serif;padding:6px 9px;border-radius:6px;z-index:5">Verificado 15 Jul 2026</span></sc-if></span>
-                <span style="display:inline-flex;align-items:center;gap:6px;background:#FEF6E7;color:#92400E;border-radius:20px;padding:6px 12px;font:600 12px 'Inter',sans-serif"><span style="width:15px;height:15px;border-radius:999px;background:#F59E0B;color:#fff;display:flex;align-items:center;justify-content:center;font-size:9px">⏳</span>Referência Pendente</span>
-              </div>
+              <sc-if value="{{ profileHeadline }}"><p style="margin:5px 0 12px;font:500 15px 'Inter',sans-serif;color:#6B7280">{{ profileHeadline }}</p></sc-if>
+              <span style="display:inline-flex;align-items:center;gap:6px;background:#F3F4F6;color:#6B7280;border-radius:20px;padding:6px 12px;font:600 12px 'Inter',sans-serif">Membro desde {{ profileMemberSince }}</span>
             </div>
             <div style="display:flex;gap:10px">
               <button onClick="{{ openEdit }}" style="height:44px;padding:0 18px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:10px;transition:border-color .2s ease,background .2s ease,transform .18s ease,box-shadow .2s ease;font:600 14px 'Inter',sans-serif;cursor:pointer" style-hover="border-color:#0E4C92">Editar perfil</button>
-              <button onClick="{{ shareProfile }}" style="height:44px;padding:0 18px;background:#0E4C92;color:#fff;border:none;border-radius:8px;font:600 14px 'Inter',sans-serif;cursor:pointer" style-hover="background:#0A3B72">Partilhar</button>
             </div>
           </div>
 
-          <p style="margin:22px 0 0;font:400 15px/1.6 'Inter',sans-serif;color:#4B5563;text-wrap:pretty">{{ profileBio }}</p>
+          <sc-if value="{{ profileBio }}"><p style="margin:22px 0 0;font:400 15px/1.6 'Inter',sans-serif;color:#4B5563;text-wrap:pretty">{{ profileBio }}</p></sc-if>
 
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:22px">
-            <div style="background:#fff;border:1px solid #E9EDF2;border-radius:14px;box-shadow:0 1px 2px rgba(9,42,74,.05);padding:14px;text-align:center"><div style="font:700 20px 'JetBrains Mono',monospace;color:#1F2937">5</div><div style="font:400 12px 'Inter',sans-serif;color:#9CA3AF;margin-top:2px">Anos exp.</div></div>
-            <div style="background:#fff;border:1px solid #E9EDF2;border-radius:14px;box-shadow:0 1px 2px rgba(9,42,74,.05);padding:14px;text-align:center"><div style="font:700 20px 'JetBrains Mono',monospace;color:#1F2937">12</div><div style="font:400 12px 'Inter',sans-serif;color:#9CA3AF;margin-top:2px">Candidaturas</div></div>
-            <div style="background:#fff;border:1px solid #E9EDF2;border-radius:14px;box-shadow:0 1px 2px rgba(9,42,74,.05);padding:14px;text-align:center"><div style="font:700 20px 'JetBrains Mono',monospace;color:#1F2937">3</div><div style="font:400 12px 'Inter',sans-serif;color:#9CA3AF;margin-top:2px">Guardadas</div></div>
-            <div style="background:#fff;border:1px solid #E9EDF2;border-radius:14px;box-shadow:0 1px 2px rgba(9,42,74,.05);padding:14px;text-align:center"><div style="font:700 20px 'JetBrains Mono',monospace;color:#F59E0B">4.8 ★</div><div style="font:400 12px 'Inter',sans-serif;color:#9CA3AF;margin-top:2px">Avaliação</div></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:22px">
+            <div style="background:#fff;border:1px solid #E9EDF2;border-radius:14px;box-shadow:0 1px 2px rgba(9,42,74,.05);padding:14px;text-align:center"><div style="font:700 20px 'JetBrains Mono',monospace;color:#1F2937">{{ statApplications }}</div><div style="font:400 12px 'Inter',sans-serif;color:#9CA3AF;margin-top:2px">Candidaturas</div></div>
+            <div style="background:#fff;border:1px solid #E9EDF2;border-radius:14px;box-shadow:0 1px 2px rgba(9,42,74,.05);padding:14px;text-align:center"><div style="font:700 20px 'JetBrains Mono',monospace;color:#1F2937">{{ statSaved }}</div><div style="font:400 12px 'Inter',sans-serif;color:#9CA3AF;margin-top:2px">Guardadas</div></div>
           </div>
 
-          <div style="margin-top:26px">
-            <h2 style="margin:0 0 10px;font:700 17px 'Inter',sans-serif;color:#1F2937">Competências</h2>
-            <div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ seekerSkills }}" as="sk" hint-placeholder-count="6"><span style="background:#E9F1FA;color:#0E4C92;border-radius:20px;padding:7px 13px;font:600 13px 'Inter',sans-serif">{{ sk }}</span></sc-for></div>
-          </div>
-
-          <div style="margin-top:26px">
-            <h2 style="margin:0 0 12px;font:700 17px 'Inter',sans-serif;color:#1F2937">Experiência profissional</h2>
-            <div style="display:flex;flex-direction:column;gap:14px">
-              <div style="display:flex;gap:14px"><div style="width:10px;height:10px;flex:none;border-radius:999px;background:#0E4C92;margin-top:5px"></div><div><div style="font:700 15px 'Inter',sans-serif;color:#1F2937">Desenvolvedor Senior · TechCorp</div><div style="font:400 13px 'JetBrains Mono',monospace;color:#9CA3AF;margin:2px 0 6px">2022 – 2026</div><p style="margin:0;font:400 14px/1.5 'Inter',sans-serif;color:#4B5563">Liderou uma equipa de 3 juniores no desenvolvimento de uma plataforma de pagamentos, servindo mais de 200 mil utilizadores.</p></div></div>
-              <div style="display:flex;gap:14px"><div style="width:10px;height:10px;flex:none;border-radius:999px;background:#C7CBD1;margin-top:5px"></div><div><div style="font:700 15px 'Inter',sans-serif;color:#1F2937">Programador · StartUp Luanda</div><div style="font:400 13px 'JetBrains Mono',monospace;color:#9CA3AF;margin:2px 0 6px">2020 – 2022</div><p style="margin:0;font:400 14px/1.5 'Inter',sans-serif;color:#4B5563">Desenvolveu APIs em Python e interfaces em React para clientes do setor bancário angolano.</p></div></div>
+          <sc-if value="{{ hasSkills }}">
+            <div style="margin-top:26px">
+              <h2 style="margin:0 0 10px;font:700 17px 'Inter',sans-serif;color:#1F2937">Competências</h2>
+              <div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ seekerSkills }}" as="sk" hint-placeholder-count="6"><span style="background:#E9F1FA;color:#0E4C92;border-radius:20px;padding:7px 13px;font:600 13px 'Inter',sans-serif">{{ sk }}</span></sc-for></div>
             </div>
-          </div>
-
-          <div style="margin-top:26px">
-            <h2 style="margin:0 0 12px;font:700 17px 'Inter',sans-serif;color:#1F2937">Educação</h2>
-            <div style="background:#fff;border:1px solid #E9EDF2;border-radius:14px;box-shadow:0 1px 2px rgba(9,42,74,.05);padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div style="font:700 15px 'Inter',sans-serif;color:#1F2937">Licenciatura em Informática</div><div style="font:400 13px 'Inter',sans-serif;color:#6B7280;margin-top:2px">Instituto Superior Técnico · 2020</div></div><span style="display:inline-flex;align-items:center;gap:6px;background:#E7F7F0;color:#047857;border-radius:20px;padding:6px 12px;font:600 12px 'Inter',sans-serif;white-space:nowrap"><span style="width:15px;height:15px;border-radius:999px;background:#10B981;color:#fff;display:flex;align-items:center;justify-content:center;font-size:9px">✓</span>Verificado</span></div>
-          </div>
-
-          <div style="margin-top:26px">
-            <h2 style="margin:0 0 12px;font:700 17px 'Inter',sans-serif;color:#1F2937">Portfólio</h2>
-            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px">
-              <div style="aspect-ratio:16/10;border-radius:12px;background:#E9F1FA;display:flex;align-items:center;justify-content:center;color:#0E4C92;font:600 13px 'Inter',sans-serif">Fintech Dashboard</div>
-              <div style="aspect-ratio:16/10;border-radius:12px;background:#FBEEDB;display:flex;align-items:center;justify-content:center;color:#9C6410;font:600 13px 'Inter',sans-serif">App de Delivery</div>
-              <div style="aspect-ratio:16/10;border-radius:12px;background:#E7F7F0;display:flex;align-items:center;justify-content:center;color:#047857;font:600 13px 'Inter',sans-serif">Portal de Saúde</div>
-            </div>
-          </div>
+          </sc-if>
+          </sc-if>
         </div>
       </div>
     </sc-if>
@@ -672,21 +648,19 @@
             <span style="font:800 20px 'Inter',sans-serif;color:#1F2937">Editar perfil</span>
             <button onClick="{{ closeEdit }}" style="width:32px;height:32px;border:none;border-radius:9px;background:#F3F4F6;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#E5E7EB"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
           </div>
+          <sc-if value="{{ editSaveError }}"><p style="margin:0 0 12px;font:500 13px 'Inter',sans-serif;color:#DC2626">{{ editSaveError }}</p></sc-if>
           <div style="display:flex;flex-direction:column;gap:15px">
             <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
-              <div style="position:relative;width:92px;height:92px">
-                <div style="width:92px;height:92px;border-radius:999px;overflow:hidden;background:#0E4C92;display:flex;align-items:center;justify-content:center;color:#fff;font:800 32px 'Inter',sans-serif">{{ editAvatar }}<sc-if value="{{ noEditPhoto }}" hint-placeholder-val="{{ true }}">{{ editInitials }}</sc-if></div>
-                <sc-if value="{{ hasEditPhoto }}"><button onClick="{{ removeEditPhoto }}" title="Remover foto" style="position:absolute;right:-2px;top:-2px;width:26px;height:26px;border:2px solid #fff;border-radius:999px;background:#DC2626;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.2)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></sc-if>
-              </div>
-              <label style="display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1.5px solid #E5E7EB;border-radius:10px;background:#fff;color:#0E4C92;font:700 13px 'Inter',sans-serif;cursor:pointer;transition:border-color .2s ease" style-hover="border-color:#0E4C92"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>{{ photoBtnLabel }}<input type="file" accept="image/*" onChange="{{ onEditPhoto }}" style="display:none"></label>
+              <div style="width:92px;height:92px;border-radius:999px;overflow:hidden;background:#0E4C92;display:flex;align-items:center;justify-content:center;color:#fff;font:800 32px 'Inter',sans-serif">{{ editInitials }}</div>
             </div>
             <label style="display:block"><span style="display:block;font:600 13px 'Inter',sans-serif;color:#374151;margin-bottom:7px">Nome completo</span><input value="{{ editName }}" onInput="{{ onEditName }}" placeholder="O teu nome" style="width:100%;height:48px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;font:400 15px 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#0E4C92;box-shadow:0 0 0 3px rgba(14,76,146,.18)"></label>
             <label style="display:block"><span style="display:block;font:600 13px 'Inter',sans-serif;color:#374151;margin-bottom:7px">Título profissional</span><input value="{{ editHeadline }}" onInput="{{ onEditHeadline }}" placeholder="Ex.: Engenheiro de Software" style="width:100%;height:48px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;font:400 15px 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#0E4C92;box-shadow:0 0 0 3px rgba(14,76,146,.18)"></label>
             <label style="display:block"><span style="display:block;font:600 13px 'Inter',sans-serif;color:#374151;margin-bottom:7px">Sobre ti</span><textarea value="{{ editBio }}" onInput="{{ onEditBio }}" rows="4" placeholder="Fala um pouco sobre o teu percurso..." style="width:100%;padding:12px 14px;border:1.5px solid #E5E7EB;border-radius:10px;font:400 14px/1.5 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#0E4C92;box-shadow:0 0 0 3px rgba(14,76,146,.18)"></textarea></label>
+            <label style="display:block"><span style="display:block;font:600 13px 'Inter',sans-serif;color:#374151;margin-bottom:7px">Competências <span style="color:#9CA3AF;font-weight:400">· separadas por vírgula</span></span><input value="{{ editSkillsText }}" onInput="{{ onEditSkillsText }}" placeholder="React, Python, PostgreSQL" style="width:100%;height:48px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;font:400 15px 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#0E4C92;box-shadow:0 0 0 3px rgba(14,76,146,.18)"></label>
           </div>
           <div style="display:flex;gap:10px;margin-top:20px">
             <button onClick="{{ closeEdit }}" style="flex:1;height:50px;border:1.5px solid #E5E7EB;border-radius:12px;background:#fff;color:#374151;font:700 15px 'Inter',sans-serif;cursor:pointer;transition:border-color .2s ease" style-hover="border-color:#0E4C92">Cancelar</button>
-            <button onClick="{{ saveEdit }}" style="flex:1.4;height:50px;border:none;border-radius:12px;background:#0E4C92;color:#fff;font:700 15px 'Inter',sans-serif;cursor:pointer;box-shadow:0 12px 24px -13px rgba(14,76,146,.9);transition:transform .15s ease" style-hover="transform:translateY(-1px)">Guardar alterações</button>
+            <button onClick="{{ saveEdit }}" style="flex:1.4;height:50px;border:none;border-radius:12px;background:#0E4C92;color:#fff;font:700 15px 'Inter',sans-serif;cursor:pointer;box-shadow:0 12px 24px -13px rgba(14,76,146,.9);transition:transform .15s ease" style-hover="transform:translateY(-1px)">{{ editSaveCta }}</button>
           </div>
         </div>
       </div>
@@ -1729,8 +1703,8 @@
           <div style="padding:22px 22px 40px;max-width:600px;margin:0 auto">
             <h1 style="margin:0 0 18px;font:800 24px 'Inter',sans-serif;color:#1F2937;letter-spacing:-.4px">Definições</h1>
             <div style="display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #EAEDF2;border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(9,42,74,.05)">
-              <div style="width:52px;height:52px;flex:none;border-radius:999px;overflow:hidden;background:#0E4C92;display:flex;align-items:center;justify-content:center;color:#fff;font:800 18px 'Inter',sans-serif">{{ profileAvatar }}<sc-if value="{{ noPhoto }}" hint-placeholder-val="{{ true }}">{{ profileInitials }}</sc-if></div>
-              <div style="flex:1;min-width:0"><div style="font:800 16px 'Inter',sans-serif;color:#1F2937">{{ profileName }}</div><div style="margin-top:2px;font:500 13px 'Inter',sans-serif;color:#9CA3AF">joao@email.com · ⭐ 4.8 · Membro desde Jul 2026</div></div>
+              <div style="width:52px;height:52px;flex:none;border-radius:999px;overflow:hidden;background:#0E4C92;display:flex;align-items:center;justify-content:center;color:#fff;font:800 18px 'Inter',sans-serif">{{ profileInitials }}</div>
+              <div style="flex:1;min-width:0"><div style="font:800 16px 'Inter',sans-serif;color:#1F2937">{{ profileName }}</div><div style="margin-top:2px;font:500 13px 'Inter',sans-serif;color:#9CA3AF">{{ settingsEmail }} · Membro desde {{ profileMemberSince }}</div></div>
               <button onClick="{{ openEdit }}" style="flex:none;height:38px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;background:#fff;color:#0E4C92;font:700 13px 'Inter',sans-serif;cursor:pointer;transition:border-color .2s ease" style-hover="border-color:#0E4C92">Editar</button>
             </div>
             <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
@@ -2112,7 +2086,6 @@ class Component extends DCLogic {
       verifyStep:0, diplomaUploaded:false,
       query:'', sort:'recent', jobsLoading:true,
       selectedJob:null, savedJobs:{}, appliedJobs:{}, tipJob:null,
-      tipNif:false, tipDip:false,
       contract:'Full-time', level:'Senior',
       screenView:'card', screenFilter:'Todos', candIndex:0,
       toast:null, splash:(props.showSplash ?? true),
@@ -2121,9 +2094,9 @@ class Component extends DCLogic {
       chatConvo:null, chatMsgs:[], msgDraft:'', typingOn:false, mediaOpen:false,
       selectedMedia:[], mediaCaption:'', openedChats:{}, chatQuery:'', msgNotifOpen:false,
       filters:{cat:null,local:null,sal:null,tipo:null}, filterOpen:null, mediaTab:'galeria', captured:[],
-      editOpen:false, editName:'', editHeadline:'', editBio:'', profilePhoto:null, editPhoto:null,
-      profileName:'Carlos Mendes', profileHeadline:'Engenheiro de Software · 5+ anos React/Python',
-      profileBio:'Full-stack developer focado em React e Python, com experiência em fintech e plataformas de grande escala. Apaixonado por produtos que resolvem problemas reais em Angola.',
+      editOpen:false, editName:'', editHeadline:'', editBio:'', editSkillsText:'', editSaveError:null, editSaving:false,
+      myProfileData:null, profileLoading:true,
+      statApplications:0, statSaved:0,
       rateOverall:0, rateHover:0, rateCrit:{com:0,pont:0,qual:0,prof:0}, rateComment:'', rateRecommend:null, ratePhotos:[], rateSubmitted:false, rateReqOpen:false,
       reviewLiked:{}, reviewReplies:{}, reviewReplyFor:null, reviewReplyText:'', disputeOpen:false, disputeFor:null, disputeText:'',
       analyticsTab:'overview',
@@ -2161,6 +2134,32 @@ class Component extends DCLogic {
       this.go(role==='recruiter' ? 'dashboard' : 'jobs');
     }
     if(role==='recruiter') this.loadCompanyAndDashboard();
+  }
+  async loadMyProfile(){
+    if(!this.state.session) return;
+    this.setState({profileLoading:true});
+    const uid=this.state.session.user.id;
+    const [{ data:profile }, { count:appCount }, { count:savedCount }] = await Promise.all([
+      sb.from('profiles').select('id, full_name, headline, bio, skills, created_at').eq('id', uid).single(),
+      sb.from('applications').select('id', {count:'exact', head:true}).eq('candidate_id', uid),
+      sb.from('saved_jobs').select('id', {count:'exact', head:true}).eq('candidate_id', uid),
+    ]);
+    this.setState({ myProfileData:profile||null, statApplications:appCount||0, statSaved:savedCount||0, profileLoading:false });
+  }
+  async saveMyProfile(){
+    const S=this.state;
+    const fullName=(S.editName||'').trim();
+    if(!fullName){ this.setState({editSaveError:'O nome não pode ficar vazio.'}); return; }
+    const skills=(S.editSkillsText||'').split(',').map(s=>s.trim()).filter(Boolean);
+    this.setState({editSaving:true, editSaveError:null});
+    const { error } = await sb.from('profiles').update({
+      full_name:fullName, headline:(S.editHeadline||'').trim(), bio:(S.editBio||'').trim(), skills
+    }).eq('id', this.state.session.user.id);
+    this.setState({editSaving:false});
+    if(error){ this.setState({editSaveError:'Não foi possível guardar. Tenta novamente.'}); return; }
+    this.setState({editOpen:false});
+    this.showToast('Perfil atualizado');
+    this.loadMyProfile();
   }
   async loadJobsData(){
     this.setState({jobsLoading:true, jobsErrorMsg:null});
@@ -2606,7 +2605,11 @@ class Component extends DCLogic {
       style:`height:34px;padding:0 14px;border-radius:8px;cursor:pointer;font:600 13px 'Inter',sans-serif;border:1.5px solid ${sel?'#D9821F':'#E5E7EB'};background:${sel?'#FBEEDB':'#fff'};color:${sel?'#9C6410':'#374151'}`,
       onClick:()=>this.setState({filters:{...F,[openFilter.key]:sel?null:o},filterOpen:null})}; }):[];
     const anyFilter=Object.values(F).some(v=>v);
-    const initials=(S.profileName||'').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+    const myProfile=S.myProfileData;
+    const profileName=myProfile?.full_name||'';
+    const initials=(profileName||'').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'?';
+    const seekerSkillsReal=myProfile?.skills||[];
+    const profileMemberSince=myProfile?.created_at?new Date(myProfile.created_at).getFullYear():'';
     const infoRecent=this.seedThread(cc).slice(-3).reverse().map(m=>({text:m.text,time:m.time}));
     // ---- Ratings & Reviews ----
     const starColor=['#D8DEE7','#EF4444','#FB923C','#FCD34D','#FBBF24','#10B981'];
@@ -2797,19 +2800,18 @@ class Component extends DCLogic {
       filterPanelOpen:!!openFilter,filterOptions,filterOpenLabel:openFilter?openFilter.label:'',anyFilter,
       clearFilters:()=>this.setState({filters:{cat:null,local:null,sal:null,tipo:null},filterOpen:null}),
       closeFilterPanel:()=>this.setState({filterOpen:null}),
-      profileName:S.profileName,profileHeadline:S.profileHeadline,profileBio:S.profileBio,profileInitials:initials,
-      editOpen:S.editOpen,editName:S.editName,editHeadline:S.editHeadline,editBio:S.editBio,
-      openEdit:()=>this.setState({editOpen:true,editName:S.profileName,editHeadline:S.profileHeadline,editBio:S.profileBio,editPhoto:S.profilePhoto}),
+      profileLoading:S.profileLoading, profileLoaded:!S.profileLoading&&!!myProfile,
+      profileName:profileName,profileHeadline:myProfile?.headline||'',profileBio:myProfile?.bio||'',profileInitials:initials,
+      profileMemberSince,statApplications:S.statApplications,statSaved:S.statSaved,
+      seekerSkills:seekerSkillsReal,hasSkills:seekerSkillsReal.length>0,
+      editOpen:S.editOpen,editName:S.editName,editHeadline:S.editHeadline,editBio:S.editBio,editSkillsText:S.editSkillsText,
+      editSaveError:S.editSaveError,editSaveCta:S.editSaving?'A guardar…':'Guardar alterações',
+      openEdit:()=>this.setState({editOpen:true,editName:profileName,editHeadline:myProfile?.headline||'',editBio:myProfile?.bio||'',editSkillsText:seekerSkillsReal.join(', '),editSaveError:null}),
       closeEdit:()=>this.setState({editOpen:false}),
       onEditName:(e)=>this.setState({editName:e.target.value}),onEditHeadline:(e)=>this.setState({editHeadline:e.target.value}),onEditBio:(e)=>this.setState({editBio:e.target.value}),
-      onEditPhoto:(e)=>{ const f=e.target.files&&e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>this.setState({editPhoto:r.result}); r.readAsDataURL(f); },
-      removeEditPhoto:()=>this.setState({editPhoto:null}),
-      hasPhoto:!!S.profilePhoto,noPhoto:!S.profilePhoto,hasEditPhoto:!!S.editPhoto,noEditPhoto:!S.editPhoto,
-      profileAvatar:S.profilePhoto?React.createElement('img',{src:S.profilePhoto,alt:'',style:{width:'100%',height:'100%',objectFit:'cover',display:'block'}}):null,
-      editAvatar:S.editPhoto?React.createElement('img',{src:S.editPhoto,alt:'',style:{width:'100%',height:'100%',objectFit:'cover',display:'block'}}):null,
+      onEditSkillsText:(e)=>this.setState({editSkillsText:e.target.value}),
       editInitials:((S.editName||'').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())||'?',
-      photoBtnLabel:S.editPhoto?'Alterar foto':'Adicionar foto',
-      saveEdit:()=>{ this.setState({profileName:(S.editName||'').trim()||S.profileName,profileHeadline:S.editHeadline,profileBio:S.editBio,profilePhoto:S.editPhoto,editOpen:false}); this.showToast('Perfil atualizado'); },
+      saveEdit:()=>this.saveMyProfile(),
       mediaSendLabel:mediaSel.length?('Enviar '+mediaSel.length+(mediaSel.length>1?' fotos':' foto')):'Enviar fotos',
       msgNotifOpen:S.msgNotifOpen,showMsgNotif:()=>this.showMsgNotif(),closeMsgNotif:()=>this.setState({msgNotifOpen:false}),
       notifName:mconvos[0].name,notifInitials:mconvos[0].initials,notifText:'Oi João! Pode vir hoje?',
@@ -2984,9 +2986,7 @@ class Component extends DCLogic {
       applyCurrent:()=>{ if(jobApplied||S.jobDetailApplying)return; this.applyToJob(job.id); },
       // profile
       seekerSkills:['React','Python','PostgreSQL','Docker','Git','AWS'],
-      showTipNif:S.tipNif,showTipDip:S.tipDip,
-      tipNif:()=>this.setState({tipNif:true}),tipDip:()=>this.setState({tipDip:true}),tipOff:()=>this.setState({tipNif:false,tipDip:false}),
-      shareProfile:()=>this.showToast('Link do perfil copiado · partilha à vontade'),
+      settingsEmail:S.session?.user?.email||'',
       // post
       contractTypes,levelTypes,
       postTitle:S.postTitle||'',onPostTitle:(e)=>this.setState({postTitle:e.target.value}),
