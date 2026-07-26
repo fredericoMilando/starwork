@@ -69,26 +69,6 @@
     </div>
   </sc-if>
 
-  <sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
-    <div style="display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:1040px">
-      <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:center">
-        <img src="./uploads/logo-mark.png" alt="" style="display:block;flex:none;width:auto;height:24px;object-fit:contain;animation:markIn .6s cubic-bezier(.22,1,.36,1) both">
-        <span style="font:800 17px 'Inter',sans-serif;color:#1F2937;letter-spacing:-.01em">Star<span style="color:#D9821F">Work</span></span>
-        <span style="font:500 12px 'JetBrains Mono',monospace;color:#9CA3AF;margin-left:2px">emprego · Angola & PALOP</span>
-      </div>
-      <div class="sw-scroll" style="display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:2px">
-        <sc-for list="{{ navTabs }}" as="t" hint-placeholder-count="9">
-          <button onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}</button>
-        </sc-for>
-      </div>
-      <div style="display:flex;gap:4px;background:#fff;border-radius:999px;padding:4px;box-shadow:0 1px 2px rgba(9,42,74,.08)">
-        <sc-for list="{{ deviceChips }}" as="d" hint-placeholder-count="3">
-          <button onClick="{{ d.onClick }}" style="{{ d.style }}" title="{{ d.label }}">{{ d.icon }} {{ d.label }}</button>
-        </sc-for>
-      </div>
-    </div>
-  </sc-if>
-
   <div style="{{ shellStyle }}">
 
     <!-- ================= ONBOARDING ================= -->
@@ -2063,7 +2043,7 @@ class Component extends DCLogic {
       tipNif:false, tipDip:false,
       contract:'Full-time', level:'Senior',
       screenView:'card', screenFilter:'Todos', candIndex:0,
-      toast:null, splash:(props.showSplash ?? true), device:(props.device ?? 'desktop'),
+      toast:null, splash:(props.showSplash ?? true),
       trackStatus:'scheduled', trackProgress:0, gpsAudio:true, mapStyle:'map',
       onbStep:'welcome', howIndex:0,
       chatConvo:null, chatMsgs:[], msgDraft:'', typingOn:false, mediaOpen:false,
@@ -2344,10 +2324,6 @@ class Component extends DCLogic {
   renderVals(){
     const S=this.state, primary='#0E4C92', accent='#D9821F';
     const isRecruiter=S.role==='recruiter';
-    const seekerTabs=[['onboarding','Boas-vindas'],['auth','Conta'],['verify','Verificação'],['jobs','Vagas'],['jobdetail','Detalhe'],['profile','Perfil'],['worktrack','Trabalho'],['chats','Mensagens'],['reviews','Avaliações'],['rating','Avaliar'],['settings','Definições'],['notify','Alertas'],['loading','Loading']];
-    const recruiterTabs=[['onboarding','Boas-vindas'],['auth','Conta'],['post','Publicar'],['dashboard','Dashboard'],['screening','Candidatos'],['companytrack','Rastreio'],['chats','Mensagens'],['reviews','Avaliações'],['rating','Avaliar'],['settings','Definições'],['notify','Alertas'],['loading','Loading']];
-    const tabs=isRecruiter?recruiterTabs:seekerTabs;
-    const navTabs=tabs.map(([k,label])=>({key:k,label,onClick:()=>this.go(k),style:`padding:8px 14px;border-radius:999px;border:none;cursor:pointer;font:600 13px 'Inter',sans-serif;white-space:nowrap;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,background .2s ease,color .2s ease;${S.screen===k?`background:${primary};color:#fff;box-shadow:0 10px 20px -10px rgba(14,76,146,.85);transform:translateY(-1px)`:'background:#fff;color:#4B5563;box-shadow:0 1px 2px rgba(9,42,74,.06)'}`}));
 
     // verify
     const stepNames=['NIF','Educação','Referência','Selfie','Feito'];
@@ -2392,13 +2368,9 @@ class Component extends DCLogic {
       onAccept:()=>this.setApplicationStatus(c.id,'accepted'), onReject:()=>this.setApplicationStatus(c.id,'rejected')}));
     const screenFilters=[];
 
-    // viewport / device
-    const devices=[['phone','Telefone','▯'],['tablet','Tablet','▭'],['desktop','Desktop','▬']];
-    const dims={phone:{w:400,r:34},tablet:{w:740,r:26},desktop:{w:1040,r:24}};
-    const D=dims[S.device]||dims.desktop;
-    const deviceChips=devices.map(([k,label,icon])=>({label,icon,onClick:()=>this.setState({device:k}),
-      style:`display:flex;align-items:center;gap:5px;height:30px;padding:0 12px;border:none;border-radius:999px;cursor:pointer;font:600 12px 'Inter',sans-serif;transition:background .2s ease,color .2s ease,box-shadow .2s ease;${S.device===k?'background:#0E4C92;color:#fff;box-shadow:0 8px 16px -9px rgba(14,76,146,.9)':'background:transparent;color:#6B7280'}`}));
-    const shellStyle=`position:relative;width:100%;max-width:${D.w}px;min-height:720px;background:#FBFCFD;border-radius:${D.r}px;overflow:hidden;transition:max-width .5s cubic-bezier(.22,1,.36,1),border-radius .5s ease;box-shadow:0 0 0 1px rgba(9,42,74,.06),0 34px 70px -26px rgba(9,42,74,.34),0 6px 16px rgba(9,42,74,.06)`;
+    // app shell (fixed desktop-width card; the phone/tablet/desktop switcher
+    // was design-tool preview chrome and has been removed for real users)
+    const shellStyle=`position:relative;width:100%;max-width:1040px;min-height:720px;background:#FBFCFD;border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px rgba(9,42,74,.06),0 34px 70px -26px rgba(9,42,74,.34),0 6px 16px rgba(9,42,74,.06)`;
 
     // ---- GPS tracking ----
     const tSt=S.trackStatus, tp=S.trackProgress, tt=tp/100;
@@ -2658,7 +2630,7 @@ class Component extends DCLogic {
     const ldRetryStyle=`height:52px;border-radius:14px;border:none;background:#D9821F;color:#fff;font:800 15px 'Inter',sans-serif;cursor:${S.ldRetrying?'default':'pointer'};display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 12px 24px -12px rgba(217,130,31,.9);transition:filter .2s ease;filter:${S.ldRetrying?'brightness(.94)':'none'}`;
 
     return {
-      showNav:this.props.showNav ?? true, splashOn:this.state.splash, navTabs, deviceChips, shellStyle, toast:S.toast,
+      splashOn:this.state.splash, shellStyle, toast:S.toast,
       isSettings:S.screen==='settings',settingsHome:S.settingsView==='home',setNotifView:S.settingsView==='notif',setPrivacyView:S.settingsView==='privacy',setAccountView:S.settingsView==='account',setPrefsView:S.settingsView==='prefs',setHelpView:S.settingsView==='help',
       settingsSections,backToSettings:()=>this.setState({settingsView:'home'}),
       notifTypes,pushTog,emailTog,newsTog,smsTog,smsUrgentTog,emailFreq:S.emailFreq,onEmailFreq:(e)=>this.setState({emailFreq:e.target.value}),
