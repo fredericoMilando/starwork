@@ -150,12 +150,12 @@ declare v_job_title text; v_label text;
 begin
   if new.status = old.status then return new; end if;
   select title into v_job_title from public.jobs where id = new.job_id;
-  v_label := case new.status
+  v_label := case new.status::text
     when 'reviewing' then 'está em análise'
     when 'interview' then 'foi convidada para entrevista'
     when 'accepted' then 'foi aceite'
     when 'rejected' then 'não foi aceite desta vez'
-    else new.status end;
+    else new.status::text end;
   insert into public.notifications (user_id, type, title, body, data)
   values (new.candidate_id, 'application_status', 'Candidatura atualizada', 'A tua candidatura a ' || coalesce(v_job_title,'uma vaga') || ' ' || v_label,
     jsonb_build_object('job_id', new.job_id, 'application_id', new.id, 'status', new.status));
