@@ -660,7 +660,7 @@
           <div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">
             <div style="width:88px;height:88px;flex:none;border-radius:999px;overflow:hidden;background:#0E4C92;display:flex;align-items:center;justify-content:center;color:#fff;font:800 32px 'Inter',sans-serif">{{ profileInitials }}</div>
             <div style="flex:1;min-width:220px">
-              <h1 style="margin:0;font:800 26px 'Inter',sans-serif;color:#1F2937">{{ profileName }}</h1>
+              <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap"><h1 style="margin:0;font:800 26px 'Inter',sans-serif;color:#1F2937">{{ profileName }}</h1><sc-if value="{{ isCandidatePro }}"><span style="display:inline-flex;align-items:center;background:#FBEEDB;color:#9C6410;border-radius:999px;padding:4px 11px;font:700 11px 'Inter',sans-serif">★ PRO</span></sc-if></div>
               <sc-if value="{{ profileHeadline }}"><p style="margin:5px 0 12px;font:500 15px 'Inter',sans-serif;color:#6B7280">{{ profileHeadline }}</p></sc-if>
               <span style="display:inline-flex;align-items:center;gap:6px;background:#F3F4F6;color:#6B7280;border-radius:20px;padding:6px 12px;font:600 12px 'Inter',sans-serif">Membro desde {{ profileMemberSince }}</span>
             </div>
@@ -804,7 +804,7 @@
         <div style="max-width:640px;margin:0 auto">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px">
             <div>
-              <h1 style="margin:0;font:800 26px 'Inter',sans-serif;color:#1F2937">{{ cpName }}</h1>
+              <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap"><h1 style="margin:0;font:800 26px 'Inter',sans-serif;color:#1F2937">{{ cpName }}</h1><sc-if value="{{ isCompanyPro }}"><span style="display:inline-flex;align-items:center;background:#FBEEDB;color:#9C6410;border-radius:999px;padding:4px 11px;font:700 11px 'Inter',sans-serif">★ PRO</span></sc-if></div>
               <p style="margin:5px 0 0;font:500 14px 'Inter',sans-serif;color:#6B7280">{{ cpLocation }}</p>
             </div>
             <div style="display:flex;gap:10px;flex:none">
@@ -857,6 +857,7 @@
             <div style="background:#fff;border:1px solid #E9EDF2;border-radius:18px;box-shadow:0 18px 40px -26px rgba(9,42,74,.4);padding:28px;text-align:center;animation:fadeUp .25s ease">
               <div style="width:96px;height:96px;margin:0 auto;border-radius:999px;background:{{ cand.color }};display:flex;align-items:center;justify-content:center;color:#fff;font:800 34px 'Inter',sans-serif">{{ cand.initials }}</div>
               <h2 style="margin:16px 0 3px;font:800 22px 'Inter',sans-serif;color:#1F2937">{{ cand.name }}</h2>
+              <sc-if value="{{ candIsPro }}"><span style="display:inline-flex;align-items:center;gap:5px;background:#FBEEDB;color:#9C6410;border-radius:999px;padding:4px 11px;font:700 11px 'Inter',sans-serif;margin-bottom:6px">★ PRO<sc-if value="{{ candHireScoreLabel }}"> · {{ candHireScoreLabel }}</sc-if></span></sc-if>
               <p style="margin:0 0 20px;font:500 15px 'Inter',sans-serif;color:#6B7280">Candidatou-se {{ cand.applied }}</p>
               <div style="display:flex;gap:10px">
                 <button onClick="{{ rejectCand }}" style="flex:none;width:52px;height:48px;background:#fff;color:#DC2626;border:1.5px solid #E5E7EB;border-radius:8px;font:700 18px 'Inter',sans-serif;cursor:pointer" style-hover="border-color:#DC2626;background:#FEF2F2">✕</button>
@@ -877,7 +878,7 @@
               <div class="sw-table-row sw-table-head" style="display:grid;grid-template-columns:1.8fr 1fr 1fr 1.6fr;gap:8px;padding:12px 16px;background:#F9FAFB;border-bottom:1px solid #EAEDF2;font:600 12px 'Inter',sans-serif;color:#9CA3AF;text-transform:uppercase;letter-spacing:.4px"><span>Nome</span><span>Candidatou-se</span><span>Estado</span><span style="text-align:right">Ação</span></div>
               <sc-for list="{{ tableCandidates }}" as="c" hint-placeholder-count="5">
                 <div class="sw-table-row" style="display:grid;grid-template-columns:1.8fr 1fr 1fr 1.6fr;gap:8px;padding:13px 16px;border-bottom:1px solid #F3F4F6;align-items:center">
-                  <div style="display:flex;align-items:center;gap:10px;min-width:0"><span style="width:34px;height:34px;flex:none;border-radius:999px;background:{{ c.color }};color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px 'Inter',sans-serif">{{ c.initials }}</span><span style="font:600 14px 'Inter',sans-serif;color:#1F2937;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ c.name }}</span></div>
+                  <div style="display:flex;align-items:center;gap:10px;min-width:0"><span style="width:34px;height:34px;flex:none;border-radius:999px;background:{{ c.color }};color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px 'Inter',sans-serif">{{ c.initials }}</span><div style="min-width:0"><span style="font:600 14px 'Inter',sans-serif;color:#1F2937;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ c.name }}</span><sc-if value="{{ c.hireScoreLabel }}"><div style="font:700 11px 'Inter',sans-serif;color:#9C6410">★ {{ c.hireScoreLabel }}</div></sc-if></div></div>
                   <div style="font:400 13px 'Inter',sans-serif;color:#4B5563">{{ c.applied }}</div>
                   <div style="font:600 12px 'Inter',sans-serif;color:{{ c.statusColor }}">{{ c.statusLabel }}</div>
                   <div class="sw-table-actions" style="text-align:right;display:flex;gap:6px;justify-content:flex-end"><button onClick="{{ c.onReject }}" style="height:34px;padding:0 12px;background:#fff;color:#DC2626;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer">✕</button><button onClick="{{ c.onMessage }}" style="height:34px;padding:0 12px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer" title="Mensagem">✉</button><sc-if value="{{ c.canReview }}"><button onClick="{{ c.onReview }}" style="height:34px;padding:0 12px;background:#fff;color:#D9821F;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer" title="Avaliar">★</button></sc-if><sc-if value="{{ c.canTrack }}"><button onClick="{{ c.onTrack }}" style="height:34px;padding:0 12px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer" title="Acompanhar">📍</button></sc-if><button onClick="{{ c.onAccept }}" style="height:34px;padding:0 14px;background:#D9821F;color:#fff;border:none;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer;transition:transform .18s ease,box-shadow .22s ease,background .2s ease" style-hover="background:#BB6A12">Aceitar</button></div>
@@ -1531,6 +1532,59 @@
       </div>
     </sc-if>
 
+    <!-- ================= PLANOS ================= -->
+    <sc-if value="{{ isPlans }}">
+      <div style="min-height:720px;padding:26px 24px 40px;animation:screenIn .5s cubic-bezier(.22,1,.36,1) both">
+        <div style="max-width:640px;margin:0 auto">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+            <button onClick="{{ backToSettings }}" style="width:36px;height:36px;flex:none;border:none;border-radius:10px;background:#F3F4F6;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#E5E7EB"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button>
+            <h1 style="margin:0;font:800 24px 'Inter',sans-serif;color:#1F2937;letter-spacing:-.4px">Planos</h1>
+          </div>
+
+          <sc-if value="{{ planIsPro }}">
+            <div style="background:#0E4C92;border-radius:18px;padding:20px 22px;color:#fff;margin-bottom:16px">
+              <div style="font:800 18px 'Inter',sans-serif">★ Já tens o {{ planName }}</div>
+              <div style="margin-top:4px;font:500 13px 'Inter',sans-serif;opacity:.85">Obrigado por apoiares o StarWork.</div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ showCompanyPlan }}">
+            <div style="background:#fff;border:1px solid #EAEDF2;border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(9,42,74,.05);margin-bottom:16px">
+              <div style="display:flex;align-items:center;justify-content:space-between"><span style="font:800 19px 'Inter',sans-serif;color:#1F2937">Empresa Pro</span><span style="font:800 19px 'Inter',sans-serif;color:#D9821F">5.000 AKZ<span style="font:600 12px 'Inter',sans-serif;color:#9CA3AF">/mês</span></span></div>
+              <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
+                <div style="display:flex;gap:9px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span style="font:500 14px 'Inter',sans-serif;color:#374151">Vagas publicadas ilimitadas em simultâneo</span></div>
+                <div style="display:flex;gap:9px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span style="font:500 14px 'Inter',sans-serif;color:#374151">O plano gratuito permite 1 vaga ativa de cada vez</span></div>
+              </div>
+              <sc-if value="{{ isCompanyPro }}">
+                <div style="margin-top:18px;text-align:center;font:700 13px 'Inter',sans-serif;color:#10B981">✓ Ativo</div>
+              </sc-if>
+              <sc-if value="{{ notCompanyPro }}">
+                <button onClick="{{ subscribeClick }}" style="width:100%;height:50px;margin-top:18px;border:none;border-radius:12px;background:#D9821F;color:#fff;font:700 15px 'Inter',sans-serif;cursor:pointer;box-shadow:0 12px 24px -13px rgba(217,130,31,.9)">Subscrever</button>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ showCandidatePlan }}">
+            <div style="background:#fff;border:1px solid #EAEDF2;border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(9,42,74,.05);margin-bottom:16px">
+              <div style="display:flex;align-items:center;justify-content:space-between"><span style="font:800 19px 'Inter',sans-serif;color:#1F2937">Candidato Pro</span><span style="font:800 19px 'Inter',sans-serif;color:#D9821F">5.000 AKZ<span style="font:600 12px 'Inter',sans-serif;color:#9CA3AF">/mês</span></span></div>
+              <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
+                <div style="display:flex;gap:9px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span style="font:500 14px 'Inter',sans-serif;color:#374151">Perfil em destaque para as empresas na triagem de candidatos</span></div>
+                <div style="display:flex;gap:9px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span style="font:500 14px 'Inter',sans-serif;color:#374151">Mostra às empresas a tua % de compatibilidade, calculada a partir do teu perfil, histórico real de candidaturas aceites e avaliações</span></div>
+              </div>
+              <sc-if value="{{ isCandidatePro }}">
+                <div style="margin-top:18px;text-align:center;font:700 13px 'Inter',sans-serif;color:#10B981">✓ Ativo</div>
+              </sc-if>
+              <sc-if value="{{ notCandidatePro }}">
+                <button onClick="{{ subscribeClick }}" style="width:100%;height:50px;margin-top:18px;border:none;border-radius:12px;background:#D9821F;color:#fff;font:700 15px 'Inter',sans-serif;cursor:pointer;box-shadow:0 12px 24px -13px rgba(217,130,31,.9)">Subscrever</button>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <p style="margin:8px 4px 0;font:400 12px/1.5 'Inter',sans-serif;color:#9CA3AF">Pagamento por Multicaixa Express — brevemente disponível diretamente na app.</p>
+        </div>
+      </div>
+    </sc-if>
+
     <!-- ================= DELETE ACCOUNT MODAL ================= -->
     <sc-if value="{{ deleteOpen }}">
       <div onClick="{{ closeDelete }}" style="position:absolute;inset:0;z-index:70;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeUp .2s ease both">
@@ -1796,7 +1850,7 @@ class Component extends DCLogic {
   constructor(props){
     super(props);
     this.state={
-      screen:(()=>{ try{ const h=(location.hash||'').replace(/^#/,''); const m=h.match(/(?:screen=)?([a-z]+)/i); const k=m&&m[1]; const valid=['onboarding','auth','verify','jobs','jobdetail','profile','worktrack','chats','reviews','rating','settings','notify','post','dashboard','analytics','companytrack','screening','loading','splash','saved','applications','companyprofile']; if(k&&valid.includes(k)) return k==='splash'?'loading':k; }catch(e){} return props.startScreen ?? 'onboarding'; })(),
+      screen:(()=>{ try{ const h=(location.hash||'').replace(/^#/,''); const m=h.match(/(?:screen=)?([a-z]+)/i); const k=m&&m[1]; const valid=['onboarding','auth','verify','jobs','jobdetail','profile','worktrack','chats','reviews','rating','settings','notify','post','dashboard','analytics','companytrack','screening','loading','splash','saved','applications','companyprofile','plans']; if(k&&valid.includes(k)) return k==='splash'?'loading':k; }catch(e){} return props.startScreen ?? 'onboarding'; })(),
       role:props.defaultRole ?? 'seeker',
       // real backend state
       session:null, authChecked:false, profile:null, company:null, companySetupName:'', companySetupLocation:'', companySetupError:null, companySetupSaving:false,
@@ -1823,6 +1877,7 @@ class Component extends DCLogic {
       chatsData:[], chatsLoading:true, activeConversationId:null,
       chatMessagesData:[], chatMessagesLoading:false, msgDraft:'', chatQuery:'',
       notificationsData:[], notificationsLoading:true, unreadNotifCount:0,
+      mySubscription:null,
       filters:{cat:null,local:null,sal:null,tipo:null}, filterOpen:null,
       editOpen:false, editName:'', editHeadline:'', editBio:'', editSkillsText:'', editSaveError:null, editSaving:false,
       myProfileData:null, profileLoading:true,
@@ -1870,6 +1925,15 @@ class Component extends DCLogic {
     else this.loadSavedJobs();
     this.loadUnreadNotifCount();
     this.subscribeToNotifications();
+    this.loadMySubscription();
+  }
+  async loadMySubscription(){
+    if(!this.state.session) return;
+    const { data } = await sb.from('subscriptions').select('plan,status,current_period_end')
+      .eq('profile_id', this.state.session.user.id).eq('status','active')
+      .order('created_at',{ascending:false}).limit(1).maybeSingle();
+    const active = data && (!data.current_period_end || new Date(data.current_period_end) > new Date());
+    this.setState({mySubscription: active ? data : null});
   }
   async loadMyProfile(){
     if(!this.state.session) return;
@@ -2050,6 +2114,11 @@ class Component extends DCLogic {
     const location=(this.state.postLocation||'').trim();
     const description=(this.state.postDescription||'').trim();
     if(!title || !location || description.length<10){ this.setState({postError:'Preenche pelo menos o título, localização e uma descrição.'}); return; }
+    const isCompanyPro = this.state.mySubscription?.plan==='company_pro';
+    if(!isCompanyPro){
+      const { count } = await sb.from('jobs').select('id',{count:'exact',head:true}).eq('company_id',company.id).eq('status','published');
+      if((count||0)>=1){ this.setState({postError:'O plano gratuito permite apenas 1 vaga publicada em simultâneo. Atualiza para o Empresa Pro em Definições > Planos para publicares mais.'}); return; }
+    }
     const jobTypeMap={'Full-time':'full_time','Part-time':'part_time','Contrato':'contract','Freelance':'freelance'};
     const levelMap={'Entry':'entry','Mid':'mid','Senior':'senior'};
     const skills=(this.state.postSkillsText||'').split(',').map(s=>s.trim()).filter(Boolean);
@@ -2074,15 +2143,18 @@ class Component extends DCLogic {
     const { data:apps, error } = await sb.from('applications').select('*').eq('job_id', jobId).order('created_at',{ascending:false});
     if(error){ this.setState({screeningLoading:false}); return; }
     const candidateIds=[...new Set((apps||[]).map(a=>a.candidate_id))];
-    const { data:profiles } = candidateIds.length ? await sb.from('public_profiles').select('id,full_name').in('id',candidateIds) : {data:[]};
+    const { data:profiles } = candidateIds.length ? await sb.from('public_profiles').select('id,full_name,hire_score,is_candidate_pro').in('id',candidateIds) : {data:[]};
+    const profileById = new Map((profiles||[]).map(p=>[p.id,p]));
     const nameById = new Map((profiles||[]).map(p=>[p.id,p.full_name]));
     const appIds=(apps||[]).map(a=>a.id);
     const { data:myReviews } = appIds.length ? await sb.from('reviews').select('application_id').eq('reviewer_id', this.state.session.user.id).in('application_id', appIds) : {data:[]};
     const reviewedSet=new Set((myReviews||[]).map(r=>r.application_id));
-    const applicants = (apps||[]).map(a=>({
-      id:a.id, candidate_id:a.candidate_id, name:nameById.get(a.candidate_id)||'Candidato', initials:(nameById.get(a.candidate_id)||'??').slice(0,2).toUpperCase(),
-      color:colorForName(nameById.get(a.candidate_id)||''), status:a.status, applied:relativeTimePt(a.created_at)
-    }));
+    const applicants = (apps||[]).map(a=>{
+      const p=profileById.get(a.candidate_id);
+      return { id:a.id, candidate_id:a.candidate_id, name:nameById.get(a.candidate_id)||'Candidato', initials:(nameById.get(a.candidate_id)||'??').slice(0,2).toUpperCase(),
+      color:colorForName(nameById.get(a.candidate_id)||''), status:a.status, applied:relativeTimePt(a.created_at),
+      isPro:!!p?.is_candidate_pro, hireScore:p?.hire_score };
+    });
     this.setState({screeningApplicants:applicants, screeningJobTitle:job?.title||'', screeningLoading:false, screeningJobId:jobId, myReviewedAppIds:reviewedSet});
   }
   async setApplicationStatus(appId, status){
@@ -2501,7 +2573,8 @@ class Component extends DCLogic {
       onMessage:()=>{ if(S.company&&c.candidate_id) this.startConversation(c.candidate_id, S.company.id, S.screeningJobId); },
       canReview: c.status==='accepted' && !(S.myReviewedAppIds&&S.myReviewedAppIds.has(c.id)),
       onReview:()=>this.openRateScreen(c.id, c.candidate_id, c.name),
-      canTrack: c.status==='accepted', onTrack:()=>this.go('companytrack')}));
+      canTrack: c.status==='accepted', onTrack:()=>this.go('companytrack'),
+      hireScoreLabel: c.isPro&&c.hireScore!=null ? (c.hireScore+'% compatibilidade') : ''}));
     const screenFilters=[];
 
     // app shell — used to be a centered, rounded "device mockup" card
@@ -2673,12 +2746,13 @@ class Component extends DCLogic {
     const pushTog=tog(!!N.push,()=>this.toggleNotif('push')),emailTog=tog(!!N.email,()=>this.toggleNotif('email')),newsTog=tog(!!N.news,()=>this.toggleNotif('news')),smsTog=tog(!!N.sms,()=>this.toggleNotif('sms')),smsUrgentTog=tog(!!N.smsUrgent,()=>this.toggleNotif('smsUrgent'));
     const ic=(...ds)=>React.createElement('svg',{width:20,height:20,viewBox:'0 0 24 24',fill:'none',stroke:'#0E4C92',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},ds.map((d,i)=>React.createElement('path',{key:i,d})));
     const settingsSections=[
+      {key:'plans',title:'Planos',sub:isRecruiter?'Empresa Pro · vagas ilimitadas':'Candidato Pro · destaque nas empresas',iconEl:ic('M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.8 5.7 20.6l1.6-6.9L2 9.1l7-.6z')},
       {key:'notif',title:'Notificações',sub:'Push, SMS e email',iconEl:ic('M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9','M13.7 21a2 2 0 0 1-3.4 0')},
       {key:'privacy',title:'Privacidade & Dados',sub:'Descarrega os teus dados (RGPD)',iconEl:ic('M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z')},
       {key:'account',title:'Conta',sub:'Email, palavra-passe, apagar conta',iconEl:ic('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8','M4 21a8 8 0 0 1 16 0')},
       {key:'help',title:'Ajuda & Suporte',sub:'FAQ, chat, reportar bug',iconEl:ic('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18','M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3','M12 17h.01')},
       {key:'legal',title:'Informações legais',sub:'Termos, privacidade, versão',iconEl:ic('M14 3v5h5','M7 3h7l5 5v11a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z')}
-    ].map(s=>({...s,onClick:()=>{ if(s.key==='legal')this.showToast('StarWork v1.4.0 · Termos e Privacidade'); else this.setState({settingsView:s.key}); }}));
+    ].map(s=>({...s,onClick:()=>{ if(s.key==='legal')this.showToast('StarWork v1.4.0 · Termos e Privacidade'); else if(s.key==='plans')this.setState({screen:'plans'}); else this.setState({settingsView:s.key}); }}));
     const faqTopics=[
       {title:'Procuro Trabalho',qs:['Como procurar vagas?','Como candidatar-me?','Como verificar o meu perfil?'],iconEl:ic('M11 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8','M3 21a8 8 0 0 1 13-6')},
       {title:'Procuro Talento',qs:['Como publicar uma vaga?','Como rever candidatos?','Como fazer uma oferta?'],iconEl:ic('M3 7h18v13H3z','M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2')},
@@ -2717,8 +2791,14 @@ class Component extends DCLogic {
     return {
       splashOn:this.state.splash, shellStyle, toast:S.toast,
       showTopBar, showTabBar, tabBarItems, topBtnStyle, goNotify, goSettings, hasUnreadNotif,
+      isPlans:S.screen==='plans',
+      showCompanyPlan:isRecruiter, showCandidatePlan:!isRecruiter,
+      isCompanyPro:S.mySubscription?.plan==='company_pro', notCompanyPro:S.mySubscription?.plan!=='company_pro',
+      isCandidatePro:S.mySubscription?.plan==='candidate_pro', notCandidatePro:S.mySubscription?.plan!=='candidate_pro',
+      planIsPro:!!S.mySubscription, planName:S.mySubscription?.plan==='company_pro'?'Empresa Pro':'Candidato Pro',
+      subscribeClick:()=>this.showToast('Pagamento por Multicaixa Express brevemente disponível. Contacta-nos entretanto para ativação manual.'),
       isSettings:S.screen==='settings',settingsHome:S.settingsView==='home',setNotifView:S.settingsView==='notif',setPrivacyView:S.settingsView==='privacy',setAccountView:S.settingsView==='account',setHelpView:S.settingsView==='help',
-      settingsSections,backToSettings:()=>this.setState({settingsView:'home'}),
+      settingsSections,backToSettings:()=>this.setState({screen:'settings',settingsView:'home'}),
       notifTypes,pushTog,emailTog,newsTog,smsTog,smsUrgentTog,
       exportData:()=>this.exportMyData(),
       changeEmail:()=>this.openChangeEmail(),changePassword:()=>this.openChangePassword(),
@@ -3038,6 +3118,7 @@ class Component extends DCLogic {
       candCanReview: cand.status==='accepted' && !(S.myReviewedAppIds&&S.myReviewedAppIds.has(cand.id)),
       reviewCand:()=>{ if(cand.id&&cand.candidate_id) this.openRateScreen(cand.id, cand.candidate_id, cand.name); },
       candCanTrack: cand.status==='accepted', trackCand:()=>this.go('companytrack'),
+      candIsPro:!!cand.isPro, candHireScoreLabel: cand.isPro&&cand.hireScore!=null ? (cand.hireScore+'% compatibilidade') : '',
       screenFilters,tableCandidates
     };
   }
