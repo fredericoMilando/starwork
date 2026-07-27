@@ -2926,6 +2926,8 @@ class Component extends DCLogic {
       ctShowMap:ctStatusVal==='traveling'||ctStatusVal==='arrived',
       ctDistLabel:ctDistKm!=null?(ctDistKm.toFixed(1)+' km'):'',
       msgCandTrack:()=>{ if(S.company&&ct?.candidate_id) this.startConversation(ct.candidate_id, S.company.id, ct.job_id); },
+      notifyGroups,notificationsLoading:S.notificationsLoading,
+      notifyEmpty:!S.notificationsLoading&&notifyGroups.length===0,
       isOnboarding:S.screen==='onboarding',isAuth:S.screen==='auth',isVerify:S.screen==='verify',isJobs:S.screen==='jobs',isJobDetail:S.screen==='jobdetail',isProfile:S.screen==='profile',isPost:S.screen==='post',isDashboard:S.screen==='dashboard',isScreening:S.screen==='screening',
       isApplications:S.screen==='applications',isSaved:S.screen==='saved',isCompanyProfile:S.screen==='companyprofile',
       cpName:(S.company&&S.company.name)||'',cpLocation:(S.company&&S.company.location)||'',
