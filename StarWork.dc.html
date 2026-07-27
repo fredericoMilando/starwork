@@ -3074,8 +3074,6 @@ class Component extends DCLogic {
       applied:jobApplied,applyLabel:S.jobDetailApplying?'A enviar…':jobApplied?'Já te candidataste':'Candidatar agora',
       applyStyle:`flex:1;height:52px;border:none;border-radius:10px;font:700 16px 'Inter',sans-serif;transition:transform .18s ease,box-shadow .22s ease,background .2s ease;${jobApplied?'background:#E5E7EB;color:#9CA3AF;cursor:not-allowed':'background:#D9821F;color:#fff;cursor:pointer'}`,
       applyCurrent:()=>{ if(jobApplied||S.jobDetailApplying)return; this.applyToJob(job.id); },
-      // profile
-      seekerSkills:['React','Python','PostgreSQL','Docker','Git','AWS'],
       settingsEmail:S.session?.user?.email||'',
       // post
       contractTypes,levelTypes,
