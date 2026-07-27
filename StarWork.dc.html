@@ -1840,7 +1840,7 @@ class Component extends DCLogic {
       ldView:(()=>{ try{ if(/(?:screen=)?splash/i.test(location.hash||'')) return 'splash'; }catch(e){} return 'progress'; })(), ldProgress:42, ldStatusIdx:1, ldTipIdx:0, ldRunning:false, ldRetrying:false
     };
   }
-  componentDidMount(){ if(this.state.splash) this._s=setTimeout(()=>this.setState({splash:false}),1950); this._ldTip=setInterval(()=>{ if(this.state.screen==='loading') this.setState(s=>({ldTipIdx:(s.ldTipIdx+1)%5})); },2600); this.initAuth(); if(this.state.screen==='jobs') this.loadJobsData(); }
+  componentDidMount(){ if(this.state.splash) this._s=setTimeout(()=>this.setState({splash:false}),1950); this._ldTip=setInterval(()=>{ if(this.state.screen==='loading') this.setState(s=>({ldTipIdx:(s.ldTipIdx+1)%5})); },2600); this.initAuth(); if(this.state.screen==='jobs') this.loadJobsData(); this._prevTrackScreen=this.state.screen; }
   componentWillUnmount(){ [this._s,this._t,this._tt,this._a,this._lock,this._m1,this._m2,this._m3,this._m4,this._mn,this._ldSplash,this._ldDone,this._ldRetry].forEach(clearTimeout); clearInterval(this._gps); clearInterval(this._ldRun); clearInterval(this._ldTip); if(this._authSub) this._authSub.unsubscribe(); }
 
   // ---------------------------------------------------------------------
@@ -2219,9 +2219,6 @@ class Component extends DCLogic {
   unmountCompanyTrackMap(){
     if(this._ctMap){ this._ctMap.remove(); this._ctMap=null; }
     this._ctCandMarker=null;
-  }
-  componentDidMount(){
-    this._prevTrackScreen=this.state.screen;
   }
   componentDidUpdate(){
     const screen=this.state.screen;
