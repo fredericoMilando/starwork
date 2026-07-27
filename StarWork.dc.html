@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="./config.js"></script>
 </head>
 <body>
@@ -620,6 +622,7 @@
                 <span style="border-radius:20px;padding:6px 12px;font:600 12px 'Inter',sans-serif;background:{{ a.statusBg }};color:{{ a.statusColor }}">{{ a.statusLabel }}</span>
                 <sc-if value="{{ a.canMessage }}"><button onClick="{{ a.onMessage }}" style="height:36px;padding:0 14px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:8px;font:600 12px 'Inter',sans-serif;cursor:pointer">Mensagem</button></sc-if>
                 <sc-if value="{{ a.canReview }}"><button onClick="{{ a.onReview }}" style="height:36px;padding:0 14px;background:#fff;color:#D9821F;border:1.5px solid #E5E7EB;border-radius:8px;font:600 12px 'Inter',sans-serif;cursor:pointer">Avaliar empresa</button></sc-if>
+                <sc-if value="{{ a.canTrack }}"><button onClick="{{ a.onTrack }}" style="height:36px;padding:0 14px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:8px;font:600 12px 'Inter',sans-serif;cursor:pointer">Trabalho de hoje</button></sc-if>
               </div>
             </sc-for>
           </div>
@@ -862,6 +865,7 @@
                 <button onClick="{{ interviewCand }}" style="flex:1;height:48px;background:#D9821F;color:#fff;border:none;border-radius:10px;font:700 15px 'Inter',sans-serif;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,background .2s ease;box-shadow:0 12px 24px -13px rgba(217,130,31,.9)" style-hover="background:#BB6A12">Entrevistar</button>
               </div>
               <sc-if value="{{ candCanReview }}"><button onClick="{{ reviewCand }}" style="width:100%;height:44px;margin-top:10px;background:#fff;color:#D9821F;border:1.5px solid #E5E7EB;border-radius:10px;font:700 13px 'Inter',sans-serif;cursor:pointer">Avaliar candidato</button></sc-if>
+              <sc-if value="{{ candCanTrack }}"><button onClick="{{ trackCand }}" style="width:100%;height:44px;margin-top:10px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:10px;font:700 13px 'Inter',sans-serif;cursor:pointer">Acompanhar trabalho</button></sc-if>
             </div>
             <div style="text-align:center;margin-top:14px;font:400 13px 'JetBrains Mono',monospace;color:#9CA3AF">{{ candCounter }}</div>
           </div>
@@ -876,7 +880,7 @@
                   <div style="display:flex;align-items:center;gap:10px;min-width:0"><span style="width:34px;height:34px;flex:none;border-radius:999px;background:{{ c.color }};color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px 'Inter',sans-serif">{{ c.initials }}</span><span style="font:600 14px 'Inter',sans-serif;color:#1F2937;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ c.name }}</span></div>
                   <div style="font:400 13px 'Inter',sans-serif;color:#4B5563">{{ c.applied }}</div>
                   <div style="font:600 12px 'Inter',sans-serif;color:{{ c.statusColor }}">{{ c.statusLabel }}</div>
-                  <div class="sw-table-actions" style="text-align:right;display:flex;gap:6px;justify-content:flex-end"><button onClick="{{ c.onReject }}" style="height:34px;padding:0 12px;background:#fff;color:#DC2626;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer">✕</button><button onClick="{{ c.onMessage }}" style="height:34px;padding:0 12px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer" title="Mensagem">✉</button><sc-if value="{{ c.canReview }}"><button onClick="{{ c.onReview }}" style="height:34px;padding:0 12px;background:#fff;color:#D9821F;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer" title="Avaliar">★</button></sc-if><button onClick="{{ c.onAccept }}" style="height:34px;padding:0 14px;background:#D9821F;color:#fff;border:none;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer;transition:transform .18s ease,box-shadow .22s ease,background .2s ease" style-hover="background:#BB6A12">Aceitar</button></div>
+                  <div class="sw-table-actions" style="text-align:right;display:flex;gap:6px;justify-content:flex-end"><button onClick="{{ c.onReject }}" style="height:34px;padding:0 12px;background:#fff;color:#DC2626;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer">✕</button><button onClick="{{ c.onMessage }}" style="height:34px;padding:0 12px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer" title="Mensagem">✉</button><sc-if value="{{ c.canReview }}"><button onClick="{{ c.onReview }}" style="height:34px;padding:0 12px;background:#fff;color:#D9821F;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer" title="Avaliar">★</button></sc-if><sc-if value="{{ c.canTrack }}"><button onClick="{{ c.onTrack }}" style="height:34px;padding:0 12px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer" title="Acompanhar">📍</button></sc-if><button onClick="{{ c.onAccept }}" style="height:34px;padding:0 14px;background:#D9821F;color:#fff;border:none;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer;transition:transform .18s ease,box-shadow .22s ease,background .2s ease" style-hover="background:#BB6A12">Aceitar</button></div>
                 </div>
               </sc-for>
             </div>
@@ -891,125 +895,57 @@
         <div style="max-width:640px;margin:0 auto">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
             <h1 style="margin:0;font:800 24px 'Inter',sans-serif;color:#1F2937;letter-spacing:-.4px">Trabalho de hoje</h1>
-            <span style="{{ trkBadgeStyle }}"><span style="{{ trkBadgeDot }}"></span>{{ trkBadgeLabel }}</span>
+            <sc-if value="{{ workHasData }}"><span style="{{ trkBadgeStyle }}"><span style="{{ trkBadgeDot }}"></span>{{ trkBadgeLabel }}</span></sc-if>
           </div>
 
-          <div style="background:#fff;border:1px solid #E9EDF2;border-radius:18px;box-shadow:0 18px 40px -26px rgba(9,42,74,.4);overflow:hidden">
-            <div style="padding:22px 22px 4px">
-              <div style="display:flex;justify-content:space-between;gap:14px">
-                <div>
-                  <div style="font:800 19px 'Inter',sans-serif;color:#1F2937">Instalação &amp; reparação</div>
-                  <div style="margin-top:4px;font:500 14px 'Inter',sans-serif;color:#6B7280">Casa da Sra. Maria</div>
+          <sc-if value="{{ workLoading }}"><p style="text-align:center;color:#9CA3AF;font:500 14px 'Inter',sans-serif;margin-top:40px">A carregar…</p></sc-if>
+          <sc-if value="{{ workEmpty }}"><p style="text-align:center;color:#9CA3AF;font:500 14px 'Inter',sans-serif;margin-top:40px">Não tens nenhum trabalho aceite neste momento.</p></sc-if>
+
+          <sc-if value="{{ workHasData }}">
+            <div style="background:#fff;border:1px solid #E9EDF2;border-radius:18px;box-shadow:0 18px 40px -26px rgba(9,42,74,.4);overflow:hidden">
+              <div style="padding:22px 22px 4px">
+                <div style="display:flex;justify-content:space-between;gap:14px">
+                  <div>
+                    <div style="font:800 19px 'Inter',sans-serif;color:#1F2937">{{ workJobTitle }}</div>
+                    <div style="margin-top:4px;font:500 14px 'Inter',sans-serif;color:#6B7280">{{ workCompanyName }}</div>
+                  </div>
+                  <div style="width:46px;height:46px;flex:none;border-radius:12px;background:#E9F1FA;display:flex;align-items:center;justify-content:center;color:#0E4C92;font:800 15px 'Inter',sans-serif">{{ workCompanyLogo }}</div>
                 </div>
-                <div style="width:46px;height:46px;flex:none;border-radius:12px;background:#E9F1FA;display:flex;align-items:center;justify-content:center;color:#0E4C92;font:800 15px 'Inter',sans-serif">TH</div>
+                <div style="display:flex;flex-wrap:wrap;gap:14px;margin:16px 0 6px">
+                  <sc-if value="{{ workLocation }}"><div style="display:flex;align-items:center;gap:9px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E4C92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg><span style="font:500 13px 'Inter',sans-serif;color:#374151">{{ workLocation }}</span></div></sc-if>
+                  <sc-if value="{{ workSalary }}"><div style="display:flex;align-items:center;gap:9px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg><span style="font:700 13px 'Inter',sans-serif;color:#1F2937">{{ workSalary }}</span></div></sc-if>
+                </div>
+                <div style="padding:10px 0 16px;border-top:1px solid #F1F3F6;margin-top:8px;font:500 12px 'Inter',sans-serif;color:#9CA3AF">Estado atualizado {{ workStatusAgo }}</div>
               </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 6px">
-                <div style="display:flex;align-items:center;gap:9px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E4C92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg><span style="font:500 13px 'Inter',sans-serif;color:#374151">Talatona, Luanda</span></div>
-                <div style="display:flex;align-items:center;gap:9px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E4C92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"></path></svg><span style="font:500 13px 'Inter',sans-serif;color:#374151">+244 923 456 789</span></div>
-                <div style="display:flex;align-items:center;gap:9px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E4C92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span style="font:500 13px 'Inter',sans-serif;color:#374151">08:00 – 12:00</span></div>
-                <div style="display:flex;align-items:center;gap:9px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg><span style="font:700 13px 'Inter',sans-serif;color:#1F2937">50.000 AKZ</span></div>
+
+              <sc-if value="{{ workShowMap }}">
+                <div style="padding:0 22px 22px">
+                  <div id="sw-worktrack-map" style="width:100%;height:280px;border-radius:16px;overflow:hidden;border:1px solid #DCE3EA;background:#E7EEF3"></div>
+                  <sc-if value="{{ workDistLabel }}"><p style="margin:10px 0 0;font:600 13px 'Inter',sans-serif;color:#374151">Distância até à vaga: {{ workDistLabel }}</p></sc-if>
+                  <sc-if value="{{ workError }}"><p style="margin:10px 0 0;font:500 13px 'Inter',sans-serif;color:#DC2626">{{ workError }}</p></sc-if>
+                </div>
+              </sc-if>
+
+              <div style="padding:16px 22px 22px">
+                <sc-if value="{{ trkScheduled }}">
+                  <button onClick="{{ startWork }}" style="width:100%;height:56px;border:none;border-radius:13px;background:#D9821F;color:#fff;font:800 16px 'Inter',sans-serif;letter-spacing:.02em;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,background .2s ease;box-shadow:0 16px 30px -14px rgba(217,130,31,.95)" style-hover="background:#C4731A;transform:translateY(-2px)" style-active="transform:translateY(0)">Iniciar viagem</button>
+                  <p style="margin:10px 0 0;font:400 12px 'Inter',sans-serif;color:#9CA3AF;text-align:center">Vamos pedir permissão para partilhar a tua localização em tempo real com a empresa enquanto esta página estiver aberta.</p>
+                </sc-if>
+                <sc-if value="{{ trkTransit }}">
+                  <div style="display:flex;align-items:center;gap:10px;background:#FEF7E6;border:1px solid #FCE7B8;border-radius:12px;padding:12px 14px;margin-bottom:14px"><span style="width:9px;height:9px;border-radius:999px;background:#FBBF24;animation:pulseDot 1.6s infinite;flex:none"></span><div><div style="font:700 13px 'Inter',sans-serif;color:#92610A">A partilhar localização</div><div style="font:500 12px 'Inter',sans-serif;color:#B4831F">A empresa vê a tua posição em tempo real.</div></div></div>
+                  <button onClick="{{ arriveWork }}" style="width:100%;height:56px;border:none;border-radius:13px;background:#10B981;color:#fff;font:800 16px 'Inter',sans-serif;letter-spacing:.02em;cursor:pointer;transition:transform .18s ease,box-shadow .22s ease,background .2s ease;box-shadow:0 16px 30px -14px rgba(16,185,129,.9)" style-hover="background:#0EA372;transform:translateY(-2px)" style-active="transform:translateY(0)">Cheguei!</button>
+                </sc-if>
+                <sc-if value="{{ trkArrived }}">
+                  <div style="text-align:center;padding:6px 0 4px;animation:popIn .5s cubic-bezier(.22,1,.36,1) both">
+                    <div style="width:66px;height:66px;margin:0 auto 12px;border-radius:999px;background:#E7F7F0;display:flex;align-items:center;justify-content:center;color:#10B981;font:800 30px 'Inter',sans-serif">✓</div>
+                    <div style="font:800 20px 'Inter',sans-serif;color:#047857">Chegaste ao local!</div>
+                    <div style="margin-top:3px;font:500 13px 'Inter',sans-serif;color:#6B7280">{{ workStatusAgo }}</div>
+                    <sc-if value="{{ workCanReview }}"><button onClick="{{ workReview }}" style="margin-top:16px;height:44px;padding:0 20px;border:none;border-radius:10px;background:#D9821F;color:#fff;font:700 14px 'Inter',sans-serif;cursor:pointer">Avaliar empresa</button></sc-if>
+                  </div>
+                </sc-if>
               </div>
-              <div style="display:flex;align-items:center;gap:8px;padding:10px 0 16px;border-top:1px solid #F1F3F6;margin-top:8px"><span style="width:8px;height:8px;border-radius:999px;background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.16)"></span><span style="font:600 13px 'Inter',sans-serif;color:#374151">TechHome Services</span><span style="font:500 12px 'Inter',sans-serif;color:#9CA3AF">· empresa verificada</span></div>
             </div>
-
-            <!-- MAP (transit / arrived) -->
-            <sc-if value="{{ trkActive }}">
-              <div style="padding:0 22px">
-                <div style="position:relative;width:100%;height:300px;border-radius:16px;overflow:hidden;border:1px solid #DCE3EA;background:#E7EEF3">
-  <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%">
-  <rect x="0" y="0" width="100" height="100" fill="#E7ECEF"></rect>
-  <rect x="0" y="70" width="34" height="30" fill="#CFE0E8"></rect>
-  <rect x="58" y="0" width="42" height="28" rx="1.5" fill="#DCE8DE"></rect>
-  <rect x="6" y="6" width="30" height="24" rx="1.5" fill="#E1E7EB"></rect>
-  <rect x="42" y="4" width="12" height="26" rx="1.5" fill="#E1E7EB"></rect>
-  <rect x="70" y="38" width="26" height="26" rx="1.5" fill="#E1E7EB"></rect>
-  <rect x="6" y="40" width="26" height="22" rx="1.5" fill="#E1E7EB"></rect>
-  <rect x="40" y="42" width="22" height="20" rx="1.5" fill="#E1E7EB"></rect>
-  <rect x="70" y="70" width="26" height="26" rx="1.5" fill="#E1E7EB"></rect>
-  <g stroke="#F6F9FA" fill="none">
-    <path d="M0 34 H100" stroke-width="5"></path>
-    <path d="M0 66 H100" stroke-width="5"></path>
-    <path d="M38 0 V100" stroke-width="5"></path>
-    <path d="M66 0 V100" stroke-width="4"></path>
-    <path d="M0 16 H100" stroke-width="2.5"></path>
-    <path d="M14 0 V100" stroke-width="2.5"></path>
-  </g>
-  <path d="M18 84 Q34 34 88 18" fill="none" stroke="#B7C5D2" stroke-width="4.4" stroke-linecap="round"></path>
-  <path d="M18 84 Q34 34 88 18" fill="none" stroke="#0E4C92" stroke-width="4.4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" style="{{ routeOffsetStyle }}"></path>
-  <path d="M18 84 Q34 34 88 18" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 9" style="animation:dashmove 1s linear infinite"></path>
-  <circle cx="18" cy="84" r="2.6" fill="#fff" stroke="#0E4C92" stroke-width="2"></circle>
-</svg>
-  <sc-if value="{{ isMapDark }}"><div style="position:absolute;inset:0;background:linear-gradient(160deg,rgba(8,20,40,.9),rgba(12,28,54,.85));z-index:2;pointer-events:none"></div></sc-if>
-  <sc-if value="{{ isMapSat }}"><div style="position:absolute;inset:0;background:linear-gradient(160deg,rgba(44,58,42,.5),rgba(28,42,50,.42));z-index:2;pointer-events:none"></div></sc-if>
-  <div style="position:absolute;left:88%;top:18%;transform:translate(-50%,-100%);z-index:6;display:flex;flex-direction:column;align-items:center;pointer-events:none">
-    <div style="margin-bottom:5px;white-space:nowrap;background:#1F2937;color:#fff;font:700 10px 'Inter',sans-serif;padding:4px 9px;border-radius:7px;box-shadow:0 4px 10px rgba(9,42,74,.4)">Casa da Sra. Maria</div>
-    <svg width="26" height="33" viewBox="0 0 24 30" fill="none" style="animation:floaty 2.6s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(220,38,38,.35))"><path d="M12 0C6 0 1 4.7 1 11c0 7.5 11 19 11 19s11-11.5 11-19C23 4.7 18 0 12 0Z" fill="#DC2626"></path><circle cx="12" cy="11" r="4.4" fill="#fff"></circle></svg>
-  </div>
-  <div style="{{ markerStyle }}">
-    <div style="position:absolute;left:0;top:0;width:28px;height:28px;transform:translate(-50%,-50%);border-radius:999px;background:rgba(14,76,146,.26);animation:ping 1.7s ease-out infinite"></div>
-    <div style="{{ arrowStyle }}"><svg width="15" height="15" viewBox="0 0 12 12" fill="none"><path d="M6 0 11 11 6 8.3 1 11Z" fill="#0E4C92"></path></svg></div>
-    <div style="position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:999px;background:#0E4C92;border:3px solid #fff;box-shadow:0 4px 10px rgba(9,42,74,.5);display:flex;align-items:center;justify-content:center;color:#fff;font:800 11px 'Inter',sans-serif">JS</div>
-  </div>
-  <div style="position:absolute;top:12px;left:12px;background:#fff;border-radius:12px;padding:9px 13px;box-shadow:0 8px 20px -10px rgba(9,42,74,.5);z-index:8">
-    <div style="font:800 18px 'JetBrains Mono',monospace;color:#0E4C92;line-height:1">{{ trkEtaMin }} min</div>
-    <div style="margin-top:3px;font:600 11px 'Inter',sans-serif;color:#6B7280">Chegada {{ trkArriveClock }} · {{ trkDistKm }} km</div>
-  </div>
-  <div style="position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:6px;z-index:8">
-    <button onClick="{{ mapZoomIn }}" aria-label="Aproximar" style="width:32px;height:32px;border:none;border-radius:9px;background:rgba(255,255,255,.97);color:#374151;font:600 18px 'Inter',sans-serif;cursor:pointer;box-shadow:0 4px 12px -6px rgba(9,42,74,.55)">+</button>
-    <button onClick="{{ mapZoomOut }}" aria-label="Afastar" style="width:32px;height:32px;border:none;border-radius:9px;background:rgba(255,255,255,.97);color:#374151;font:600 18px 'Inter',sans-serif;cursor:pointer;box-shadow:0 4px 12px -6px rgba(9,42,74,.55)">−</button>
-    <button onClick="{{ mapRecenter }}" aria-label="Centrar no funcionário" style="width:32px;height:32px;border:none;border-radius:9px;background:rgba(255,255,255,.97);cursor:pointer;box-shadow:0 4px 12px -6px rgba(9,42,74,.55);display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E4C92" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path></svg></button>
-    <div aria-hidden="true" style="width:32px;height:32px;border-radius:999px;background:rgba(255,255,255,.97);box-shadow:0 4px 12px -6px rgba(9,42,74,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.85"><span style="font:800 8px 'Inter',sans-serif;color:#DC2626">▲</span><span style="font:800 8px 'Inter',sans-serif;color:#6B7280">N</span></div>
-  </div>
-  <button onClick="{{ cycleMapStyle }}" aria-label="Mudar estilo do mapa" style="position:absolute;bottom:12px;left:12px;height:32px;padding:0 12px;border:none;border-radius:9px;background:rgba(255,255,255,.97);color:#374151;font:700 12px 'Inter',sans-serif;cursor:pointer;box-shadow:0 4px 12px -6px rgba(9,42,74,.55);display:flex;align-items:center;gap:6px;z-index:8"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E4C92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>{{ mapStyleLabel }}</button>
-  <div style="position:absolute;bottom:12px;right:12px;display:flex;gap:6px;z-index:8">
-    <button onClick="{{ toggleAudio }}" style="{{ audioBtnStyle }}" title="Áudio">{{ audioIcon }}</button>
-    <button onClick="{{ openNativeGps }}" style="height:32px;padding:0 12px;border:none;border-radius:9px;background:#0E4C92;color:#fff;font:700 12px 'Inter',sans-serif;cursor:pointer;box-shadow:0 6px 14px -6px rgba(14,76,146,.8)">GPS nativo</button>
-  </div>
-  <sc-if value="{{ trkLocating }}">
-    <div style="position:absolute;inset:0;z-index:12;background:rgba(231,238,243,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
-      <div style="width:46px;height:46px;border-radius:999px;border:4px solid #D6E2EC;border-top-color:#0E4C92;animation:spin .7s linear infinite"></div>
-      <div style="font:700 14px 'Inter',sans-serif;color:#0E4C92">A obter a tua localização…</div>
-    </div>
-  </sc-if>
-</div>
-              </div>
-            </sc-if>
-
-            <div style="padding:16px 22px 22px">
-              <sc-if value="{{ trkScheduled }}">
-                <button onClick="{{ startWork }}" style="width:100%;height:56px;border:none;border-radius:13px;background:#D9821F;color:#fff;font:800 16px 'Inter',sans-serif;letter-spacing:.02em;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,background .2s ease;box-shadow:0 16px 30px -14px rgba(217,130,31,.95)" style-hover="background:#C4731A;transform:translateY(-2px)" style-active="transform:translateY(0)">Comecei a trabalhar</button>
-                <div style="display:flex;gap:10px;margin-top:12px">
-                  <button onClick="{{ contactEmployer }}" style="flex:1;height:44px;border:1.5px solid #E5E7EB;border-radius:10px;background:#fff;color:#374151;font:600 14px 'Inter',sans-serif;cursor:pointer;transition:border-color .2s ease" style-hover="border-color:#0E4C92">Contactar</button>
-                  <button onClick="{{ cancelWork }}" style="flex:1;height:44px;border:1.5px solid #F1D9D9;border-radius:10px;background:#fff;color:#DC2626;font:600 14px 'Inter',sans-serif;cursor:pointer;transition:background .2s ease" style-hover="background:#FEF2F2">Cancelar trabalho</button>
-                </div>
-              </sc-if>
-              <sc-if value="{{ trkTransit }}">
-                <div style="display:flex;align-items:center;gap:10px;background:#FEF7E6;border:1px solid #FCE7B8;border-radius:12px;padding:12px 14px;margin-bottom:14px"><span style="width:9px;height:9px;border-radius:999px;background:#FBBF24;animation:pulseDot 1.6s infinite;flex:none"></span><div><div style="font:700 13px 'Inter',sans-serif;color:#92610A">A caminho</div><div style="font:500 12px 'Inter',sans-serif;color:#B4831F">A Sra. Maria é avisada quando chegares.</div></div></div>
-                <button onClick="{{ arriveWork }}" style="width:100%;height:56px;border:none;border-radius:13px;background:#10B981;color:#fff;font:800 16px 'Inter',sans-serif;letter-spacing:.02em;cursor:pointer;transition:transform .18s ease,box-shadow .22s ease,background .2s ease;box-shadow:0 16px 30px -14px rgba(16,185,129,.9)" style-hover="background:#0EA372;transform:translateY(-2px)" style-active="transform:translateY(0)">Cheguei!</button>
-                <button onClick="{{ cancelWork }}" style="width:100%;height:44px;margin-top:10px;border:1.5px solid #E5E7EB;border-radius:10px;background:#fff;color:#6B7280;font:600 14px 'Inter',sans-serif;cursor:pointer">Cancelar trabalho</button>
-              </sc-if>
-              <sc-if value="{{ trkArrived }}">
-                <div style="text-align:center;padding:6px 0 4px;animation:popIn .5s cubic-bezier(.22,1,.36,1) both">
-                  <div style="width:66px;height:66px;margin:0 auto 12px;border-radius:999px;background:#E7F7F0;display:flex;align-items:center;justify-content:center;color:#10B981;font:800 30px 'Inter',sans-serif;animation:scaleBounce .7s cubic-bezier(.68,-.55,.27,1.55) both,glow 2.4s ease-in-out infinite">✓</div>
-                  <div style="font:800 20px 'Inter',sans-serif;color:#047857">Chegaste ao local!</div>
-                  <div style="margin-top:3px;font:500 13px 'Inter',sans-serif;color:#6B7280">14:31 · 1 min de antecedência</div>
-                  <button onClick="{{ resetWork }}" style="margin-top:16px;height:44px;padding:0 20px;border:1.5px solid #E5E7EB;border-radius:10px;background:#fff;color:#374151;font:600 14px 'Inter',sans-serif;cursor:pointer">Concluir</button>
-                </div>
-              </sc-if>
-            </div>
-          </div>
-
-          <!-- Timeline -->
-          <div style="margin-top:20px;background:#fff;border:1px solid #E9EDF2;border-radius:16px;box-shadow:0 1px 2px rgba(9,42,74,.05);padding:20px 22px">
-            <div style="font:700 13px 'Inter',sans-serif;color:#9CA3AF;letter-spacing:.06em;margin-bottom:14px">PROGRESSO</div>
-            <sc-for list="{{ wkTimeline }}" as="ev" hint-placeholder-count="4">
-              <div style="display:flex;gap:13px;align-items:flex-start;padding-bottom:16px;position:relative">
-                <div style="{{ ev.dotStyle }}">{{ ev.icon }}</div>
-                <div style="flex:1;padding-top:1px"><div style="{{ ev.titleStyle }}">{{ ev.title }}</div></div>
-                <div style="font:600 12px 'JetBrains Mono',monospace;color:#9CA3AF">{{ ev.time }}</div>
-              </div>
-            </sc-for>
-          </div>
+          </sc-if>
         </div>
       </div>
     </sc-if>
@@ -1018,98 +954,29 @@
     <sc-if value="{{ isCompanyTrack }}">
       <div style="min-height:720px;padding:26px 24px 40px;animation:screenIn .5s cubic-bezier(.22,1,.36,1) both">
         <div style="max-width:680px;margin:0 auto">
-          <sc-if value="{{ trkArrived }}">
-            <div style="display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#0B7A54,#10B981);border-radius:16px;padding:16px 20px;margin-bottom:16px;color:#fff;animation:popIn .5s cubic-bezier(.22,1,.36,1) both;box-shadow:0 18px 34px -18px rgba(16,185,129,.7)">
-              <div style="width:44px;height:44px;flex:none;border-radius:999px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font:800 22px 'Inter',sans-serif">✓</div>
-              <div><div style="font:800 18px 'Inter',sans-serif">João chegou!</div><div style="font:500 13px 'Inter',sans-serif;opacity:.9">14:31 · 1 min de antecedência</div></div>
+          <h1 style="margin:0 0 4px;font:800 24px 'Inter',sans-serif;color:#1F2937;letter-spacing:-.4px">Acompanhamento</h1>
+
+          <sc-if value="{{ ctLoading }}"><p style="text-align:center;color:#9CA3AF;font:500 14px 'Inter',sans-serif;margin-top:40px">A carregar…</p></sc-if>
+          <sc-if value="{{ ctEmpty }}"><p style="text-align:center;color:#9CA3AF;font:500 14px 'Inter',sans-serif;margin-top:40px">Não há nenhum trabalho aceite para acompanhar de momento.</p></sc-if>
+
+          <sc-if value="{{ ctHasData }}">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px">
+              <div style="margin-top:4px;font:500 14px 'Inter',sans-serif;color:#6B7280">{{ ctJobTitle }} · <strong style="color:#374151">{{ ctCandidateName }}</strong></div>
+              <span style="{{ ctBadgeStyle }}"><span style="{{ ctBadgeDot }}"></span>{{ ctBadgeLabel }}</span>
+            </div>
+
+            <sc-if value="{{ ctShowMap }}">
+              <div id="sw-companytrack-map" style="width:100%;height:300px;border-radius:18px;overflow:hidden;border:1px solid #DCE3EA;background:#E7EEF3;box-shadow:0 18px 40px -26px rgba(9,42,74,.4)"></div>
+              <sc-if value="{{ ctDistLabel }}"><p style="margin:10px 0 0;font:600 13px 'Inter',sans-serif;color:#374151">Distância até à vaga: {{ ctDistLabel }}</p></sc-if>
+            </sc-if>
+            <sc-if value="{{ ctScheduled }}"><p style="margin:0;color:#9CA3AF;font:500 14px 'Inter',sans-serif">O candidato ainda não iniciou a viagem.</p></sc-if>
+
+            <div style="display:flex;align-items:center;gap:13px;margin-top:14px;background:#fff;border:1px solid #E9EDF2;border-radius:14px;box-shadow:0 1px 2px rgba(9,42,74,.05);padding:14px 16px">
+              <div style="width:46px;height:46px;flex:none;border-radius:999px;background:#0E4C92;display:flex;align-items:center;justify-content:center;color:#fff;font:800 15px 'Inter',sans-serif">{{ ctCandidateInitials }}</div>
+              <div style="flex:1"><div style="font:700 15px 'Inter',sans-serif;color:#1F2937">{{ ctCandidateName }}</div></div>
+              <button onClick="{{ msgCandTrack }}" style="width:40px;height:40px;border:1.5px solid #E5E7EB;border-radius:10px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .2s ease" style-hover="border-color:#0E4C92"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E4C92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.9-.9L3 21l1.9-5.6A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"></path></svg></button>
             </div>
           </sc-if>
-
-          <div style="margin-bottom:16px">
-            <h1 style="margin:0;font:800 22px 'Inter',sans-serif;color:#1F2937;letter-spacing:-.4px">Instalação &amp; reparação</h1>
-            <div style="margin-top:4px;font:500 14px 'Inter',sans-serif;color:#6B7280">Casa da Sra. Maria · Talatona · funcionário <strong style="color:#374151">João Silva</strong></div>
-          </div>
-
-          <div style="position:relative;width:100%;height:300px;border-radius:18px;overflow:hidden;border:1px solid #DCE3EA;background:#E7EEF3;box-shadow:0 18px 40px -26px rgba(9,42,74,.4)">
-  <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%">
-  <rect x="0" y="0" width="100" height="100" fill="#E7ECEF"></rect>
-  <rect x="0" y="70" width="34" height="30" fill="#CFE0E8"></rect>
-  <rect x="58" y="0" width="42" height="28" rx="1.5" fill="#DCE8DE"></rect>
-  <rect x="6" y="6" width="30" height="24" rx="1.5" fill="#E1E7EB"></rect>
-  <rect x="42" y="4" width="12" height="26" rx="1.5" fill="#E1E7EB"></rect>
-  <rect x="70" y="38" width="26" height="26" rx="1.5" fill="#E1E7EB"></rect>
-  <rect x="6" y="40" width="26" height="22" rx="1.5" fill="#E1E7EB"></rect>
-  <rect x="40" y="42" width="22" height="20" rx="1.5" fill="#E1E7EB"></rect>
-  <rect x="70" y="70" width="26" height="26" rx="1.5" fill="#E1E7EB"></rect>
-  <g stroke="#F6F9FA" fill="none">
-    <path d="M0 34 H100" stroke-width="5"></path>
-    <path d="M0 66 H100" stroke-width="5"></path>
-    <path d="M38 0 V100" stroke-width="5"></path>
-    <path d="M66 0 V100" stroke-width="4"></path>
-    <path d="M0 16 H100" stroke-width="2.5"></path>
-    <path d="M14 0 V100" stroke-width="2.5"></path>
-  </g>
-  <path d="M18 84 Q34 34 88 18" fill="none" stroke="#B7C5D2" stroke-width="4.4" stroke-linecap="round"></path>
-  <path d="M18 84 Q34 34 88 18" fill="none" stroke="#0E4C92" stroke-width="4.4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" style="{{ routeOffsetStyle }}"></path>
-  <path d="M18 84 Q34 34 88 18" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 9" style="animation:dashmove 1s linear infinite"></path>
-  <circle cx="18" cy="84" r="2.6" fill="#fff" stroke="#0E4C92" stroke-width="2"></circle>
-</svg>
-  <sc-if value="{{ isMapDark }}"><div style="position:absolute;inset:0;background:linear-gradient(160deg,rgba(8,20,40,.9),rgba(12,28,54,.85));z-index:2;pointer-events:none"></div></sc-if>
-  <sc-if value="{{ isMapSat }}"><div style="position:absolute;inset:0;background:linear-gradient(160deg,rgba(44,58,42,.5),rgba(28,42,50,.42));z-index:2;pointer-events:none"></div></sc-if>
-  <div style="position:absolute;left:88%;top:18%;transform:translate(-50%,-100%);z-index:6;display:flex;flex-direction:column;align-items:center;pointer-events:none">
-    <div style="margin-bottom:5px;white-space:nowrap;background:#1F2937;color:#fff;font:700 10px 'Inter',sans-serif;padding:4px 9px;border-radius:7px;box-shadow:0 4px 10px rgba(9,42,74,.4)">Casa da Sra. Maria</div>
-    <svg width="26" height="33" viewBox="0 0 24 30" fill="none" style="animation:floaty 2.6s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(220,38,38,.35))"><path d="M12 0C6 0 1 4.7 1 11c0 7.5 11 19 11 19s11-11.5 11-19C23 4.7 18 0 12 0Z" fill="#DC2626"></path><circle cx="12" cy="11" r="4.4" fill="#fff"></circle></svg>
-  </div>
-  <div style="{{ markerStyle }}">
-    <div style="position:absolute;left:0;top:0;width:28px;height:28px;transform:translate(-50%,-50%);border-radius:999px;background:rgba(14,76,146,.26);animation:ping 1.7s ease-out infinite"></div>
-    <div style="{{ arrowStyle }}"><svg width="15" height="15" viewBox="0 0 12 12" fill="none"><path d="M6 0 11 11 6 8.3 1 11Z" fill="#0E4C92"></path></svg></div>
-    <div style="position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:999px;background:#0E4C92;border:3px solid #fff;box-shadow:0 4px 10px rgba(9,42,74,.5);display:flex;align-items:center;justify-content:center;color:#fff;font:800 11px 'Inter',sans-serif">JS</div>
-  </div>
-  <div style="position:absolute;top:14px;left:14px;z-index:8"><span style="{{ trkBadgeStyle }}"><span style="{{ trkBadgeDot }}"></span>{{ trkBadgeLabel }}</span></div>
-  <div style="position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:6px;z-index:8">
-    <button onClick="{{ mapZoomIn }}" aria-label="Aproximar" style="width:32px;height:32px;border:none;border-radius:9px;background:rgba(255,255,255,.97);color:#374151;font:600 18px 'Inter',sans-serif;cursor:pointer;box-shadow:0 4px 12px -6px rgba(9,42,74,.55)">+</button>
-    <button onClick="{{ mapZoomOut }}" aria-label="Afastar" style="width:32px;height:32px;border:none;border-radius:9px;background:rgba(255,255,255,.97);color:#374151;font:600 18px 'Inter',sans-serif;cursor:pointer;box-shadow:0 4px 12px -6px rgba(9,42,74,.55)">−</button>
-    <button onClick="{{ mapRecenter }}" aria-label="Centrar no funcionário" style="width:32px;height:32px;border:none;border-radius:9px;background:rgba(255,255,255,.97);cursor:pointer;box-shadow:0 4px 12px -6px rgba(9,42,74,.55);display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E4C92" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path></svg></button>
-    <div aria-hidden="true" style="width:32px;height:32px;border-radius:999px;background:rgba(255,255,255,.97);box-shadow:0 4px 12px -6px rgba(9,42,74,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.85"><span style="font:800 8px 'Inter',sans-serif;color:#DC2626">▲</span><span style="font:800 8px 'Inter',sans-serif;color:#6B7280">N</span></div>
-  </div>
-  <button onClick="{{ cycleMapStyle }}" aria-label="Mudar estilo do mapa" style="position:absolute;bottom:12px;left:12px;height:32px;padding:0 12px;border:none;border-radius:9px;background:rgba(255,255,255,.97);color:#374151;font:700 12px 'Inter',sans-serif;cursor:pointer;box-shadow:0 4px 12px -6px rgba(9,42,74,.55);display:flex;align-items:center;gap:6px;z-index:8"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E4C92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>{{ mapStyleLabel }}</button>
-  <sc-if value="{{ trkLocating }}">
-    <div style="position:absolute;inset:0;z-index:12;background:rgba(231,238,243,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
-      <div style="width:46px;height:46px;border-radius:999px;border:4px solid #D6E2EC;border-top-color:#0E4C92;animation:spin .7s linear infinite"></div>
-      <div style="font:700 14px 'Inter',sans-serif;color:#0E4C92">A obter a tua localização…</div>
-    </div>
-  </sc-if>
-</div>
-
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px">
-            <div style="background:#fff;border:1px solid #E9EDF2;border-radius:12px;box-shadow:0 1px 2px rgba(9,42,74,.05);padding:12px 14px"><div style="font:600 11px 'Inter',sans-serif;color:#9CA3AF">Chegada (ETA)</div><div style="margin-top:3px;font:800 17px 'JetBrains Mono',monospace;color:#1F2937">{{ trkArriveClock }}</div><div style="font:600 11px 'Inter',sans-serif;color:#6B7280">{{ trkEtaMin }} min</div></div>
-            <div style="background:#fff;border:1px solid #E9EDF2;border-radius:12px;box-shadow:0 1px 2px rgba(9,42,74,.05);padding:12px 14px"><div style="font:600 11px 'Inter',sans-serif;color:#9CA3AF">Distância</div><div style="margin-top:3px;font:800 17px 'JetBrains Mono',monospace;color:#1F2937">{{ trkDistKm }}</div><div style="font:600 11px 'Inter',sans-serif;color:#6B7280">km</div></div>
-            <div style="background:#fff;border:1px solid #E9EDF2;border-radius:12px;box-shadow:0 1px 2px rgba(9,42,74,.05);padding:12px 14px"><div style="font:600 11px 'Inter',sans-serif;color:#9CA3AF">Velocidade</div><div style="margin-top:3px;font:800 17px 'JetBrains Mono',monospace;color:#1F2937">{{ trkSpeed }}</div><div style="font:600 11px 'Inter',sans-serif;color:#6B7280">km/h</div></div>
-          </div>
-
-          <div style="display:flex;align-items:center;gap:13px;margin-top:14px;background:#fff;border:1px solid #E9EDF2;border-radius:14px;box-shadow:0 1px 2px rgba(9,42,74,.05);padding:14px 16px">
-            <div style="width:46px;height:46px;flex:none;border-radius:999px;background:#0E4C92;display:flex;align-items:center;justify-content:center;color:#fff;font:800 15px 'Inter',sans-serif">JS</div>
-            <div style="flex:1"><div style="font:700 15px 'Inter',sans-serif;color:#1F2937">João Silva</div><div style="display:flex;align-items:center;gap:6px;margin-top:2px;font:500 12px 'Inter',sans-serif;color:#6B7280"><span style="color:#FBBF24">★</span>4.8 · 120 trabalhos · +244 923 456 789</div></div>
-            <div style="display:flex;gap:8px">
-              <button onClick="{{ callWorker }}" style="width:40px;height:40px;border:1.5px solid #E5E7EB;border-radius:10px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .2s ease" style-hover="border-color:#0E4C92"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E4C92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"></path></svg></button>
-              <button onClick="{{ msgWorker }}" style="width:40px;height:40px;border:1.5px solid #E5E7EB;border-radius:10px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .2s ease" style-hover="border-color:#0E4C92"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E4C92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.9-.9L3 21l1.9-5.6A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"></path></svg></button>
-            </div>
-          </div>
-
-          <sc-if value="{{ trkScheduled }}">
-            <button onClick="{{ startWork }}" style="width:100%;height:46px;margin-top:14px;border:1.5px dashed #C6D2DE;border-radius:11px;background:#F4F9FE;color:#0E4C92;font:700 13px 'Inter',sans-serif;cursor:pointer;transition:background .2s ease" style-hover="background:#E9F1FA">▶ Simular saída do João (demo)</button>
-          </sc-if>
-
-          <div style="margin-top:18px;background:#fff;border:1px solid #E9EDF2;border-radius:16px;box-shadow:0 1px 2px rgba(9,42,74,.05);padding:20px 22px">
-            <div style="font:700 13px 'Inter',sans-serif;color:#9CA3AF;letter-spacing:.06em;margin-bottom:14px">TIMELINE</div>
-            <sc-for list="{{ coTimeline }}" as="ev" hint-placeholder-count="4">
-              <div style="display:flex;gap:13px;align-items:flex-start;padding-bottom:16px">
-                <div style="{{ ev.dotStyle }}">{{ ev.icon }}</div>
-                <div style="flex:1;padding-top:1px"><div style="{{ ev.titleStyle }}">{{ ev.title }}</div></div>
-                <div style="font:600 12px 'JetBrains Mono',monospace;color:#9CA3AF">{{ ev.time }}</div>
-              </div>
-            </sc-for>
-          </div>
         </div>
       </div>
     </sc-if>
@@ -1950,7 +1817,8 @@ class Component extends DCLogic {
       contract:'Full-time', level:'Senior',
       screenView:'card', screenFilter:'Todos', candIndex:0,
       toast:null, splash:(props.showSplash ?? true),
-      trackStatus:'scheduled', trackProgress:0, gpsAudio:true, mapStyle:'map',
+      workAppId:null, workLoading:true, workData:null, myPosition:null, workError:null, sharingLocation:false,
+      companyTrackAppId:null, companyTrackData:null, companyTrackLoading:true, companyTrackPosition:null,
       onbStep:'welcome', howIndex:0,
       chatsData:[], chatsLoading:true, activeConversationId:null,
       chatMessagesData:[], chatMessagesLoading:false, msgDraft:'', chatQuery:'',
@@ -2165,6 +2033,16 @@ class Component extends DCLogic {
     const waiting = (appRows||[]).map(a=>({ id:a.id, jobId:a.job_id, name:nameById.get(a.candidate_id)||'Candidato', initials:(nameById.get(a.candidate_id)||'??').slice(0,2).toUpperCase(), color:colorForName(nameById.get(a.candidate_id)||''), role:a.jobs?.title||'', applied:'candidatou-se '+relativeTimePt(a.created_at) }));
     this.setState({myJobsData:myJobs, waitingCandidatesData:waiting, dashboardLoading:false});
   }
+  async geocodeLocation(text){
+    try{
+      const q=encodeURIComponent(text+', Angola');
+      const res=await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${q}`);
+      if(!res.ok) return null;
+      const data=await res.json();
+      if(data && data[0]) return { lat:parseFloat(data[0].lat), lng:parseFloat(data[0].lon) };
+    }catch(e){}
+    return null;
+  }
   async publishJobReal(){
     const company = await this.ensureCompany();
     if(!company){ this.setState({postError:'Cria primeiro o perfil da empresa.'}); return; }
@@ -2176,12 +2054,13 @@ class Component extends DCLogic {
     const levelMap={'Entry':'entry','Mid':'mid','Senior':'senior'};
     const skills=(this.state.postSkillsText||'').split(',').map(s=>s.trim()).filter(Boolean);
     this.setState({postSaving:true, postError:null});
+    const geo = await this.geocodeLocation(location);
     const { error } = await sb.from('jobs').insert({
       company_id: company.id, title, location, description,
       job_type: jobTypeMap[this.state.contract]||'full_time', level: levelMap[this.state.level]||'mid',
       salary_min: this.state.postSalaryMin ? Number(this.state.postSalaryMin) : null,
       salary_max: this.state.postSalaryMax ? Number(this.state.postSalaryMax) : null,
-      skills, status:'published'
+      skills, status:'published', lat: geo?geo.lat:null, lng: geo?geo.lng:null
     });
     this.setState({postSaving:false});
     if(error){ this.setState({postError:'Não foi possível publicar a vaga.'}); return; }
@@ -2226,39 +2105,133 @@ class Component extends DCLogic {
   ldPlay(){ clearInterval(this._ldRun); clearTimeout(this._ldSplash); clearTimeout(this._ldDone); this.setState({ldView:'splash',ldProgress:0,ldStatusIdx:0,ldRunning:true,ldRetrying:false}); this._ldSplash=setTimeout(()=>{ this.setState({ldView:'progress'}); this.ldRun(); },1950); }
   ldRun(){ clearInterval(this._ldRun); this._ldRun=setInterval(()=>{ const p=Math.min(100,this.state.ldProgress+(2+Math.random()*4.5)); this.setState({ldProgress:p,ldStatusIdx:this.ldStatusFor(p)}); if(p>=100){ clearInterval(this._ldRun); this._ldDone=setTimeout(()=>this.setState({ldView:'complete'}),550); } },230); }
   ldRetry(){ if(this.state.ldRetrying)return; this.setState({ldRetrying:true}); this.showToast('A reconectar…'); this._ldRetry=setTimeout(()=>{ this.setState({ldRetrying:false,ldView:'progress',ldProgress:0,ldStatusIdx:0}); this.ldRun(); },1500); }
-  startWork(){ clearInterval(this._gps); clearTimeout(this._lock); this.setState({trackStatus:'locating',trackProgress:0}); this.showToast('A obter sinal GPS…'); this._lock=setTimeout(()=>{ this.setState({trackStatus:'transit'}); this.showToast('GPS ativo · a Sra. Maria será avisada'); this._gps=setInterval(()=>{ const p=Math.min(100,this.state.trackProgress+6); if(p>=100){ this.arriveWork(true); } else { this.setState({trackProgress:p}); } },850); },1100); }
-  arriveWork(auto){ clearInterval(this._gps); this.setState({trackStatus:'arrived',trackProgress:100}); this.showToast(auto?'✓ Chegaste ao local!':'✓ Chegou com sucesso!'); }
-  cancelWork(){ clearInterval(this._gps); this.setState({trackStatus:'scheduled',trackProgress:0}); this.showToast('Trabalho cancelado'); }
-  resetWork(){ clearInterval(this._gps); this.setState({trackStatus:'scheduled',trackProgress:0}); }
-  buildTimeline(items){ return items.map(it=>{ const done=it.state==='done', active=it.state==='active';
-    const dotStyle=`width:26px;height:26px;flex:none;border-radius:999px;display:flex;align-items:center;justify-content:center;font:800 12px 'Inter',sans-serif;${done?'background:#10B981;color:#fff':active?'background:#FBBF24;color:#fff;animation:pulseDot 1.6s infinite':'background:#EDEFF2;color:#B6BCC4'}`;
-    const titleStyle=`font:${done||active?'700':'500'} 14px 'Inter',sans-serif;color:${done||active?'#1F2937':'#9CA3AF'}`;
-    return {title:it.title,time:it.time,icon:done?'✓':active?'':'',dotStyle,titleStyle}; }); }
-  jobs(){
-    return [
-      {id:1,title:'Engenheiro Python',company:'TechCorp Angola',logo:'TC',logoBg:'#0E4C92',location:'Talatona, Luanda',type:'Full-time',salary:'40k–60k AKZ',level:'Senior',rating:'4.8',applications:12,posted:'há 2 dias',deadline:'31/07/2026',verifiedDate:'10/06/2026',skills:['Python','Django','PostgreSQL','Docker','Git'],website:'techcorp.co.ao',aboutCompany:'A TechCorp Angola desenvolve software para o setor bancário e fintech, com sede em Talatona. Equipa de 40 pessoas, cultura remota-friendly.',description:'Procuramos um engenheiro Python sénior para liderar o desenvolvimento da nossa plataforma de pagamentos. Vais trabalhar com uma equipa multidisciplinar, desenhar APIs escaláveis e mentorar programadores juniores. Requisitos: 5+ anos em Python, experiência com Django e bases de dados relacionais, e boa comunicação em português.'},
-      {id:2,title:'Designer UI/UX',company:'Kianda Studio',logo:'KS',logoBg:'#BE123C',location:'Maianga, Luanda',type:'Full-time',salary:'35k–50k AKZ',level:'Mid',rating:'4.6',applications:8,posted:'há 4 dias',deadline:'28/07/2026',verifiedDate:'02/05/2026',skills:['Figma','UI Design','Prototyping','Design System'],website:'kianda.studio',aboutCompany:'Estúdio de design de produto focado em startups africanas. Trabalhamos com clientes em Angola, Moçambique e Cabo Verde.',description:'Junta-te ao nosso estúdio como designer de produto. Vais desenhar interfaces para apps móveis e web, criar protótipos e contribuir para o nosso design system. Portfólio obrigatório.'},
-      {id:3,title:'Assistente Administrativo',company:'Grupo Nova',logo:'GN',logoBg:'#0F766E',location:'Ingombota, Luanda',type:'Full-time',salary:'20k–30k AKZ',level:'Entry',rating:'4.4',applications:24,posted:'há 1 semana',deadline:'05/08/2026',verifiedDate:'15/04/2026',skills:['Excel','Organização','Atendimento','Português'],website:'gruponova.co.ao',aboutCompany:'Grupo empresarial com atividade em logística e distribuição em Angola.',description:'Responsável por apoio administrativo, gestão de documentos e atendimento. Ideal para quem procura começar carreira num ambiente profissional.'},
-      {id:4,title:'Gestor de Vendas',company:'Solaris Energia',logo:'SE',logoBg:'#B45309',location:'Benguela',type:'Full-time',salary:'50k–80k AKZ',level:'Senior',rating:'4.7',applications:6,posted:'há 3 dias',deadline:'30/07/2026',verifiedDate:'20/03/2026',skills:['Vendas','Negociação','CRM','Liderança'],website:'solaris.co.ao',aboutCompany:'Empresa de soluções de energia solar para o mercado angolano.',description:'Lidera a equipa comercial na região de Benguela. Responsável por metas de venda, gestão de clientes e expansão de mercado.'},
-      {id:5,title:'Enfermeiro',company:'Clínica Sagrada',logo:'CS',logoBg:'#0E7490',location:'Kilamba, Luanda',type:'Full-time',salary:'45k–65k AKZ',level:'Mid',rating:'4.9',applications:15,posted:'há 5 dias',deadline:'02/08/2026',verifiedDate:'08/02/2026',skills:['Enfermagem','Cuidados','Urgência','Empatia'],website:'clinicasagrada.co.ao',aboutCompany:'Clínica privada com serviço de urgência 24h em Luanda.',description:'Procuramos enfermeiro(a) para o serviço de urgência. Turnos rotativos. Registo na Ordem obrigatório.'},
-      {id:6,title:'Contabilista',company:'Fisco Consult',logo:'FC',logoBg:'#7C3AED',location:'Talatona, Luanda',type:'Contrato',salary:'55k–70k AKZ',level:'Senior',rating:'4.5',applications:9,posted:'há 6 dias',deadline:'10/08/2026',verifiedDate:'12/01/2026',skills:['Contabilidade','Fiscalidade','SAP','AGT'],website:'fiscoconsult.co.ao',aboutCompany:'Consultora fiscal e contabilística para PMEs angolanas.',description:'Gestão de contabilidade de carteira de clientes, declarações fiscais junto da AGT e apoio a auditorias.'}
-    ];
+  async loadWorkTracking(){
+    if(!this.state.session) return;
+    this.setState({workLoading:true});
+    const { data } = await sb.from('applications')
+      .select('id, work_status, work_status_at, job_id, jobs(id,title,location,lat,lng,salary_min,salary_max,currency,companies(id,name,owner_id))')
+      .eq('candidate_id', this.state.session.user.id)
+      .eq('status','accepted')
+      .order('work_status_at',{ascending:false})
+      .limit(1);
+    const row=(data||[])[0]||null;
+    this.setState({workData:row, workAppId:row?row.id:null, workLoading:false});
   }
-  candidates(){
-    return [
-      {id:1,name:'Maria Silva',initials:'MS',color:'#0E4C92',headline:'Engenheira Python Senior',match:85,years:5,rating:'4.8',reviews:120,verified:true,bio:'Full-stack com foco em React e Python. Liderou equipas em fintech e tem forte experiência em sistemas de pagamento.'},
-      {id:2,name:'João Baptista',initials:'JB',color:'#0E7490',headline:'Backend Developer',match:78,years:4,rating:'4.6',reviews:64,verified:true,bio:'Especialista em APIs e microserviços. Experiência com Django, FastAPI e infraestrutura em cloud.'},
-      {id:3,name:'Tânia Fernandes',initials:'TF',color:'#BE123C',headline:'Data Engineer',match:72,years:3,rating:'4.7',reviews:41,verified:false,bio:'Engenharia de dados com Python e SQL. Trabalhou em pipelines de dados para telecomunicações.'},
-      {id:4,name:'Nuno Alves',initials:'NA',color:'#B45309',headline:'Full-stack Developer',match:69,years:6,rating:'4.5',reviews:88,verified:true,bio:'Desenvolvedor versátil com experiência em Python, Node e React. Forte em arquitetura de sistemas.'},
-      {id:5,name:'Sílvia Pinto',initials:'SP',color:'#0F766E',headline:'Junior Python Developer',match:61,years:2,rating:'4.4',reviews:22,verified:false,bio:'Programadora júnior motivada, com bons fundamentos em Python e vontade de crescer numa equipa sénior.'}
-    ];
+  async startTraveling(){
+    if(!this.state.workAppId) return;
+    if(!navigator.geolocation){ this.showToast('O teu navegador não suporta geolocalização.'); return; }
+    const { error } = await sb.rpc('set_work_status', { p_application_id:this.state.workAppId, p_status:'traveling' });
+    if(error){ this.showToast('Não foi possível iniciar a viagem.'); return; }
+    this.setState(s=>({workData:{...s.workData, work_status:'traveling'}}));
+    this.beginLocationSharing();
   }
-  myJobs(){
-    return [
-      {id:1,title:'Engenheiro Python',featured:false,newCount:5,hasNew:true,noNew:false,views:150},
-      {id:2,title:'Designer UI/UX',featured:true,newCount:2,hasNew:true,noNew:false,views:89},
-      {id:3,title:'Assistente Administrativo',featured:false,newCount:0,hasNew:false,noNew:true,views:20}
-    ];
+  beginLocationSharing(){
+    if(this._geoWatchId!=null) return;
+    this.setState({sharingLocation:true, workError:null});
+    this._trackChannel = sb.channel('track-'+this.state.workAppId);
+    this._trackChannel.subscribe();
+    this._geoWatchId = navigator.geolocation.watchPosition(
+      (pos)=>{
+        const lat=pos.coords.latitude, lng=pos.coords.longitude;
+        this.setState({myPosition:{lat,lng}});
+        if(this._trackChannel) this._trackChannel.send({type:'broadcast', event:'position', payload:{lat,lng,ts:Date.now()}});
+      },
+      ()=>{ this.setState({workError:'Não foi possível obter a tua localização. Verifica as permissões do navegador.'}); },
+      {enableHighAccuracy:true, maximumAge:5000, timeout:15000}
+    );
+  }
+  stopLocationSharing(){
+    if(this._geoWatchId!=null){ navigator.geolocation.clearWatch(this._geoWatchId); this._geoWatchId=null; }
+    if(this._trackChannel){ sb.removeChannel(this._trackChannel); this._trackChannel=null; }
+    this.setState({sharingLocation:false});
+  }
+  async markArrived(){
+    if(!this.state.workAppId) return;
+    const { error } = await sb.rpc('set_work_status', { p_application_id:this.state.workAppId, p_status:'arrived' });
+    if(error){ this.showToast('Não foi possível atualizar.'); return; }
+    this.setState(s=>({workData:{...s.workData, work_status:'arrived'}}));
+    this.stopLocationSharing();
+  }
+  async loadCompanyTracking(){
+    const company = await this.ensureCompany();
+    if(!company){ this.setState({companyTrackLoading:false, companyTrackData:null}); return; }
+    this.setState({companyTrackLoading:true});
+    const { data } = await sb.from('applications')
+      .select('id, candidate_id, work_status, work_status_at, job_id, jobs!inner(id,title,location,lat,lng,company_id)')
+      .eq('jobs.company_id', company.id)
+      .eq('status','accepted')
+      .order('work_status_at',{ascending:false})
+      .limit(1);
+    const row=(data||[])[0]||null;
+    let candidateName='Candidato';
+    if(row){
+      const { data:profile } = await sb.from('public_profiles').select('full_name').eq('id',row.candidate_id).maybeSingle();
+      candidateName = profile?.full_name || 'Candidato';
+    }
+    this.setState({companyTrackData:row?{...row, candidateName}:null, companyTrackAppId:row?row.id:null, companyTrackLoading:false, companyTrackPosition:null});
+    if(row) this.subscribeToTrackChannel(row.id);
+  }
+  subscribeToTrackChannel(appId){
+    if(this._companyTrackChannel){ sb.removeChannel(this._companyTrackChannel); this._companyTrackChannel=null; }
+    this._companyTrackChannel = sb.channel('track-'+appId).on('broadcast',{event:'position'},(msg)=>{
+      this.setState({companyTrackPosition:{lat:msg.payload.lat, lng:msg.payload.lng}});
+    }).subscribe();
+  }
+  unsubscribeCompanyTrack(){
+    if(this._companyTrackChannel){ sb.removeChannel(this._companyTrackChannel); this._companyTrackChannel=null; }
+  }
+  ensureWorkTrackMap(){
+    const el=document.getElementById('sw-worktrack-map');
+    if(!el || typeof L==='undefined' || this._workMap) return;
+    const job=this.state.workData?.jobs;
+    const startLat=(job&&job.lat!=null)?job.lat:(this.state.myPosition?this.state.myPosition.lat:-8.83);
+    const startLng=(job&&job.lng!=null)?job.lng:(this.state.myPosition?this.state.myPosition.lng:13.23);
+    this._workMap=L.map(el).setView([startLat,startLng],13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:19}).addTo(this._workMap);
+    if(job&&job.lat!=null&&job.lng!=null){ L.marker([job.lat,job.lng]).addTo(this._workMap).bindPopup(job.title||'Vaga'); }
+  }
+  updateWorkTrackMarker(){
+    if(!this._workMap || !this.state.myPosition) return;
+    const {lat,lng}=this.state.myPosition;
+    if(!this._workMyMarker){ this._workMyMarker=L.marker([lat,lng]).addTo(this._workMap); this._workMap.setView([lat,lng],14); }
+    else { this._workMyMarker.setLatLng([lat,lng]); }
+  }
+  unmountWorkTrackMap(){
+    if(this._workMap){ this._workMap.remove(); this._workMap=null; }
+    this._workMyMarker=null;
+  }
+  ensureCompanyTrackMap(){
+    const el=document.getElementById('sw-companytrack-map');
+    if(!el || typeof L==='undefined' || this._ctMap) return;
+    const job=this.state.companyTrackData?.jobs;
+    const startLat=(job&&job.lat!=null)?job.lat:(this.state.companyTrackPosition?this.state.companyTrackPosition.lat:-8.83);
+    const startLng=(job&&job.lng!=null)?job.lng:(this.state.companyTrackPosition?this.state.companyTrackPosition.lng:13.23);
+    this._ctMap=L.map(el).setView([startLat,startLng],13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:19}).addTo(this._ctMap);
+    if(job&&job.lat!=null&&job.lng!=null){ L.marker([job.lat,job.lng]).addTo(this._ctMap).bindPopup(job.title||'Vaga'); }
+  }
+  updateCompanyTrackMarker(){
+    if(!this._ctMap || !this.state.companyTrackPosition) return;
+    const {lat,lng}=this.state.companyTrackPosition;
+    if(!this._ctCandMarker){ this._ctCandMarker=L.marker([lat,lng]).addTo(this._ctMap); this._ctMap.setView([lat,lng],14); }
+    else { this._ctCandMarker.setLatLng([lat,lng]); }
+  }
+  unmountCompanyTrackMap(){
+    if(this._ctMap){ this._ctMap.remove(); this._ctMap=null; }
+    this._ctCandMarker=null;
+  }
+  componentDidMount(){
+    this._prevTrackScreen=this.state.screen;
+  }
+  componentDidUpdate(){
+    const screen=this.state.screen;
+    if(this._prevTrackScreen!==screen){
+      if(this._prevTrackScreen==='worktrack' && screen!=='worktrack'){ this.stopLocationSharing(); this.unmountWorkTrackMap(); }
+      if(this._prevTrackScreen==='companytrack' && screen!=='companytrack'){ this.unsubscribeCompanyTrack(); this.unmountCompanyTrackMap(); }
+      this._prevTrackScreen=screen;
+    }
+    if(screen==='worktrack'){ this.ensureWorkTrackMap(); this.updateWorkTrackMarker(); }
+    if(screen==='companytrack'){ this.ensureCompanyTrackMap(); this.updateCompanyTrackMarker(); }
   }
   go(k){
     const st={screen:k,toast:this.state.toast};
@@ -2273,6 +2246,8 @@ class Component extends DCLogic {
     if(k==='companyprofile')this.loadCompanyProfileScreen();
     if(k==='chats')this.loadChats();
     if(k==='notify')this.loadNotifications();
+    if(k==='worktrack')this.loadWorkTracking();
+    if(k==='companytrack')this.loadCompanyTracking();
   }
   loadJobs(){ this.loadJobsData(); }
   showToast(m){ this.setState({toast:m}); clearTimeout(this._tt); this._tt=setTimeout(()=>this.setState({toast:null}),2600); }
@@ -2528,7 +2503,8 @@ class Component extends DCLogic {
       onAccept:()=>this.setApplicationStatus(c.id,'accepted'), onReject:()=>this.setApplicationStatus(c.id,'rejected'),
       onMessage:()=>{ if(S.company&&c.candidate_id) this.startConversation(c.candidate_id, S.company.id, S.screeningJobId); },
       canReview: c.status==='accepted' && !(S.myReviewedAppIds&&S.myReviewedAppIds.has(c.id)),
-      onReview:()=>this.openRateScreen(c.id, c.candidate_id, c.name)}));
+      onReview:()=>this.openRateScreen(c.id, c.candidate_id, c.name),
+      canTrack: c.status==='accepted', onTrack:()=>this.go('companytrack')}));
     const screenFilters=[];
 
     // app shell — used to be a centered, rounded "device mockup" card
@@ -2536,36 +2512,28 @@ class Component extends DCLogic {
     // screens filling the page, no floating box.
     const shellStyle=`position:relative;width:100%;min-height:100vh;background:#FBFCFD${showTabBar?';padding-bottom:70px':''}`;
 
-    // ---- GPS tracking ----
-    const tSt=S.trackStatus, tp=S.trackProgress, tt=tp/100;
-    const trkScheduled=tSt==='scheduled', trkLocating=tSt==='locating', trkTransit=tSt==='transit', trkArrived=tSt==='arrived', trkActive=trkLocating||trkTransit||trkArrived;
-    const bx=(1-tt)*(1-tt)*18+2*(1-tt)*tt*34+tt*tt*88;
-    const by=(1-tt)*(1-tt)*84+2*(1-tt)*tt*34+tt*tt*18;
-    const markerStyle=`position:absolute;left:${bx}%;top:${by}%;width:0;height:0;transform:translate(-50%,-50%);transition:left .55s linear,top .55s linear;z-index:7`;
-    const routeOffsetStyle=`stroke-dashoffset:${100-tp};transition:stroke-dashoffset .55s linear`;
-    const dxT=2*(1-tt)*(34-18)+2*tt*(88-34), dyT=2*(1-tt)*(34-84)+2*tt*(18-34);
-    const markerAngle=Math.atan2(dyT,dxT)*180/Math.PI;
-    const arrowStyle=`position:absolute;left:0;top:0;width:15px;height:15px;transform:translate(-50%,-50%) rotate(${markerAngle+90}deg) translateY(-26px);transition:transform .55s linear;z-index:1`;
-    const mapStyles=['map','sat','dark'], mapLabels={map:'Mapa',sat:'Satélite',dark:'Escuro'};
-    const trkEtaMin=Math.max(0,Math.round(12*(1-tt)));
-    const trkDistKm=(3.2*(1-tt)).toFixed(1);
-    const trkSpeed=trkTransit?24+(tp%9):0;
-    const badgeMap={scheduled:['Agendado','#6B7280','#EDEFF2','#B6BCC4'],locating:['A localizar','#0E4C92','#E9F1FA','#0E4C92'],transit:['A caminho','#92610A','#FEF7E6','#FBBF24'],arrived:['No local','#047857','#E7F7F0','#10B981']};
-    const [blab,bcol,bbg,bdot]=badgeMap[tSt];
-    const trkBadgeStyle=`display:inline-flex;align-items:center;gap:6px;background:${bbg};color:${bcol};border-radius:999px;padding:5px 12px;font:700 12px 'Inter',sans-serif`;
-    const trkBadgeDot=`width:8px;height:8px;border-radius:999px;background:${bdot}${trkTransit?';animation:pulseDot 1.6s infinite':''}`;
-    const wkTimeline=this.buildTimeline([
-      {title:'Trabalho aceite',time:'09:00',state:'done'},
-      {title:'Saíste para o local',time:'09:15',state:trkActive?'done':'pending'},
-      {title:'A caminho',time:trkActive?'09:20':'—',state:trkTransit?'active':trkArrived?'done':'pending'},
-      {title:trkArrived?'Chegaste ao local':'Chegada estimada',time:trkArrived?'14:31':'14:32',state:trkArrived?'done':'pending'}
-    ]);
-    const coTimeline=this.buildTimeline([
-      {title:'João aceitou o trabalho',time:'09:00',state:'done'},
-      {title:'João saiu',time:'09:15',state:trkActive?'done':'pending'},
-      {title:'A caminho',time:trkActive?'09:20':'—',state:trkTransit?'active':trkArrived?'done':'pending'},
-      {title:trkArrived?'João chegou':'Chegada estimada',time:trkArrived?'14:31':'14:32',state:trkArrived?'done':'pending'}
-    ]);
+    // ---- GPS tracking (real) ----
+    const badgeMap={scheduled:['Agendado','#6B7280','#EDEFF2','#B6BCC4'],traveling:['A caminho','#92610A','#FEF7E6','#FBBF24'],arrived:['No local','#047857','#E7F7F0','#10B981']};
+    const haversineKm=(a,b)=>{ if(!a||!b) return null; const R=6371, dLat=(b.lat-a.lat)*Math.PI/180, dLng=(b.lng-a.lng)*Math.PI/180;
+      const s=Math.sin(dLat/2)**2+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLng/2)**2;
+      return R*2*Math.atan2(Math.sqrt(s),Math.sqrt(1-s)); };
+    const wt=S.workData;
+    const workStatusVal=wt?wt.work_status:'scheduled';
+    const trkScheduled=workStatusVal==='scheduled', trkTransit=workStatusVal==='traveling', trkArrived=workStatusVal==='arrived';
+    const [wblab,wbcol,wbbg,wbdot]=badgeMap[workStatusVal];
+    const trkBadgeStyle=`display:inline-flex;align-items:center;gap:6px;background:${wbbg};color:${wbcol};border-radius:999px;padding:5px 12px;font:700 12px 'Inter',sans-serif`;
+    const trkBadgeDot=`width:8px;height:8px;border-radius:999px;background:${wbdot}${trkTransit?';animation:pulseDot 1.6s infinite':''}`;
+    const workJob=wt?.jobs, workCompany=workJob?.companies;
+    const workJobCoords=(workJob&&workJob.lat!=null&&workJob.lng!=null)?{lat:workJob.lat,lng:workJob.lng}:null;
+    const workDistKm=haversineKm(S.myPosition, workJobCoords);
+    const ct=S.companyTrackData;
+    const ctStatusVal=ct?ct.work_status:'scheduled';
+    const [cblab,cbcol,cbbg,cbdot]=badgeMap[ctStatusVal];
+    const ctBadgeStyle=`display:inline-flex;align-items:center;gap:6px;background:${cbbg};color:${cbcol};border-radius:999px;padding:5px 12px;font:700 12px 'Inter',sans-serif`;
+    const ctBadgeDot=`width:8px;height:8px;border-radius:999px;background:${cbdot}${ctStatusVal==='traveling'?';animation:pulseDot 1.6s infinite':''}`;
+    const ctJob=ct?.jobs;
+    const ctJobCoords=(ctJob&&ctJob.lat!=null&&ctJob.lng!=null)?{lat:ctJob.lat,lng:ctJob.lng}:null;
+    const ctDistKm=haversineKm(S.companyTrackPosition, ctJobCoords);
     const nIcon=(bg,col)=>`width:34px;height:34px;flex:none;border-radius:10px;background:${bg};color:${col};display:flex;align-items:center;justify-content:center;font:800 15px 'Inter',sans-serif`;
     const NOTIF_ICON_MAP={new_application:['👤','#E9F1FA','#0E4C92'],application_status:['✓','#E7F7F0','#10B981'],new_message:['✉','#FEF7E6','#B45309']};
     const notifDateKey=(iso)=>{ const d=new Date(iso); const today=new Date(); const yest=new Date(); yest.setDate(today.getDate()-1);
@@ -2831,7 +2799,9 @@ class Component extends DCLogic {
           canMessage:!!(companyId&&jobId),
           onMessage:()=>{ if(companyId&&jobId) this.startConversation(this.state.session.user.id, companyId, jobId); },
           canReview: a.status==='accepted' && !!companyOwnerId && !(S.myReviewedAppIds&&S.myReviewedAppIds.has(a.id)),
-          onReview:()=>this.openRateScreen(a.id, companyOwnerId, companyName) };
+          onReview:()=>this.openRateScreen(a.id, companyOwnerId, companyName),
+          canTrack: a.status==='accepted',
+          onTrack:()=>this.go('worktrack') };
       }),
       // saved jobs
       savedLoading:S.savedLoading,
@@ -2859,20 +2829,25 @@ class Component extends DCLogic {
       ldRetryLabel:S.ldRetrying?'A tentar…':'Tentar novamente',ldRetryStyle,
       ldSupport:()=>this.showToast('A abrir o suporte…'),ldToSettings:()=>this.setState({screen:'settings',settingsView:'home'}),
       isChats:S.screen==='chats',isChatThread:S.screen==='chatthread',isChatInfo:S.screen==='chatinfo',
-      trkScheduled,trkLocating,trkTransit,trkArrived,trkActive,markerStyle,routeOffsetStyle,arrowStyle,
-      isMapDark:S.mapStyle==='dark',isMapSat:S.mapStyle==='sat',mapStyleLabel:mapLabels[S.mapStyle]||'Mapa',
-      cycleMapStyle:()=>{const i=mapStyles.indexOf(S.mapStyle);this.setState({mapStyle:mapStyles[(i+1)%3]});},
-      mapZoomIn:()=>this.showToast('Aproximou'),mapZoomOut:()=>this.showToast('Afastou'),mapRecenter:()=>this.showToast('Centrado no João'),
-      trkEtaMin,trkDistKm,trkSpeed,trkArriveClock:'14:32',trkBadgeStyle,trkBadgeDot,trkBadgeLabel:blab,
-      wkTimeline,coTimeline,notifyGroups,notificationsLoading:S.notificationsLoading,
-      notifyEmpty:!S.notificationsLoading&&notifyGroups.length===0,
-      audioIcon:S.gpsAudio?'🔊':'🔈',
-      audioBtnStyle:`width:34px;height:34px;border:none;border-radius:9px;background:#fff;color:${S.gpsAudio?'#0E4C92':'#9CA3AF'};font-size:14px;cursor:pointer;box-shadow:0 4px 12px -6px rgba(9,42,74,.5)`,
-      toggleAudio:()=>this.setState({gpsAudio:!S.gpsAudio}),
-      openNativeGps:()=>this.showToast('A abrir navegação nativa…'),
-      startWork:()=>this.startWork(),arriveWork:()=>this.arriveWork(false),cancelWork:()=>this.cancelWork(),resetWork:()=>this.resetWork(),
-      contactEmployer:()=>this.showToast('A ligar à Sra. Maria…'),
-      callWorker:()=>this.showToast('A ligar ao João…'),msgWorker:()=>this.setState({screen:'chats'}),
+      trkScheduled,trkTransit,trkArrived,trkBadgeStyle,trkBadgeDot,trkBadgeLabel:wblab,
+      workLoading:S.workLoading,workHasData:!S.workLoading&&!!wt,workEmpty:!S.workLoading&&!wt,
+      workJobTitle:workJob?.title||'',workCompanyName:workCompany?.name||'',
+      workCompanyLogo:(workCompany?.name||'?').slice(0,2).toUpperCase(),
+      workLocation:workJob?.location||'',workSalary:(workJob&&(workJob.salary_min||workJob.salary_max))?salaryLabel(workJob.salary_min,workJob.salary_max):'',
+      workStatusAgo:wt?relativeTimePt(wt.work_status_at):'',
+      workShowMap:trkTransit||trkArrived,
+      workDistLabel:workDistKm!=null?(workDistKm.toFixed(1)+' km'):'',
+      workError:S.workError,
+      workCanReview: trkArrived && !!workCompany?.owner_id && !(S.myReviewedAppIds&&S.myReviewedAppIds.has(S.workAppId)),
+      workReview:()=>{ if(workCompany?.owner_id) this.openRateScreen(S.workAppId, workCompany.owner_id, workCompany.name); },
+      startWork:()=>this.startTraveling(),arriveWork:()=>this.markArrived(),
+      ctLoading:S.companyTrackLoading,ctHasData:!S.companyTrackLoading&&!!ct,ctEmpty:!S.companyTrackLoading&&!ct,
+      ctJobTitle:ctJob?.title||'',ctCandidateName:ct?.candidateName||'',
+      ctCandidateInitials:(ct?.candidateName||'?').slice(0,2).toUpperCase(),
+      ctBadgeStyle,ctBadgeDot,ctBadgeLabel:cblab,ctScheduled:ctStatusVal==='scheduled',
+      ctShowMap:ctStatusVal==='traveling'||ctStatusVal==='arrived',
+      ctDistLabel:ctDistKm!=null?(ctDistKm.toFixed(1)+' km'):'',
+      msgCandTrack:()=>{ if(S.company&&ct?.candidate_id) this.startConversation(ct.candidate_id, S.company.id, ct.job_id); },
       isOnboarding:S.screen==='onboarding',isAuth:S.screen==='auth',isVerify:S.screen==='verify',isJobs:S.screen==='jobs',isJobDetail:S.screen==='jobdetail',isProfile:S.screen==='profile',isPost:S.screen==='post',isDashboard:S.screen==='dashboard',isScreening:S.screen==='screening',
       isApplications:S.screen==='applications',isSaved:S.screen==='saved',isCompanyProfile:S.screen==='companyprofile',
       cpName:(S.company&&S.company.name)||'',cpLocation:(S.company&&S.company.location)||'',
@@ -3065,6 +3040,7 @@ class Component extends DCLogic {
       messageCand:()=>{ if(S.company&&cand.candidate_id) this.startConversation(cand.candidate_id, S.company.id, S.screeningJobId); },
       candCanReview: cand.status==='accepted' && !(S.myReviewedAppIds&&S.myReviewedAppIds.has(cand.id)),
       reviewCand:()=>{ if(cand.id&&cand.candidate_id) this.openRateScreen(cand.id, cand.candidate_id, cand.name); },
+      candCanTrack: cand.status==='accepted', trackCand:()=>this.go('companytrack'),
       screenFilters,tableCandidates
     };
   }
