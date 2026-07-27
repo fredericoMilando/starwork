@@ -852,6 +852,10 @@
           <p style="text-align:center;margin-top:40px;font:500 14px 'Inter',sans-serif;color:#9CA3AF">Ainda não há candidatos para esta vaga.</p>
         </sc-if>
 
+        <sc-if value="{{ screeningCardDone }}">
+          <p style="text-align:center;margin-top:40px;font:500 14px 'Inter',sans-serif;color:#9CA3AF">Não há candidatos pendentes de decisão. Muda para a vista <strong>Tabela</strong> para ver todos os candidatos.</p>
+        </sc-if>
+
         <sc-if value="{{ screeningCard }}">
           <div style="max-width:460px;margin:0 auto">
             <div style="background:#fff;border:1px solid #E9EDF2;border-radius:18px;box-shadow:0 18px 40px -26px rgba(9,42,74,.4);padding:28px;text-align:center;animation:fadeUp .25s ease">
@@ -2224,16 +2228,16 @@ class Component extends DCLogic {
     this.setState(s=>({workData:{...s.workData, work_status:'arrived'}}));
     this.stopLocationSharing();
   }
-  async loadCompanyTracking(){
+  async loadCompanyTracking(appId){
     const company = await this.ensureCompany();
     if(!company){ this.setState({companyTrackLoading:false, companyTrackData:null}); return; }
     this.setState({companyTrackLoading:true});
-    const { data } = await sb.from('applications')
+    let q=sb.from('applications')
       .select('id, candidate_id, work_status, work_status_at, job_id, jobs!inner(id,title,location,lat,lng,company_id)')
       .eq('jobs.company_id', company.id)
-      .eq('status','accepted')
-      .order('work_status_at',{ascending:false})
-      .limit(1);
+      .eq('status','accepted');
+    q = appId ? q.eq('id', appId) : q.order('work_status_at',{ascending:false}).limit(1);
+    const { data } = await q;
     const row=(data||[])[0]||null;
     let candidateName='Candidato';
     if(row){
@@ -2302,7 +2306,7 @@ class Component extends DCLogic {
     if(screen==='worktrack'){ this.ensureWorkTrackMap(); this.updateWorkTrackMarker(); }
     if(screen==='companytrack'){ this.ensureCompanyTrackMap(); this.updateCompanyTrackMarker(); }
   }
-  go(k){
+  go(k, arg){
     const st={screen:k,toast:this.state.toast};
     if(k==='verify')st.verifyStep=0;
     this.setState(st);
@@ -2316,7 +2320,7 @@ class Component extends DCLogic {
     if(k==='chats')this.loadChats();
     if(k==='notify')this.loadNotifications();
     if(k==='worktrack')this.loadWorkTracking();
-    if(k==='companytrack')this.loadCompanyTracking();
+    if(k==='companytrack')this.loadCompanyTracking(arg);
   }
   loadJobs(){ this.loadJobsData(); }
   showToast(m){ this.setState({toast:m}); clearTimeout(this._tt); this._tt=setTimeout(()=>this.setState({toast:null}),2600); }
@@ -2574,7 +2578,7 @@ class Component extends DCLogic {
       onMessage:()=>{ if(S.company&&c.candidate_id) this.startConversation(c.candidate_id, S.company.id, S.screeningJobId); },
       canReview: c.status==='accepted' && !(S.myReviewedAppIds&&S.myReviewedAppIds.has(c.id)),
       onReview:()=>this.openRateScreen(c.id, c.candidate_id, c.name),
-      canTrack: c.status==='accepted', onTrack:()=>this.go('companytrack'),
+      canTrack: c.status==='accepted', onTrack:()=>this.go('companytrack', c.id),
       hireScoreLabel: c.isPro&&c.hireScore!=null ? (c.hireScore+'% compatibilidade') : ''}));
     const screenFilters=[];
 
@@ -3103,7 +3107,9 @@ class Component extends DCLogic {
         onView:()=>{ this.loadScreening(c.jobId); this.setState({screen:'screening'}); },
         onInterview:()=>this.setApplicationStatus(c.id,'interview')})),
       // screening
-      screeningCard:S.screenView==='card',screeningTable:S.screenView==='table',
+      screeningCard:S.screenView==='card'&&pendingApplicants.length>0,
+      screeningCardDone:S.screenView==='card'&&pendingApplicants.length===0&&(S.screeningApplicants||[]).length>0,
+      screeningTable:S.screenView==='table',
       setCardView:()=>this.setState({screenView:'card'}),setTableView:()=>this.setState({screenView:'table'}),
       cardViewStyle:`height:36px;padding:0 16px;border:none;border-radius:7px;cursor:pointer;font:600 13px 'Inter',sans-serif;${S.screenView==='card'?'background:#fff;color:#1F2937;box-shadow:0 1px 3px rgba(15,23,42,.12)':'background:transparent;color:#9CA3AF'}`,
       tableViewStyle:`height:36px;padding:0 16px;border:none;border-radius:7px;cursor:pointer;font:600 13px 'Inter',sans-serif;${S.screenView==='table'?'background:#fff;color:#1F2937;box-shadow:0 1px 3px rgba(15,23,42,.12)':'background:transparent;color:#9CA3AF'}`,
@@ -3118,7 +3124,7 @@ class Component extends DCLogic {
       messageCand:()=>{ if(S.company&&cand.candidate_id) this.startConversation(cand.candidate_id, S.company.id, S.screeningJobId); },
       candCanReview: cand.status==='accepted' && !(S.myReviewedAppIds&&S.myReviewedAppIds.has(cand.id)),
       reviewCand:()=>{ if(cand.id&&cand.candidate_id) this.openRateScreen(cand.id, cand.candidate_id, cand.name); },
-      candCanTrack: cand.status==='accepted', trackCand:()=>this.go('companytrack'),
+      candCanTrack: cand.status==='accepted', trackCand:()=>this.go('companytrack', cand.id),
       candIsPro:!!cand.isPro, candHireScoreLabel: cand.isPro&&cand.hireScore!=null ? (cand.hireScore+'% compatibilidade') : '',
       screenFilters,tableCandidates
     };
