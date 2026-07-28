@@ -493,7 +493,7 @@
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
             <span style="font:700 16px 'Inter',sans-serif;color:#1F2937">{{ resultCount }}</span>
             <div style="display:flex;gap:6px">
-              <sc-for list="{{ sortTabs }}" as="s" hint-placeholder-count="3"><button onClick="{{ s.onClick }}" style="{{ s.style }}">{{ s.label }}</button></sc-for>
+              <sc-for list="{{ sortTabs }}" as="s" hint-placeholder-count="3"><button onClick="{{ s.onClick }}" style="{{ s.style }}">{{ s.iconEl }}{{ s.label }}</button></sc-for>
             </div>
           </div>
 
@@ -745,7 +745,10 @@
       <div class="sw-screen-pad" style="min-height:720px;padding:30px 28px 40px;animation:screenIn .5s cubic-bezier(.22,1,.36,1) both">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:22px">
           <div><h1 style="margin:0;font:800 26px 'Inter',sans-serif;color:#1F2937">Dashboard de recrutamento</h1><p style="margin:5px 0 0;font:500 15px 'Inter',sans-serif;color:#6B7280">{{ companyName }}</p></div>
-          <button onClick="{{ toPost }}" style="height:44px;padding:0 18px;background:#D9821F;color:#fff;border:none;border-radius:10px;font:700 14px 'Inter',sans-serif;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,background .2s ease;box-shadow:0 12px 24px -13px rgba(217,130,31,.9)" style-hover="background:#BB6A12">+ Publicar nova vaga</button>
+          <div style="display:flex;gap:10px">
+            <button onClick="{{ toAnalytics }}" style="height:44px;padding:0 18px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:10px;font:700 14px 'Inter',sans-serif;cursor:pointer" style-hover="border-color:#0E4C92">Analytics</button>
+            <button onClick="{{ toPost }}" style="height:44px;padding:0 18px;background:#D9821F;color:#fff;border:none;border-radius:10px;font:700 14px 'Inter',sans-serif;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,background .2s ease;box-shadow:0 12px 24px -13px rgba(217,130,31,.9)" style-hover="background:#BB6A12">+ Publicar nova vaga</button>
+          </div>
         </div>
 
         <sc-if value="{{ companyNeedsSetup }}">
@@ -1211,7 +1214,7 @@
             <button onClick="{{ exportAnalytics }}" style="display:flex;align-items:center;gap:7px;height:40px;padding:0 15px;border:1.5px solid #E5E7EB;border-radius:10px;background:#fff;color:#0E4C92;font:700 13px 'Inter',sans-serif;cursor:pointer;transition:border-color .2s ease" style-hover="border-color:#0E4C92"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>Exportar</button>
           </div>
           <div class="sw-scroll" style="display:flex;gap:8px;overflow-x:auto;margin-top:16px;padding-bottom:2px">
-            <sc-for list="{{ analyticsSubTabs }}" as="t" hint-placeholder-count="6"><button onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+            <sc-for list="{{ analyticsSubTabs }}" as="t" hint-placeholder-count="6"><button onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.iconEl }}{{ t.label }}</button></sc-for>
           </div>
         </div>
 
@@ -1323,53 +1326,33 @@
             </div>
           </sc-if>
 
-          <!-- EARNINGS -->
-          <sc-if value="{{ anEarnings }}">
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
-              <sc-for list="{{ earnKpis }}" as="k" hint-placeholder-count="4">
-                <div style="background:#fff;border:1px solid #EAEDF2;border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(9,42,74,.05)">
-                  <div style="display:flex;align-items:baseline;gap:5px"><span style="font:800 24px 'Inter',sans-serif;color:#1F2937">{{ k.val }}</span><span style="font:700 12px 'Inter',sans-serif;color:#9CA3AF">{{ k.unit }}</span></div>
-                  <div style="margin-top:3px;font:500 13px 'Inter',sans-serif;color:#6B7280">{{ k.label }}</div>
-                  <div style="margin-top:9px;{{ k.trendStyle }}">{{ k.arrow }} {{ k.trend }} <span style="color:#9CA3AF;font-weight:500">vs período ant.</span></div>
-                </div>
-              </sc-for>
+          <!-- PLANO -->
+          <sc-if value="{{ anPlan }}">
+            <div style="background:#fff;border:1px solid #EAEDF2;border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(9,42,74,.05)">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+                <span style="font:800 19px 'Inter',sans-serif;color:#1F2937">Empresa Pro</span>
+                <span style="font:800 19px 'Inter',sans-serif;color:#D9821F">5.000 AKZ<span style="font:600 12px 'Inter',sans-serif;color:#9CA3AF">/mês</span></span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
+                <div style="display:flex;gap:9px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span style="font:500 14px 'Inter',sans-serif;color:#374151">Vagas publicadas ilimitadas em simultâneo</span></div>
+                <div style="display:flex;gap:9px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span style="font:500 14px 'Inter',sans-serif;color:#374151">O plano gratuito permite 1 vaga ativa de cada vez</span></div>
+              </div>
+              <sc-if value="{{ isCompanyPro }}">
+                <div style="margin-top:18px;text-align:center;font:700 13px 'Inter',sans-serif;color:#10B981">✓ Ativo{{ planRenewsText }}</div>
+              </sc-if>
+              <sc-if value="{{ notCompanyPro }}">
+                <button onClick="{{ subscribeClick }}" style="width:100%;height:50px;margin-top:18px;border:none;border-radius:12px;background:#D9821F;color:#fff;font:700 15px 'Inter',sans-serif;cursor:pointer;box-shadow:0 12px 24px -13px rgba(217,130,31,.9)">Subscrever</button>
+              </sc-if>
             </div>
 
-            <div style="margin-top:22px;background:#fff;border:1px solid #EAEDF2;border-radius:18px;padding:20px 22px;box-shadow:0 1px 2px rgba(9,42,74,.05)">
-              <div style="font:800 16px 'Inter',sans-serif;color:#1F2937;margin-bottom:16px">Evolução da comissão · 12 meses</div>
-              <svg viewBox="0 0 560 150" preserveAspectRatio="none" style="width:100%;height:170px;overflow:visible">
-                <line x1="0" y1="50" x2="560" y2="50" stroke="#F1F3F6" stroke-width="1"></line>
-                <line x1="0" y1="100" x2="560" y2="100" stroke="#F1F3F6" stroke-width="1"></line>
-                <polygon fill="rgba(217,130,31,.12)" points="{{ earnArea }}"></polygon>
-                <polyline fill="none" stroke="#D9821F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="{{ earnPts }}"></polyline>
-              </svg>
-              <div style="display:flex;justify-content:space-between;margin-top:8px;font:600 11px 'JetBrains Mono',monospace;color:#9CA3AF"><span>Jan</span><span>Abr</span><span>Jul</span><span>Out</span><span>Dez</span></div>
+            <div style="margin-top:16px;background:#fff;border:1px solid #EAEDF2;border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(9,42,74,.05)">
+              <div style="font:800 16px 'Inter',sans-serif;color:#1F2937;margin-bottom:14px">A tua utilização</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #F4F6F9"><span style="font:500 14px 'Inter',sans-serif;color:#4B5563">Vagas publicadas em simultâneo</span><span style="font:700 14px 'JetBrains Mono',monospace;color:#1F2937">{{ planJobsUsage }}</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #F4F6F9"><span style="font:500 14px 'Inter',sans-serif;color:#4B5563">Total de vagas publicadas</span><span style="font:700 14px 'JetBrains Mono',monospace;color:#1F2937">{{ planTotalJobs }}</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0"><span style="font:500 14px 'Inter',sans-serif;color:#4B5563">Candidaturas recebidas</span><span style="font:700 14px 'JetBrains Mono',monospace;color:#1F2937">{{ planTotalApps }}</span></div>
             </div>
 
-            <div style="margin-top:22px;background:#fff;border:1px solid #EAEDF2;border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(9,42,74,.05)">
-              <div style="font:800 16px 'Inter',sans-serif;color:#1F2937;margin-bottom:14px">Escalões de comissão</div>
-              <div style="display:flex;flex-direction:column;gap:14px">
-                <sc-for list="{{ tiers }}" as="t" hint-placeholder-count="3">
-                  <div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font:600 13px 'Inter',sans-serif;color:#374151">{{ t.label }} · {{ t.ea }}</span><span style="font:700 13px 'JetBrains Mono',monospace;color:#1F2937">{{ t.total }} AKZ</span></div><div style="height:8px;background:#EEF1F5;border-radius:99px;overflow:hidden"><div style="{{ t.barStyle }}"></div></div></div>
-                </sc-for>
-              </div>
-            </div>
-
-            <div style="margin-top:22px;background:#fff;border:1px solid #EAEDF2;border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(9,42,74,.05)">
-              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
-                <div><div style="font:700 12px 'Inter',sans-serif;color:#9CA3AF;letter-spacing:.04em">PRÓXIMO PAGAMENTO</div><div style="margin-top:4px;font:800 24px 'Inter',sans-serif;color:#1F2937">30.000 AKZ</div><div style="margin-top:3px;font:500 13px 'Inter',sans-serif;color:#6B7280">31 de Julho 2026 · Transferência bancária</div></div>
-                <span style="display:inline-flex;align-items:center;gap:6px;background:#E7F7F0;color:#047857;border-radius:999px;padding:6px 12px;font:700 12px 'Inter',sans-serif;flex:none"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Aprovado</span>
-              </div>
-              <div style="height:1px;background:#F1F3F6;margin:16px 0"></div>
-              <div style="font:700 12px 'Inter',sans-serif;color:#9CA3AF;letter-spacing:.04em;margin-bottom:10px">HISTÓRICO</div>
-              <sc-for list="{{ payHistory }}" as="p" hint-placeholder-count="3">
-                <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #F4F6F9"><span style="font:700 14px 'Inter',sans-serif;color:#1F2937">{{ p.amt }}</span><span style="display:flex;align-items:center;gap:8px;font:500 13px 'Inter',sans-serif;color:#9CA3AF">{{ p.date }} <span style="color:#047857;font-weight:700">Pago</span></span></div>
-              </sc-for>
-              <div style="display:flex;gap:10px;margin-top:16px">
-                <button onClick="{{ requestPayout }}" style="flex:1;height:48px;border:none;border-radius:11px;background:#D9821F;color:#fff;font:700 14px 'Inter',sans-serif;cursor:pointer;box-shadow:0 12px 24px -14px rgba(217,130,31,.9)">Pagamento antecipado</button>
-                <button onClick="{{ viewInvoice }}" style="flex:1;height:48px;border:1.5px solid #E5E7EB;border-radius:11px;background:#fff;color:#374151;font:700 14px 'Inter',sans-serif;cursor:pointer;transition:border-color .2s ease" style-hover="border-color:#0E4C92">Ver fatura</button>
-              </div>
-            </div>
+            <p style="margin:14px 4px 0;font:400 12px/1.5 'Inter',sans-serif;color:#9CA3AF">Pagamento por Multicaixa Express — brevemente disponível diretamente na app. A StarWork não cobra comissão por contratação; o modelo é por subscrição mensal.</p>
           </sc-if>
 
           <!-- RECOMMENDATIONS -->
@@ -1805,7 +1788,7 @@
       <div style="position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #E9EDF2;display:flex;justify-content:space-around;padding:8px 4px 10px;z-index:50;box-shadow:0 -4px 16px rgba(9,42,74,.06)">
         <sc-for list="{{ tabBarItems }}" as="t" hint-placeholder-count="5">
           <button onClick="{{ t.onClick }}" style="background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 8px;min-width:56px">
-            <span style="font-size:19px;color:{{ t.color }}">{{ t.icon }}</span>
+            {{ t.iconEl }}
             <span style="font:600 10.5px 'Inter',sans-serif;color:{{ t.color }}">{{ t.label }}</span>
           </button>
         </sc-for>
@@ -1849,10 +1832,14 @@ function colorForName(name){
   let h=0; for(let i=0;i<(name||'').length;i++) h=(h*31+name.charCodeAt(i))>>>0;
   return LOGO_COLORS[h%LOGO_COLORS.length];
 }
+function svgIcon(size,color,...ds){
+  return React.createElement('svg',{width:size,height:size,viewBox:'0 0 24 24',fill:'none',stroke:color,strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},ds.map((d,i)=>React.createElement('path',{key:i,d})));
+}
 
 class Component extends DCLogic {
   constructor(props){
     super(props);
+    this._loggedJobEvents = new Set();
     this.state={
       screen:(()=>{ try{ const h=(location.hash||'').replace(/^#/,''); const m=h.match(/(?:screen=)?([a-z]+)/i); const k=m&&m[1]; const valid=['onboarding','auth','verify','jobs','jobdetail','profile','worktrack','chats','reviews','rating','settings','notify','post','dashboard','analytics','companytrack','screening','loading','splash','saved','applications','companyprofile','plans']; if(k&&valid.includes(k)) return k==='splash'?'loading':k; }catch(e){} return props.startScreen ?? 'onboarding'; })(),
       role:props.defaultRole ?? 'seeker',
@@ -1891,7 +1878,7 @@ class Component extends DCLogic {
       rateOverall:0, rateHover:0, rateComment:'', rateSubmitted:false, rateSaving:false, rateError:null,
       rateTargetAppId:null, rateTargetRevieweeId:null, rateTargetName:'', myReviewedAppIds:new Set(),
       reviewsForId:null, reviewsForName:'', reviewsData:[], reviewsLoading:true,
-      analyticsTab:'overview',
+      analyticsTab:'overview', analyticsJobs:[], analyticsEvents:[], analyticsApplications:[], analyticsLoading:false,
       settingsView:'home', deleteOpen:false, deleteReason:'', deleteSaving:false,
       notifPrefs:{push:true,jobs:true,resp:true,msgs:true,cands:true,email:true,news:true,sms:false,smsUrgent:false},
       changeEmailOpen:false, newEmail:'', changeEmailError:null, changeEmailSaving:false,
@@ -2017,14 +2004,41 @@ class Component extends DCLogic {
       website:j.companies?.website||'', aboutCompany:j.companies?.about||'', description:j.description, currency:j.currency
     }));
     this.setState({jobsData:jobs, jobsLoading:false});
+    this.logJobEvents(jobs.map(j=>j.id), 'impression');
     if(this.state.session){
       const { data:apps } = await sb.from('applications').select('job_id').eq('candidate_id', this.state.session.user.id);
       const map={}; (apps||[]).forEach(a=>{ map[a.job_id]=true; });
       this.setState({appliedJobIds:map});
     }
   }
+  logJobEvents(jobIds, eventType){
+    const fresh = jobIds.filter(id=>!this._loggedJobEvents.has(eventType+':'+id));
+    if(!fresh.length) return;
+    fresh.forEach(id=>this._loggedJobEvents.add(eventType+':'+id));
+    sb.rpc('log_job_events', { p_job_ids:fresh, p_event_type:eventType }).then(({error})=>{
+      if(error) fresh.forEach(id=>this._loggedJobEvents.delete(eventType+':'+id));
+    });
+  }
+  async loadAnalyticsData(){
+    const company = await this.ensureCompany();
+    if(!company) return;
+    this.setState({analyticsLoading:true});
+    const { data:jobRows } = await sb.from('jobs').select('id,title,status,created_at').eq('company_id', company.id).order('created_at',{ascending:false});
+    const jobs = jobRows||[];
+    const jobIds = jobs.map(j=>j.id);
+    let events=[], apps=[];
+    if(jobIds.length){
+      const [{data:evRows},{data:appRows}] = await Promise.all([
+        sb.from('job_events').select('job_id,event_type,created_at').in('job_id', jobIds),
+        sb.from('applications').select('job_id,created_at').in('job_id', jobIds)
+      ]);
+      events = evRows||[]; apps = appRows||[];
+    }
+    this.setState({analyticsJobs:jobs, analyticsEvents:events, analyticsApplications:apps, analyticsLoading:false});
+  }
   async openJobDetail(jobId){
     this.setState({jobDetailLoading:true, jobDetailData:null});
+    this.logJobEvents([jobId], 'click');
     const { data, error } = await sb.from('jobs').select('*, companies(id,name,logo_url,about,website)').eq('id', jobId).single();
     if(error || !data){ this.setState({jobDetailLoading:false}); this.showToast('Vaga não encontrada'); return; }
     const job = {
@@ -2093,7 +2107,10 @@ class Component extends DCLogic {
     if(!company){ this.setState({dashboardLoading:false}); return; }
     this.setState({dashboardLoading:true});
     const { data:jobRows } = await sb.from('jobs').select('id,title,status,applications(count)').eq('company_id', company.id).order('created_at',{ascending:false});
-    const myJobs = (jobRows||[]).map(j=>({ id:j.id, title:j.title, featured:false, newCount:j.applications?.[0]?.count||0, hasNew:(j.applications?.[0]?.count||0)>0, noNew:(j.applications?.[0]?.count||0)===0, views:0 }));
+    const jobIds=(jobRows||[]).map(j=>j.id);
+    const { data:viewRows } = jobIds.length ? await sb.from('job_events').select('job_id').eq('event_type','impression').in('job_id', jobIds) : {data:[]};
+    const viewCountByJob={}; (viewRows||[]).forEach(e=>{ viewCountByJob[e.job_id]=(viewCountByJob[e.job_id]||0)+1; });
+    const myJobs = (jobRows||[]).map(j=>({ id:j.id, title:j.title, featured:false, newCount:j.applications?.[0]?.count||0, hasNew:(j.applications?.[0]?.count||0)>0, noNew:(j.applications?.[0]?.count||0)===0, views:viewCountByJob[j.id]||0 }));
     const { data:appRows } = await sb.from('applications').select('id,job_id,candidate_id,created_at,jobs(title)').eq('status','applied').order('created_at',{ascending:false}).limit(5);
     const candidateIds=[...new Set((appRows||[]).map(a=>a.candidate_id))];
     const { data:profiles } = candidateIds.length ? await sb.from('public_profiles').select('id,full_name').in('id',candidateIds) : {data:[]};
@@ -2321,6 +2338,7 @@ class Component extends DCLogic {
     if(k==='notify')this.loadNotifications();
     if(k==='worktrack')this.loadWorkTracking();
     if(k==='companytrack')this.loadCompanyTracking(arg);
+    if(k==='analytics')this.loadAnalyticsData();
   }
   loadJobs(){ this.loadJobsData(); }
   showToast(m){ this.setState({toast:m}); clearTimeout(this._tt); this._tt=setTimeout(()=>this.setState({toast:null}),2600); }
@@ -2529,10 +2547,21 @@ class Component extends DCLogic {
     const goNotify=()=>this.go('notify');
     const goSettings=()=>this.go('settings');
     const hasUnreadNotif=(S.unreadNotifCount||0)>0;
-    const tabDef=(key,icon,label)=>({key,icon,label,onClick:()=>this.go(key)});
-    const seekerTabItems=[tabDef('jobs','🔎','Vagas'),tabDef('saved','♥','Guardadas'),tabDef('applications','▤','Candidaturas'),tabDef('chats','✉','Mensagens'),tabDef('profile','◑','Perfil')];
-    const recruiterTabItems=[tabDef('dashboard','▦','Dashboard'),tabDef('post','＋','Publicar'),tabDef('chats','✉','Mensagens'),tabDef('companyprofile','▢','Empresa')];
-    const tabBarItems=(isRecruiter?recruiterTabItems:seekerTabItems).map(t=>({...t,color:S.screen===t.key?(isRecruiter?accent:primary):'#9CA3AF'}));
+    const tabDef=(key,iconPaths,label)=>({key,iconPaths,label,onClick:()=>this.go(key)});
+    const seekerTabItems=[
+      tabDef('jobs',['M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z','M21 21l-4.35-4.35'],'Vagas'),
+      tabDef('saved',['M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z'],'Guardadas'),
+      tabDef('applications',['M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2','M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2','M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2','M9 12h6','M9 16h6'],'Candidaturas'),
+      tabDef('chats',['M21 11.5a8.4 8.4 0 0 1-11.9 7.6L3 21l1.9-6.1A8.4 8.4 0 1 1 21 11.5z'],'Mensagens'),
+      tabDef('profile',['M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2','M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'],'Perfil')
+    ];
+    const recruiterTabItems=[
+      tabDef('dashboard',['M3 3h7v7H3z','M14 3h7v7h-7z','M14 14h7v7h-7z','M3 14h7v7H3z'],'Dashboard'),
+      tabDef('post',['M12 5v14','M5 12h14'],'Publicar'),
+      tabDef('chats',['M21 11.5a8.4 8.4 0 0 1-11.9 7.6L3 21l1.9-6.1A8.4 8.4 0 1 1 21 11.5z'],'Mensagens'),
+      tabDef('companyprofile',['M3 21V8l7-5 7 5v13','M3 21h18','M10 21v-6h4v6'],'Empresa')
+    ];
+    const tabBarItems=(isRecruiter?recruiterTabItems:seekerTabItems).map(t=>{ const color=S.screen===t.key?(isRecruiter?accent:primary):'#9CA3AF'; return {...t,color,iconEl:svgIcon(19,color,...t.iconPaths)}; });
 
     // verify
     const stepNames=['NIF','Educação','Referência','Selfie','Feito'];
@@ -2559,7 +2588,10 @@ class Component extends DCLogic {
       onApply:()=>this.applyToJob(j.id),
       applyBtnLabel:applied?'Candidatura enviada':'Candidatar',
       applyBtnStyle:`flex:1;height:44px;background:${applied?'#E5E7EB':'#D9821F'};color:${applied?'#9CA3AF':'#fff'};border:none;border-radius:10px;font:700 14px 'Inter',sans-serif;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,background .2s ease;box-shadow:0 12px 24px -13px rgba(217,130,31,.9)`}; });
-    const sortTabs=[['recent','Recentes'],['salary','Maior salário']].map(([k,label])=>({label,onClick:()=>this.setState({sort:k}),style:`height:34px;padding:0 12px;border-radius:8px;cursor:pointer;font:600 12px 'Inter',sans-serif;border:1.5px solid ${S.sort===k?primary:'#E5E7EB'};${S.sort===k?`background:${primary};color:#fff`:'background:#fff;color:#4B5563'}`}));
+    const sortTabIconPaths={recent:['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z','M12 6v6l4 2'],salary:['M12 1v22','M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6']};
+    const sortTabs=[['recent','Recentes'],['salary','Maior salário']].map(([k,label])=>({label,
+      iconEl:svgIcon(13,S.sort===k?'#fff':'#4B5563',...sortTabIconPaths[k]),
+      onClick:()=>this.setState({sort:k}),style:`display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:8px;cursor:pointer;font:600 12px 'Inter',sans-serif;border:1.5px solid ${S.sort===k?primary:'#E5E7EB'};${S.sort===k?`background:${primary};color:#fff`:'background:#fff;color:#4B5563'}`}));
 
     const job=S.jobDetailData||{title:'',company:'',logo:'',logoBg:primary,location:'',type:'',level:'',salary:'',deadline:'',skills:[],website:'',aboutCompany:'',description:''};
     const similarJobs=(S.jobsData||[]).filter(j=>j.id!==job.id).slice(0,3).map(j=>({...j,onView:()=>{ this.openJobDetail(j.id); }}));
@@ -2717,27 +2749,70 @@ class Component extends DCLogic {
     const home=S.role==='recruiter'?'dashboard':'jobs';
     // ---- Analytics ----
     const anTab=S.analyticsTab||'overview';
-    const analyticsSubTabs=[['overview','Visão geral'],['jobs','Vagas'],['candidates','Candidatos'],['earnings','Finanças'],['recs','Recomendações'],['bench','Benchmark']].map(([k,label])=>({label,onClick:()=>this.setState({analyticsTab:k}),style:`height:36px;padding:0 15px;border-radius:9px;cursor:pointer;font:600 13px 'Inter',sans-serif;white-space:nowrap;transition:background .2s ease,color .2s ease,border-color .2s ease;border:1.5px solid ${anTab===k?'#0E4C92':'#E5E7EB'};background:${anTab===k?'#0E4C92':'#fff'};color:${anTab===k?'#fff':'#4B5563'}`}));
-    const kpi=(val,unit,label,pct,up)=>({val,unit,label,trend:(up?'+':'−')+pct,arrow:up?'▲':'▼',trendStyle:`display:inline-flex;align-items:center;gap:5px;font:700 12px 'Inter',sans-serif;color:${up?'#047857':'#DC2626'}`});
-    const overviewKpis=[kpi('3.245','','Impressões','12%',true),kpi('1.250','','Clicks no anúncio','3%',false),kpi('89','','Aplicações','5%',true),kpi('342.000','AKZ','Comissão','8%',true)];
+    const analyticsTabIconPaths={
+      overview:['M18 20V10','M12 20V4','M6 20v-6'],
+      jobs:['M3 7h18v13H3z','M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'],
+      candidates:['M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8','M23 21v-2a4 4 0 0 0-3-3.87','M16 3.13a4 4 0 0 1 0 7.75'],
+      plan:['M1 4h22v16H1z','M1 10h22'],
+      recs:['M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'],
+      bench:['M23 6l-9.5 9.5-5-5L1 18','M17 6h6v6']
+    };
+    const analyticsSubTabs=[['overview','Visão geral'],['jobs','Vagas'],['candidates','Candidatos'],['plan','Plano'],['recs','Recomendações'],['bench','Benchmark']].map(([k,label])=>({label,
+      iconEl:svgIcon(15,anTab===k?'#fff':'#4B5563',...analyticsTabIconPaths[k]),
+      onClick:()=>this.setState({analyticsTab:k}),style:`display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 15px;border-radius:9px;cursor:pointer;font:600 13px 'Inter',sans-serif;white-space:nowrap;transition:background .2s ease,color .2s ease,border-color .2s ease;border:1.5px solid ${anTab===k?'#0E4C92':'#E5E7EB'};background:${anTab===k?'#0E4C92':'#fff'};color:${anTab===k?'#fff':'#4B5563'}`}));
+    const anJobsAll=S.analyticsJobs||[], anEventsAll=S.analyticsEvents||[], anAppsAll=S.analyticsApplications||[];
+    const anImpressions=anEventsAll.filter(e=>e.event_type==='impression'), anClicks=anEventsAll.filter(e=>e.event_type==='click');
+    const anPct=(n,d)=>d?Math.round(n/d*100):0;
+    const anByJob={}; anJobsAll.forEach(j=>{ anByJob[j.id]={id:j.id,title:j.title,impr:0,clk:0,apps:0}; });
+    anImpressions.forEach(e=>{ if(anByJob[e.job_id]) anByJob[e.job_id].impr++; });
+    anClicks.forEach(e=>{ if(anByJob[e.job_id]) anByJob[e.job_id].clk++; });
+    anAppsAll.forEach(a=>{ if(anByJob[a.job_id]) anByJob[a.job_id].apps++; });
+    const anJobsAgg=Object.values(anByJob);
+    const anPeriodCount=(rows,fromDaysAgo,toDaysAgo)=>{ const now=Date.now(); const from=now-fromDaysAgo*86400000, to=now-toDaysAgo*86400000; return rows.filter(r=>{ const t=new Date(r.created_at).getTime(); return t>=from&&t<to; }).length; };
+    const mkKpi=(val,label,rows)=>{ const cur=anPeriodCount(rows,30,0), prev=anPeriodCount(rows,60,30);
+      if(!prev) return {val,unit:'',label,trend:cur?'novo':'sem dados',arrow:'',trendStyle:`display:inline-flex;align-items:center;gap:5px;font:700 12px 'Inter',sans-serif;color:#9CA3AF`};
+      const chg=Math.round((cur-prev)/prev*100), up=chg>=0;
+      return {val,unit:'',label,trend:(up?'+':'')+chg+'%',arrow:up?'▲':'▼',trendStyle:`display:inline-flex;align-items:center;gap:5px;font:700 12px 'Inter',sans-serif;color:${up?'#047857':'#DC2626'}`}; };
+    const anPublishedCount=anJobsAll.filter(j=>j.status==='published').length;
+    const anIsCompanyPro=S.mySubscription?.plan==='company_pro';
+    const overviewKpis=[
+      mkKpi(String(anImpressions.length),'Impressões',anImpressions),
+      mkKpi(String(anClicks.length),'Clicks no anúncio',anClicks),
+      mkKpi(String(anAppsAll.length),'Aplicações',anAppsAll),
+      {val:String(anPublishedCount),unit:anIsCompanyPro?'(ilimitado)':'/ 1 grátis',label:'Vagas publicadas',
+       trend:anIsCompanyPro?'Plano Pro ativo':'Atualiza para Pro',arrow:anIsCompanyPro?'✓':'★',
+       trendStyle:`display:inline-flex;align-items:center;gap:5px;font:700 12px 'Inter',sans-serif;color:${anIsCompanyPro?'#047857':'#D9821F'}`}
+    ];
     const lineW=560, lineH=150;
     const mkPts=(arr,max)=>arr.map((v,i)=>`${(i/(arr.length-1)*lineW).toFixed(1)},${(lineH-(v/max)*lineH).toFixed(1)}`).join(' ');
-    const imprPts=mkPts([130,165,150,205,240,200,225,190,215,235,210,245],260);
-    const appsPts=mkPts([38,52,48,66,80,62,72,58,70,82,68,86],260);
-    const earnRaw=[9,11,13,16,15,14,17,16,15,18,17,20];
-    const earnPts=mkPts(earnRaw.map(v=>v*1000),22000);
-    const earnArea=`${earnPts} ${lineW},${lineH} 0,${lineH}`;
-    const topJobs=[{title:'Senior Developer',sub:'245 impressões · 45 aplicações',ctr:'CTR 18%',ar:'Aplicação 15%'},{title:'Designer UI/UX',sub:'189 impressões · 32 aplicações',ctr:'CTR 17%',ar:'Aplicação 13%'}];
-    const jobsRows=[['Senior Developer','245','45','18%','15%'],['Designer UI/UX','189','32','17%','13%'],['Assistente Admin.','156','18','11%','8%'],['Gestor de Vendas','134','12','9%','5%']].map(([job,impr,clk,ctr,ar])=>({job,impr,clk,ctr,ar}));
+    const anDailyCounts=(rows,days=30)=>{ const starts=Array.from({length:days},(_,i)=>{ const d=new Date(); d.setUTCHours(0,0,0,0); d.setUTCDate(d.getUTCDate()-(days-1-i)); return d.getTime(); });
+      return starts.map(s=>rows.filter(r=>{ const t=new Date(r.created_at).getTime(); return t>=s&&t<s+86400000; }).length); };
+    const anImprDaily=anDailyCounts(anImpressions), anAppsDaily=anDailyCounts(anAppsAll);
+    const anMaxDaily=Math.max(1,...anImprDaily,...anAppsDaily);
+    const imprPts=mkPts(anImprDaily,anMaxDaily);
+    const appsPts=mkPts(anAppsDaily,anMaxDaily);
+    const topJobs=[...anJobsAgg].filter(j=>j.impr>0).sort((a,b)=>anPct(b.clk,b.impr)-anPct(a.clk,a.impr)).slice(0,2)
+      .map(j=>({title:j.title,sub:`${j.impr} impressões · ${j.apps} aplicações`,ctr:`CTR ${anPct(j.clk,j.impr)}%`,ar:`Conversão ${anPct(j.apps,j.clk)}%`}));
+    const jobsRows=anJobsAgg.map(j=>({job:j.title,impr:String(j.impr),clk:String(j.clk),ctr:anPct(j.clk,j.impr)+'%',ar:String(j.apps)}));
     const toneDot=(t)=>`width:9px;height:9px;flex:none;border-radius:999px;margin-top:5px;background:${t==='good'?'#10B981':t==='warn'?'#FBBF24':'#EF4444'}`;
-    const jobsInsights=[{dot:toneDot('good'),text:'Senior Developer tem excelente CTR (18%).'},{dot:toneDot('warn'),text:'Gestor de Vendas tem baixa conversão (5%). Melhora a descrição e o salário.'},{dot:toneDot('good'),text:'Total: 724 impressões, 107 aplicações · média 15% CTR.'}];
+    const jobsInsights=(()=>{
+      if(!anJobsAgg.length) return [{dot:toneDot('warn'),text:'Ainda sem vagas publicadas.'}];
+      const withImpr=anJobsAgg.filter(j=>j.impr>0);
+      if(!withImpr.length) return [{dot:toneDot('warn'),text:'Ainda sem impressões registadas — os números aparecem à medida que candidatos veem as tuas vagas.'}];
+      const sorted=[...withImpr].sort((a,b)=>anPct(b.clk,b.impr)-anPct(a.clk,a.impr));
+      const best=sorted[0], worst=sorted[sorted.length-1];
+      const list=[{dot:toneDot('good'),text:`${best.title} tem o melhor CTR (${anPct(best.clk,best.impr)}%).`}];
+      if(worst.id!==best.id) list.push({dot:toneDot(anPct(worst.clk,worst.impr)<5?'warn':'good'),text:`${worst.title} tem CTR de ${anPct(worst.clk,worst.impr)}%.`});
+      list.push({dot:toneDot('good'),text:`Total: ${anImpressions.length} impressões, ${anAppsAll.length} aplicações · CTR médio ${anPct(anClicks.length,anImpressions.length)}%.`});
+      return list;
+    })();
     const funnel=[['Anúncio visto','3.450','100%',100,'#0B3A6E'],['Aplicações recebidas','523','15% dos vistos',72,'#12559B'],['Entrevistas agendadas','145','28% das aplicações',48,'#2E7CBE'],['Ofertas feitas','34','23% das entrevistas',28,'#5AA0D6'],['Contratações','18','53% das ofertas',16,'#8FBEE6']].map(([label,count,pct,w,color])=>({label,count,pct,barStyle:`width:${w}%;min-width:120px;height:46px;background:${color};border-radius:11px;display:flex;align-items:center;padding:0 16px;color:#fff;font:800 15px 'Inter',sans-serif;transition:width .6s cubic-bezier(.22,1,.36,1)`}));
     const candMetrics=[['Resposta média','2,3 dias','#0E4C92'],['Time-to-hire','21 dias','#D9821F'],['Custo por hire','18.976 AKZ','#0F766E'],['ROI estimado','3,2x','#10B981']].map(([label,val,color])=>({label,val,barStyle:`width:34px;height:4px;border-radius:99px;background:${color};margin-bottom:10px`}));
     const quality=[[5,35],[4,42],[3,18],[2,4],[1,1]].map(([star,pct])=>({star,pct:pct+'%',barStyle:`width:${pct}%;height:100%;background:${starColor[star]};border-radius:99px;transition:width .6s ease`}));
     const candInsights=[{dot:toneDot('good'),text:'Taxa de conversão de 15% (vs 12% da média).'},{dot:toneDot('warn'),text:'Time-to-hire de 21 dias (vs 14 da média). Acelera as entrevistas.'},{dot:toneDot('good'),text:'Qualidade alta — 77% dos candidatos com 4+ estrelas.'}];
-    const earnKpis=[kpi('1.245.000','AKZ','Vagas publicadas','23%',true),kpi('185.000','AKZ','Comissão ganha','18%',true),kpi('18','','Contratações','12%',true),kpi('10.278','AKZ','Comissão média/hire','6%',true)];
-    const tiers=[['Tier 1 · 0–5 contratações','5.000 AKZ cada','25.000',30],['Tier 2 · 6–10','7.500 AKZ cada','75.000',88],['Tier 3 · 11+','10.278 AKZ cada','85.000',100]].map(([label,ea,total,w])=>({label,ea,total,barStyle:`width:${w}%;height:8px;background:linear-gradient(90deg,#D9821F,#E8A24A);border-radius:99px;transition:width .6s ease`}));
-    const payHistory=[['15.000 AKZ','30 de Junho'],['18.000 AKZ','31 de Maio'],['22.000 AKZ','30 de Abril']].map(([amt,date])=>({amt,date}));
+    const planTotalJobs=String(anJobsAll.length), planTotalApps=String(anAppsAll.length);
+    const planJobsUsage=anIsCompanyPro?(anPublishedCount+' · ilimitado'):(anPublishedCount+' / 1 (grátis)');
+    const planRenewsText=S.mySubscription?.current_period_end?(' · renova a '+new Date(S.mySubscription.current_period_end).toLocaleDateString('pt-PT',{day:'numeric',month:'long'})):'';
     const recs=[{prio:'ALTA PRIORIDADE',color:'#DC2626',bg:'#FEECEC',job:'Gestor de Vendas',problem:'Baixa taxa de cliques (5% vs 12% da média)',tips:['Aumenta o salário mínimo','Torna o título mais descritivo','Adiciona benefícios claros'],impact:'↑ 8–12% CTR',excellent:false,praise:''},{prio:'RECOMENDADO',color:'#B45309',bg:'#FEF7E6',job:'Designer UI/UX',problem:'Poucas entrevistas agendadas (18% vs 25% da média)',tips:['Responde às aplicações mais depressa','Sugere logo um dia para entrevista','Pede o portfólio no primeiro contacto'],impact:'↑ 5–8% conversão',excellent:false,praise:''},{prio:'EXCELENTE',color:'#047857',bg:'#E7F7F0',job:'Senior Developer',problem:'',tips:[],impact:'',excellent:true,praise:'Continua assim! Um CTR de 18% é excelente — descrição clara e salário competitivo.'}].map(r=>({...r,badgeStyle:`display:inline-block;background:${r.bg};color:${r.color};border-radius:999px;padding:5px 12px;font:800 11px 'Inter',sans-serif;letter-spacing:.04em`,barStyle:`position:absolute;left:0;top:0;bottom:0;width:4px;background:${r.color}`}));
     const benchTone={good:['#047857','#E7F7F0'],eq:['#6B7280','#EEF1F5'],warn:['#92610A','#FEF7E6']};
     const benchBars=[{label:'CTR (click-through)',you:'15%',mkt:'12%',youW:60,mktW:48,status:'Acima da média (+3%)',tone:'good',tip:''},{label:'Taxa de aplicação',you:'10%',mkt:'10%',youW:40,mktW:40,status:'Igual à média',tone:'eq',tip:''},{label:'Tempo de resposta',you:'2,3 dias',mkt:'1,8 dias',youW:64,mktW:50,status:'Abaixo da média (−0,5 dias)',tone:'warn',tip:'Procura responder mais depressa.'},{label:'Time-to-hire',you:'21 dias',mkt:'14 dias',youW:78,mktW:50,status:'Mais lento (−7 dias)',tone:'warn',tip:'Agiliza o processo de entrevista.'}].map(o=>{ const [col,bg]=benchTone[o.tone]; return {...o,hasTip:!!o.tip,youBarStyle:`width:${o.youW}%;height:11px;background:#0E4C92;border-radius:99px;transition:width .6s ease`,mktBarStyle:`width:${o.mktW}%;height:11px;background:#C7CBD1;border-radius:99px;transition:width .6s ease`,statusStyle:`display:inline-block;margin-top:8px;background:${bg};color:${col};border-radius:999px;padding:4px 11px;font:700 11px 'Inter',sans-serif`}; });
@@ -2749,7 +2824,7 @@ class Component extends DCLogic {
       knobStyle:`position:absolute;top:3px;left:${on?'23px':'3px'};width:20px;height:20px;border-radius:999px;background:#fff;transition:left .2s ease;box-shadow:0 1px 3px rgba(0,0,0,.25)`});
     const notifTypes=[['jobs','Novas vagas disponíveis'],['resp','Respostas de empregadores'],['msgs','Mensagens novas'],['cands','Candidatos a candidatar-se']].map(([k,label])=>({label,...tog(!!N[k],()=>this.toggleNotif(k))}));
     const pushTog=tog(!!N.push,()=>this.toggleNotif('push')),emailTog=tog(!!N.email,()=>this.toggleNotif('email')),newsTog=tog(!!N.news,()=>this.toggleNotif('news')),smsTog=tog(!!N.sms,()=>this.toggleNotif('sms')),smsUrgentTog=tog(!!N.smsUrgent,()=>this.toggleNotif('smsUrgent'));
-    const ic=(...ds)=>React.createElement('svg',{width:20,height:20,viewBox:'0 0 24 24',fill:'none',stroke:'#0E4C92',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},ds.map((d,i)=>React.createElement('path',{key:i,d})));
+    const ic=(...ds)=>svgIcon(20,'#0E4C92',...ds);
     const settingsSections=[
       {key:'plans',title:'Planos',sub:isRecruiter?'Empresa Pro · vagas ilimitadas':'Candidato Pro · destaque nas empresas',iconEl:ic('M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.8 5.7 20.6l1.6-6.9L2 9.1l7-.6z')},
       {key:'notif',title:'Notificações',sub:'Push, SMS e email',iconEl:ic('M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9','M13.7 21a2 2 0 0 1-3.4 0')},
@@ -2844,12 +2919,11 @@ class Component extends DCLogic {
       reviewsEmpty:!S.reviewsLoading&&reviewsData.length===0,reviewsHasData:!S.reviewsLoading&&reviewsData.length>0,
       revAvg:revAvgNum?revAvgNum.toFixed(1):'—',revTotal:revCount===1?'1 avaliação':revCount+' avaliações',dist,reviewsView,
       isAnalytics:S.screen==='analytics',analyticsSubTabs,
-      anOverview:anTab==='overview',anJobs:anTab==='jobs',anCandidates:anTab==='candidates',anEarnings:anTab==='earnings',anRecs:anTab==='recs',anBench:anTab==='bench',
-      overviewKpis,imprPts,appsPts,earnPts,earnArea,topJobs,jobsRows,jobsInsights,funnel,candMetrics,quality,candInsights,earnKpis,tiers,payHistory,recs,benchBars,
+      anOverview:anTab==='overview',anJobs:anTab==='jobs',anCandidates:anTab==='candidates',anPlan:anTab==='plan',anRecs:anTab==='recs',anBench:anTab==='bench',
+      overviewKpis,imprPts,appsPts,topJobs,jobsRows,jobsInsights,funnel,candMetrics,quality,candInsights,planJobsUsage,planTotalJobs,planTotalApps,planRenewsText,recs,benchBars,
       exportAnalytics:()=>this.showToast('A exportar relatório…'),
       editRec:()=>this.setState({screen:'post'}),ignoreRec:()=>this.showToast('Recomendação ignorada'),
       applyAllRecs:()=>this.showToast('A aplicar recomendações…'),disableRecs:()=>this.showToast('Recomendações desativadas'),
-      requestPayout:()=>this.showToast('Pagamento antecipado solicitado'),viewInvoice:()=>this.showToast('A abrir fatura detalhada…'),
       analyticsFullReport:()=>this.setState({analyticsTab:'jobs'}),
       filterPanelOpen:!!openFilter,filterOptions,filterOpenLabel:openFilter?openFilter.label:'',anyFilter,
       clearFilters:()=>this.setState({filters:{cat:null,local:null,sal:null,tipo:null},filterOpen:null}),
@@ -3094,6 +3168,7 @@ class Component extends DCLogic {
       publishJob:()=>this.publishJobReal(),
       // dashboard
       toPost:()=>this.setState({screen:'post'}),
+      toAnalytics:()=>{ this.setState({screen:'analytics'}); this.loadAnalyticsData(); },
       companyName:S.company?.name||'A tua empresa',
       companyNeedsSetup:!S.company,
       companySetupName:S.companySetupName, onCompanySetupName:(e)=>this.setState({companySetupName:e.target.value}),
