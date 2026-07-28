@@ -1357,7 +1357,10 @@
 
           <!-- RECOMMENDATIONS -->
           <sc-if value="{{ anRecs }}">
-            <p style="margin:0 0 18px;font:400 14px 'Inter',sans-serif;color:#6B7280">Baseado em 3.450 impressões dos últimos 30 dias.</p>
+            <p style="margin:0 0 18px;font:400 14px 'Inter',sans-serif;color:#6B7280">Baseado em {{ recsBasisCount }} impressões registadas.</p>
+            <sc-if value="{{ recsEmpty }}">
+              <div style="background:#fff;border:1px solid #EAEDF2;border-radius:16px;padding:24px;text-align:center;color:#6B7280;font:500 14px 'Inter',sans-serif">Ainda sem recomendações — aparecem aqui à medida que as tuas vagas acumularem impressões e clicks suficientes.</div>
+            </sc-if>
             <div style="display:flex;flex-direction:column;gap:14px">
               <sc-for list="{{ recs }}" as="r" hint-placeholder-count="3">
                 <div style="position:relative;background:#fff;border:1px solid #EAEDF2;border-radius:16px;padding:18px 20px 18px 24px;box-shadow:0 1px 2px rgba(9,42,74,.05);overflow:hidden">
@@ -1407,10 +1410,9 @@
             </div>
             <div style="margin-top:22px;background:linear-gradient(135deg,#0B3A6E,#12559B);border-radius:18px;padding:22px;color:#fff;box-shadow:0 20px 40px -22px rgba(9,42,74,.6)">
               <div style="font:700 12px 'Inter',sans-serif;color:#A8CDEC;letter-spacing:.04em">A TUA POSIÇÃO</div>
-              <div style="margin-top:6px;font:400 14px 'Inter',sans-serif;color:#DCE9F6">Entre 1.240 empresas na plataforma</div>
-              <div style="display:flex;align-items:baseline;gap:10px;margin-top:12px"><span style="font:800 30px 'Inter',sans-serif">Top 35%</span><span style="font:700 14px 'Inter',sans-serif;color:#E8A24A">7/10</span></div>
-              <div style="height:10px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin-top:12px"><div style="width:70%;height:100%;background:#E8A24A;border-radius:99px"></div></div>
-              <div style="margin-top:14px;font:600 14px 'Inter',sans-serif">Estás acima da média — continua a otimizar.</div>
+              <div style="margin-top:6px;font:400 14px 'Inter',sans-serif;color:#DCE9F6">Entre {{ benchCompanyCount }} na plataforma</div>
+              <div style="display:flex;align-items:baseline;gap:10px;margin-top:12px"><span style="font:800 30px 'Inter',sans-serif">{{ benchGoodCount }}/4</span><span style="font:700 14px 'Inter',sans-serif;color:#E8A24A">métricas acima da média</span></div>
+              <div style="margin-top:14px;font:600 14px 'Inter',sans-serif">{{ benchPositionText }}</div>
             </div>
           </sc-if>
 
@@ -1878,7 +1880,7 @@ class Component extends DCLogic {
       rateOverall:0, rateHover:0, rateComment:'', rateSubmitted:false, rateSaving:false, rateError:null,
       rateTargetAppId:null, rateTargetRevieweeId:null, rateTargetName:'', myReviewedAppIds:new Set(),
       reviewsForId:null, reviewsForName:'', reviewsData:[], reviewsLoading:true,
-      analyticsTab:'overview', analyticsJobs:[], analyticsEvents:[], analyticsApplications:[], analyticsLoading:false,
+      analyticsTab:'overview', analyticsJobs:[], analyticsEvents:[], analyticsApplications:[], analyticsReviews:[], analyticsBenchmark:{}, analyticsLoading:false,
       settingsView:'home', deleteOpen:false, deleteReason:'', deleteSaving:false,
       notifPrefs:{push:true,jobs:true,resp:true,msgs:true,cands:true,email:true,news:true,sms:false,smsUrgent:false},
       changeEmailOpen:false, newEmail:'', changeEmailError:null, changeEmailSaving:false,
@@ -2030,11 +2032,17 @@ class Component extends DCLogic {
     if(jobIds.length){
       const [{data:evRows},{data:appRows}] = await Promise.all([
         sb.from('job_events').select('job_id,event_type,created_at').in('job_id', jobIds),
-        sb.from('applications').select('job_id,created_at').in('job_id', jobIds)
+        sb.from('applications').select('job_id,status,created_at,updated_at,candidate_id').in('job_id', jobIds)
       ]);
       events = evRows||[]; apps = appRows||[];
     }
-    this.setState({analyticsJobs:jobs, analyticsEvents:events, analyticsApplications:apps, analyticsLoading:false});
+    const ownerId = this.state.session?.user.id;
+    const [{data:revRows}, {data:bmRows}] = await Promise.all([
+      ownerId ? sb.from('reviews').select('rating').eq('reviewer_id', ownerId) : Promise.resolve({data:[]}),
+      sb.rpc('get_platform_benchmark')
+    ]);
+    const benchmark = (bmRows||[])[0] || {};
+    this.setState({analyticsJobs:jobs, analyticsEvents:events, analyticsApplications:apps, analyticsReviews:revRows||[], analyticsBenchmark:benchmark, analyticsLoading:false});
   }
   async openJobDetail(jobId){
     this.setState({jobDetailLoading:true, jobDetailData:null});
@@ -2806,16 +2814,117 @@ class Component extends DCLogic {
       list.push({dot:toneDot('good'),text:`Total: ${anImpressions.length} impressões, ${anAppsAll.length} aplicações · CTR médio ${anPct(anClicks.length,anImpressions.length)}%.`});
       return list;
     })();
-    const funnel=[['Anúncio visto','3.450','100%',100,'#0B3A6E'],['Aplicações recebidas','523','15% dos vistos',72,'#12559B'],['Entrevistas agendadas','145','28% das aplicações',48,'#2E7CBE'],['Ofertas feitas','34','23% das entrevistas',28,'#5AA0D6'],['Contratações','18','53% das ofertas',16,'#8FBEE6']].map(([label,count,pct,w,color])=>({label,count,pct,barStyle:`width:${w}%;min-width:120px;height:46px;background:${color};border-radius:11px;display:flex;align-items:center;padding:0 16px;color:#fff;font:800 15px 'Inter',sans-serif;transition:width .6s cubic-bezier(.22,1,.36,1)`}));
-    const candMetrics=[['Resposta média','2,3 dias','#0E4C92'],['Time-to-hire','21 dias','#D9821F'],['Custo por hire','18.976 AKZ','#0F766E'],['ROI estimado','3,2x','#10B981']].map(([label,val,color])=>({label,val,barStyle:`width:34px;height:4px;border-radius:99px;background:${color};margin-bottom:10px`}));
-    const quality=[[5,35],[4,42],[3,18],[2,4],[1,1]].map(([star,pct])=>({star,pct:pct+'%',barStyle:`width:${pct}%;height:100%;background:${starColor[star]};border-radius:99px;transition:width .6s ease`}));
-    const candInsights=[{dot:toneDot('good'),text:'Taxa de conversão de 15% (vs 12% da média).'},{dot:toneDot('warn'),text:'Time-to-hire de 21 dias (vs 14 da média). Acelera as entrevistas.'},{dot:toneDot('good'),text:'Qualidade alta — 77% dos candidatos com 4+ estrelas.'}];
+    // ---- Candidatos (real) ----
+    const statusOrder=[['applied','Candidataram-se'],['reviewing','Em análise'],['interview','Entrevista'],['accepted','Aceites'],['rejected','Rejeitados']];
+    const statusColors={applied:'#0B3A6E',reviewing:'#2E7CBE',interview:'#5AA0D6',accepted:'#10B981',rejected:'#DC2626'};
+    const totalApps=anAppsAll.length;
+    const funnel=totalApps? statusOrder.map(([st,label])=>{
+      const count=anAppsAll.filter(a=>a.status===st).length;
+      const pct=Math.round(count/totalApps*100);
+      return {label,count:String(count),pct:pct+'% do total',
+        barStyle:`width:${count?Math.max(pct,16):0}%;min-width:${count?90:0}px;height:46px;background:${statusColors[st]};border-radius:11px;display:flex;align-items:center;padding:0 16px;color:#fff;font:800 15px 'Inter',sans-serif;transition:width .6s cubic-bezier(.22,1,.36,1)`};
+    }) : [];
+    const anDaysBetween=(a,b)=>(new Date(b)-new Date(a))/86400000;
+    const anAvgDays=(rows)=> rows.length? rows.reduce((s,r)=>s+anDaysBetween(r.created_at,r.updated_at),0)/rows.length : null;
+    const respondedApps=anAppsAll.filter(a=>a.status!=='applied');
+    const acceptedApps=anAppsAll.filter(a=>a.status==='accepted');
+    const avgResponseDays=anAvgDays(respondedApps);
+    const avgHireDays=anAvgDays(acceptedApps);
+    const conversionPct=totalApps?Math.round(acceptedApps.length/totalApps*100):0;
+    const fmtDays=(d)=> d==null?'—':(d<1?Math.round(d*24)+'h':d.toFixed(1).replace('.',',')+' dias');
+    const anReviews=S.analyticsReviews||[];
+    const avgRatingGiven=anReviews.length?(anReviews.reduce((s,r)=>s+r.rating,0)/anReviews.length):null;
+    const candMetrics=[
+      ['Resposta média',fmtDays(avgResponseDays),'#0E4C92'],
+      ['Time-to-hire',fmtDays(avgHireDays),'#D9821F'],
+      ['Taxa de conversão',conversionPct+'%','#0F766E'],
+      ['Avaliação média dada',avgRatingGiven?avgRatingGiven.toFixed(1).replace('.',',')+' ★':'—','#10B981']
+    ].map(([label,val,color])=>({label,val,barStyle:`width:34px;height:4px;border-radius:99px;background:${color};margin-bottom:10px`}));
+    const qualityTotal=anReviews.length;
+    const quality=qualityTotal?[5,4,3,2,1].map(star=>{ const count=anReviews.filter(r=>r.rating===star).length; const pct=Math.round(count/qualityTotal*100); return {star,pct:pct+'%',barStyle:`width:${pct}%;height:100%;background:${starColor[star]};border-radius:99px;transition:width .6s ease`}; }):[];
+    const candInsights=(()=>{
+      if(!totalApps) return [{dot:toneDot('warn'),text:'Ainda sem candidaturas recebidas.'}];
+      const list=[{dot:toneDot('good'),text:`${totalApps} candidatura${totalApps===1?'':'s'} recebida${totalApps===1?'':'s'}, ${conversionPct}% convertida${conversionPct===1?'':'s'} em contratação.`}];
+      if(avgResponseDays!=null) list.push({dot:toneDot(avgResponseDays<=3?'good':'warn'),text:`Tempo médio de resposta: ${fmtDays(avgResponseDays)}.`});
+      if(qualityTotal) list.push({dot:toneDot('good'),text:`Avaliaste ${qualityTotal} candidato${qualityTotal===1?'':'s'}, média de ${avgRatingGiven.toFixed(1).replace('.',',')} estrelas.`});
+      else list.push({dot:toneDot('warn'),text:'Ainda não avaliaste nenhum candidato contratado.'});
+      return list;
+    })();
     const planTotalJobs=String(anJobsAll.length), planTotalApps=String(anAppsAll.length);
     const planJobsUsage=anIsCompanyPro?(anPublishedCount+' · ilimitado'):(anPublishedCount+' / 1 (grátis)');
     const planRenewsText=S.mySubscription?.current_period_end?(' · renova a '+new Date(S.mySubscription.current_period_end).toLocaleDateString('pt-PT',{day:'numeric',month:'long'})):'';
-    const recs=[{prio:'ALTA PRIORIDADE',color:'#DC2626',bg:'#FEECEC',job:'Gestor de Vendas',problem:'Baixa taxa de cliques (5% vs 12% da média)',tips:['Aumenta o salário mínimo','Torna o título mais descritivo','Adiciona benefícios claros'],impact:'↑ 8–12% CTR',excellent:false,praise:''},{prio:'RECOMENDADO',color:'#B45309',bg:'#FEF7E6',job:'Designer UI/UX',problem:'Poucas entrevistas agendadas (18% vs 25% da média)',tips:['Responde às aplicações mais depressa','Sugere logo um dia para entrevista','Pede o portfólio no primeiro contacto'],impact:'↑ 5–8% conversão',excellent:false,praise:''},{prio:'EXCELENTE',color:'#047857',bg:'#E7F7F0',job:'Senior Developer',problem:'',tips:[],impact:'',excellent:true,praise:'Continua assim! Um CTR de 18% é excelente — descrição clara e salário competitivo.'}].map(r=>({...r,badgeStyle:`display:inline-block;background:${r.bg};color:${r.color};border-radius:999px;padding:5px 12px;font:800 11px 'Inter',sans-serif;letter-spacing:.04em`,barStyle:`position:absolute;left:0;top:0;bottom:0;width:4px;background:${r.color}`}));
+
+    // ---- Recomendações (real, derived from per-job stats) ----
+    const recsBasisCount=anImpressions.length;
+    const recs=(()=>{
+      const list=[];
+      anJobsAgg.filter(j=>j.impr>0).forEach(j=>{
+        const ctr=anPct(j.clk,j.impr);
+        if(j.impr>=5 && ctr<8){
+          list.push({prio:'ALTA PRIORIDADE',color:'#DC2626',bg:'#FEECEC',job:j.title,
+            problem:`Taxa de cliques baixa (${ctr}% de ${j.impr} impressões)`,
+            tips:['Aumenta o salário mínimo indicado','Torna o título mais descritivo','Adiciona benefícios claros na descrição'],
+            impact:'Mais cliques por impressão',excellent:false,praise:''});
+        } else if(j.impr>=5 && ctr>=15){
+          list.push({prio:'EXCELENTE',color:'#047857',bg:'#E7F7F0',job:j.title,problem:'',tips:[],impact:'',excellent:true,
+            praise:`Continua assim! Um CTR de ${ctr}% é excelente — descrição clara e salário competitivo.`});
+        }
+        if(j.clk>=5){
+          const conv=anPct(j.apps,j.clk);
+          if(conv<10){
+            list.push({prio:'RECOMENDADO',color:'#B45309',bg:'#FEF7E6',job:j.title,
+              problem:`Poucas candidaturas face aos clicks (${conv}% de ${j.clk} clicks)`,
+              tips:['Simplifica o processo de candidatura','Revê os requisitos pedidos na vaga','Responde mais depressa às candidaturas recebidas'],
+              impact:'Mais candidaturas por click',excellent:false,praise:''});
+          }
+        }
+      });
+      return list;
+    })().map(r=>({...r,badgeStyle:`display:inline-block;background:${r.bg};color:${r.color};border-radius:999px;padding:5px 12px;font:800 11px 'Inter',sans-serif;letter-spacing:.04em`,barStyle:`position:absolute;left:0;top:0;bottom:0;width:4px;background:${r.color}`}));
+    const recsEmpty=!recs.length;
+
+    // ---- Benchmark (real, platform-wide via RPC) ----
+    const bm=S.analyticsBenchmark||{};
+    const yourCtr=anImpressions.length?anPct(anClicks.length,anImpressions.length):null;
+    const yourAppRate=anClicks.length?anPct(anAppsAll.length,anClicks.length):null;
+    const fmtPct1=(n)=>n==null?'—':Math.round(n)+'%';
+    const fmtDaysBm=(n)=>n==null?'—':Number(n).toFixed(1).replace('.',',')+' dias';
+    const pctBarW=(v)=>v==null?0:Math.max(0,Math.min(100,Math.round(v)));
+    const daysBarW=(v,cap=15)=>v==null?0:Math.max(0,Math.min(100,Math.round(v/cap*100)));
     const benchTone={good:['#047857','#E7F7F0'],eq:['#6B7280','#EEF1F5'],warn:['#92610A','#FEF7E6']};
-    const benchBars=[{label:'CTR (click-through)',you:'15%',mkt:'12%',youW:60,mktW:48,status:'Acima da média (+3%)',tone:'good',tip:''},{label:'Taxa de aplicação',you:'10%',mkt:'10%',youW:40,mktW:40,status:'Igual à média',tone:'eq',tip:''},{label:'Tempo de resposta',you:'2,3 dias',mkt:'1,8 dias',youW:64,mktW:50,status:'Abaixo da média (−0,5 dias)',tone:'warn',tip:'Procura responder mais depressa.'},{label:'Time-to-hire',you:'21 dias',mkt:'14 dias',youW:78,mktW:50,status:'Mais lento (−7 dias)',tone:'warn',tip:'Agiliza o processo de entrevista.'}].map(o=>{ const [col,bg]=benchTone[o.tone]; return {...o,hasTip:!!o.tip,youBarStyle:`width:${o.youW}%;height:11px;background:#0E4C92;border-radius:99px;transition:width .6s ease`,mktBarStyle:`width:${o.mktW}%;height:11px;background:#C7CBD1;border-radius:99px;transition:width .6s ease`,statusStyle:`display:inline-block;margin-top:8px;background:${bg};color:${col};border-radius:999px;padding:4px 11px;font:700 11px 'Inter',sans-serif`}; });
+    const bmRow=(label,youRaw,mktRaw,youStr,mktStr,youW,mktW,higherBetter,eqThreshold,tip,isDays)=>{
+      let tone='eq', status='Sem dados suficientes da plataforma para comparar';
+      if(youRaw!=null && mktRaw!=null){
+        const diff=youRaw-mktRaw;
+        const better=higherBetter?diff>0:diff<0;
+        if(Math.abs(diff)<eqThreshold){ tone='eq'; status='Igual à média'; }
+        else if(isDays){
+          const absStr=Math.abs(diff).toFixed(1).replace('.',',')+' dias';
+          tone=better?'good':'warn';
+          status=better?`${absStr} mais rápido que a média`:`${absStr} mais lento que a média`;
+        } else {
+          const pctStr=(diff>=0?'+':'')+Math.round(diff)+'%';
+          tone=better?'good':'warn';
+          status=`${better?'Acima':'Abaixo'} da média (${pctStr})`;
+        }
+      }
+      const [col,bg]=benchTone[tone];
+      return {label,you:youStr,mkt:mktStr,youW,mktW,tone,status,hasTip:tone==='warn',tip:tone==='warn'?tip:'',
+        youBarStyle:`width:${youW}%;height:11px;background:#0E4C92;border-radius:99px;transition:width .6s ease`,
+        mktBarStyle:`width:${mktW}%;height:11px;background:#C7CBD1;border-radius:99px;transition:width .6s ease`,
+        statusStyle:`display:inline-block;margin-top:8px;background:${bg};color:${col};border-radius:999px;padding:4px 11px;font:700 11px 'Inter',sans-serif`};
+    };
+    const benchBars=[
+      bmRow('CTR (click-through)',yourCtr,bm.avg_ctr,fmtPct1(yourCtr),fmtPct1(bm.avg_ctr),pctBarW(yourCtr),pctBarW(bm.avg_ctr),true,2,'Melhora o título e o salário indicado para atrair mais cliques.',false),
+      bmRow('Taxa de aplicação',yourAppRate,bm.avg_application_rate,fmtPct1(yourAppRate),fmtPct1(bm.avg_application_rate),pctBarW(yourAppRate),pctBarW(bm.avg_application_rate),true,2,'Simplifica o processo de candidatura.',false),
+      bmRow('Tempo de resposta',avgResponseDays,bm.avg_response_days,fmtDaysBm(avgResponseDays),fmtDaysBm(bm.avg_response_days),daysBarW(avgResponseDays),daysBarW(bm.avg_response_days),false,0.5,'Procura responder mais depressa às candidaturas.',true),
+      bmRow('Time-to-hire',avgHireDays,bm.avg_hire_days,fmtDaysBm(avgHireDays),fmtDaysBm(bm.avg_hire_days),daysBarW(avgHireDays,30),daysBarW(bm.avg_hire_days,30),false,0.5,'Agiliza o processo de entrevista e decisão.',true)
+    ];
+    const benchCompanyN=bm.company_count!=null?Number(bm.company_count):null;
+    const benchCompanyCount=benchCompanyN==null?'—':(benchCompanyN===1?'1 empresa':benchCompanyN+' empresas');
+    const benchGoodCount=benchBars.filter(b=>b.tone==='good').length;
+    const benchWarnCount=benchBars.filter(b=>b.tone==='warn').length;
+    const benchPositionText=benchGoodCount>benchWarnCount?'Estás acima da média em mais métricas do que abaixo — continua assim.':(benchWarnCount>benchGoodCount?'Há espaço para otimizar — abaixo da média em mais métricas do que acima.':'Estás equilibrado face à média da plataforma.');
 
     // ---- Settings ----
     const N=S.notifPrefs||{};
@@ -2920,7 +3029,8 @@ class Component extends DCLogic {
       revAvg:revAvgNum?revAvgNum.toFixed(1):'—',revTotal:revCount===1?'1 avaliação':revCount+' avaliações',dist,reviewsView,
       isAnalytics:S.screen==='analytics',analyticsSubTabs,
       anOverview:anTab==='overview',anJobs:anTab==='jobs',anCandidates:anTab==='candidates',anPlan:anTab==='plan',anRecs:anTab==='recs',anBench:anTab==='bench',
-      overviewKpis,imprPts,appsPts,topJobs,jobsRows,jobsInsights,funnel,candMetrics,quality,candInsights,planJobsUsage,planTotalJobs,planTotalApps,planRenewsText,recs,benchBars,
+      overviewKpis,imprPts,appsPts,topJobs,jobsRows,jobsInsights,funnel,candMetrics,quality,candInsights,planJobsUsage,planTotalJobs,planTotalApps,planRenewsText,
+      recs,recsEmpty,recsBasisCount,benchBars,benchCompanyCount,benchGoodCount,benchPositionText,
       exportAnalytics:()=>this.showToast('A exportar relatório…'),
       editRec:()=>this.setState({screen:'post'}),ignoreRec:()=>this.showToast('Recomendação ignorada'),
       applyAllRecs:()=>this.showToast('A aplicar recomendações…'),disableRecs:()=>this.showToast('Recomendações desativadas'),
