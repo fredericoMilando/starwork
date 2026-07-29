@@ -390,7 +390,7 @@
                 <sc-if value="{{ diplomaEmpty }}">
                   <button onClick="{{ uploadDiploma }}" disabled="{{ diplomaUploading }}" style="width:100%;border:1.5px dashed #C7CBD1;border-radius:10px;background:#F9FAFB;padding:22px;text-align:center;margin-bottom:16px;cursor:pointer" style-hover="border-color:#0E4C92;background:#F4F9FE">
                     <div style="width:40px;height:40px;margin:0 auto 8px;border-radius:10px;background:#E9F1FA;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E4C92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"></path><path d="m7 9 5-5 5 5"></path><path d="M5 20h14"></path></svg></div>
-                    <div style="font:600 14px 'Inter',sans-serif;color:#1F2937">{{ diplomaUploading ? 'A enviar…' : 'Carregar o documento' }}</div>
+                    <div style="font:600 14px 'Inter',sans-serif;color:#1F2937">{{ diplomaUploadLabel }}</div>
                     <div style="font:400 12px 'Inter',sans-serif;color:#9CA3AF;margin-top:2px">PDF, JPG ou PNG · até 5 MB</div>
                   </button>
                 </sc-if>
@@ -1470,6 +1470,36 @@
           <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #EEF1F5;background:#fff"><button onClick="{{ backToSettings }}" style="width:36px;height:36px;flex:none;border:none;border-radius:10px;background:#F3F4F6;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#E5E7EB"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button><span style="font:700 16px 'Inter',sans-serif;color:#1F2937">Privacidade & Dados</span></div>
           <div style="padding:22px;max-width:600px;margin:0 auto">
             <div style="background:#F5F8FB;border:1px solid #E4ECF4;border-radius:16px;padding:16px 18px"><div style="font:700 14px 'Inter',sans-serif;color:#1F2937">Os teus dados (RGPD)</div><div style="margin-top:3px;font:500 13px/1.5 'Inter',sans-serif;color:#6B7280">Descarrega um ficheiro .json com o teu perfil, candidaturas, vagas guardadas e notificações.</div><button onClick="{{ exportData }}" style="height:42px;padding:0 16px;margin-top:12px;border:none;border-radius:10px;background:#0E4C92;color:#fff;font:700 13px 'Inter',sans-serif;cursor:pointer;box-shadow:0 10px 20px -12px rgba(14,76,146,.9)">Descarregar os meus dados</button></div>
+          </div>
+        </sc-if>
+
+        <!-- LEGAL (TERMS / PRIVACY POLICY) -->
+        <sc-if value="{{ setLegalView }}">
+          <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #EEF1F5;background:#fff"><button onClick="{{ backToSettings }}" style="width:36px;height:36px;flex:none;border:none;border-radius:10px;background:#F3F4F6;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#E5E7EB"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button><span style="font:700 16px 'Inter',sans-serif;color:#1F2937">Informações legais</span></div>
+          <div style="padding:22px;max-width:640px;margin:0 auto;font:400 14px/1.7 'Inter',sans-serif;color:#374151">
+            <div style="font:600 12px 'JetBrains Mono',monospace;color:#9CA3AF;margin-bottom:20px">StarWork v1.4.0 · Última atualização: 29 de julho de 2026</div>
+
+            <h2 style="margin:0 0 10px;font:800 19px 'Inter',sans-serif;color:#1F2937">Termos de Uso</h2>
+            <p>Ao usar a StarWork, aceitas estas condições. Se não concordares, por favor não uses a plataforma.</p>
+            <p><strong>1. O que é a StarWork.</strong> Somos um marketplace que liga candidatos a empresas em Angola e PALOP. Não somos parte na relação de trabalho entre candidato e empresa — apenas facilitamos o contacto.</p>
+            <p><strong>2. Conta e elegibilidade.</strong> Precisas de ter pelo menos 16 anos e fornecer informação verdadeira ao criar a tua conta. És responsável por manter a tua palavra-passe em segurança e por tudo o que acontece na tua conta.</p>
+            <p><strong>3. Conduta.</strong> Não podes publicar vagas ou informação falsa, enganosa, discriminatória ou ilegal, nem usar a plataforma para spam, assédio ou fraude.</p>
+            <p><strong>4. Verificação de perfil.</strong> Os dados que submetes para verificação (NIF, diploma, etc.) são revistos manualmente pela nossa equipa. A StarWork não garante a veracidade de terceiros nem se responsabiliza por decisões de contratação tomadas por empresas na plataforma.</p>
+            <p><strong>5. Planos Pro e pagamentos.</strong> Os planos pagos são cobrados por subscrição mensal. Ativação de pagamento por Multicaixa Express está a ser implementada — enquanto isso, a ativação é manual mediante contacto com o suporte.</p>
+            <p><strong>6. Suspensão.</strong> Podemos suspender ou encerrar contas que violem estes termos, sem aviso prévio em casos graves (fraude, conteúdo ilegal).</p>
+            <p><strong>7. Limitação de responsabilidade.</strong> A StarWork é fornecida "tal como está". Não nos responsabilizamos por perdas resultantes de relações de trabalho estabelecidas através da plataforma.</p>
+            <p><strong>8. Alterações.</strong> Podemos atualizar estes termos; avisamos com antecedência razoável sobre alterações significativas.</p>
+
+            <h2 style="margin:28px 0 10px;font:800 19px 'Inter',sans-serif;color:#1F2937">Política de Privacidade</h2>
+            <p>Esta política explica que dados recolhemos e como os usamos, em conformidade com a Lei n.º 22/11 (Lei da Proteção de Dados Pessoais de Angola).</p>
+            <p><strong>1. Dados que recolhemos.</strong> Nome, email, telefone, NIF, data de nascimento, localização e, se te candidatares à verificação, documentos de habilitação (diploma). Para candidatos com rastreio de trabalho ativo, recolhemos localização GPS apenas durante o período do trabalho aceite.</p>
+            <p><strong>2. Para que usamos.</strong> Para operar a plataforma (candidaturas, mensagens, notificações), verificar identidade/qualificações, calcular métricas de compatibilidade, e comunicar contigo sobre a tua conta.</p>
+            <p><strong>3. Partilha.</strong> Partilhamos o teu nome e perfil público com empresas às quais te candidatas (e vice-versa). Não vendemos os teus dados a terceiros. Documentos de verificação (diploma, NIF) só são visíveis à nossa equipa de revisão.</p>
+            <p><strong>4. Armazenamento e segurança.</strong> Os dados são guardados em infraestrutura Supabase com controlo de acesso (Row Level Security) — cada utilizador só acede aos seus próprios dados, salvo o que é publicamente necessário (ex: vagas publicadas, nome em candidaturas).</p>
+            <p><strong>5. Os teus direitos.</strong> Podes aceder, corrigir ou descarregar os teus dados a qualquer momento em Definições → Privacidade & Dados, e podes pedir a eliminação da tua conta em Definições → Conta.</p>
+            <p><strong>6. Contacto.</strong> Para questões sobre privacidade ou dados, escreve para <span style="font:600 14px 'JetBrains Mono',monospace;color:#0E4C92">support@starwork.ao</span>.</p>
+
+            <div style="margin-top:24px;padding:14px 16px;background:#FBEEDB;border:1px solid #F3DFC0;border-radius:12px;font:500 12.5px/1.6 'Inter',sans-serif;color:#7A4E12">Este é um documento de referência inicial. Recomenda-se revisão por um advogado antes de considerar estes termos juridicamente finais.</div>
           </div>
         </sc-if>
 
@@ -2849,9 +2879,9 @@ class Component extends DCLogic {
       {key:'notif',title:'Notificações',sub:'Push, SMS e email',iconEl:ic('M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9','M13.7 21a2 2 0 0 1-3.4 0')},
       {key:'privacy',title:'Privacidade & Dados',sub:'Descarrega os teus dados (RGPD)',iconEl:ic('M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z')},
       {key:'account',title:'Conta',sub:'Email, palavra-passe, apagar conta',iconEl:ic('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8','M4 21a8 8 0 0 1 16 0')},
-      {key:'help',title:'Ajuda & Suporte',sub:'FAQ, chat, reportar bug',iconEl:ic('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18','M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3','M12 17h.01')},
+      {key:'help',title:'Ajuda & Suporte',sub:'FAQ, email, reportar bug',iconEl:ic('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18','M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3','M12 17h.01')},
       {key:'legal',title:'Informações legais',sub:'Termos, privacidade, versão',iconEl:ic('M14 3v5h5','M7 3h7l5 5v11a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z')}
-    ].map(s=>({...s,onClick:()=>{ if(s.key==='legal')this.showToast('StarWork v1.4.0 · Termos e Privacidade'); else if(s.key==='plans')this.setState({screen:'plans'}); else this.setState({settingsView:s.key}); }}));
+    ].map(s=>({...s,onClick:()=>{ if(s.key==='plans')this.setState({screen:'plans'}); else this.setState({settingsView:s.key}); }}));
     const faqTopics=[
       {title:'Procuro Trabalho',qs:['Como procurar vagas?','Como candidatar-me?','Como verificar o meu perfil?'],iconEl:ic('M11 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8','M3 21a8 8 0 0 1 13-6')},
       {title:'Procuro Talento',qs:['Como publicar uma vaga?','Como rever candidatos?','Como fazer uma oferta?'],iconEl:ic('M3 7h18v13H3z','M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2')},
@@ -2868,7 +2898,7 @@ class Component extends DCLogic {
       isCandidatePro:S.mySubscription?.plan==='candidate_pro', notCandidatePro:S.mySubscription?.plan!=='candidate_pro',
       planIsPro:!!S.mySubscription, planName:S.mySubscription?.plan==='company_pro'?'Empresa Pro':'Candidato Pro',
       subscribeClick:()=>this.showToast('Pagamento por Multicaixa Express brevemente disponível. Contacta-nos entretanto para ativação manual.'),
-      isSettings:S.screen==='settings',settingsHome:S.settingsView==='home',setNotifView:S.settingsView==='notif',setPrivacyView:S.settingsView==='privacy',setAccountView:S.settingsView==='account',setHelpView:S.settingsView==='help',
+      isSettings:S.screen==='settings',settingsHome:S.settingsView==='home',setNotifView:S.settingsView==='notif',setPrivacyView:S.settingsView==='privacy',setAccountView:S.settingsView==='account',setHelpView:S.settingsView==='help',setLegalView:S.settingsView==='legal',
       settingsSections,backToSettings:()=>this.setState({screen:'settings',settingsView:'home'}),
       notifTypes,pushTog,emailTog,newsTog,smsTog,smsUrgentTog,
       exportData:()=>this.exportMyData(),
@@ -3120,6 +3150,7 @@ class Component extends DCLogic {
       diplomaInstitution:S.diplomaInstitution||'',onDiplomaInstitution:(e)=>this.setState({diplomaInstitution:e.target.value}),
       diplomaYear:S.diplomaYear||'',onDiplomaYear:(e)=>this.setState({diplomaYear:e.target.value}),
       diplomaEmpty:!S.diplomaUploaded,diplomaUploaded:S.diplomaUploaded,diplomaUploading:S.diplomaUploading,
+      diplomaUploadLabel:S.diplomaUploading?'A enviar…':'Carregar o documento',
       diplomaFileName:S.diplomaFileName||'',diplomaSizeLabel:S.diplomaSizeLabel||'',
       uploadDiploma:this.uploadDiploma.bind(this),removeDiploma:this.removeDiploma.bind(this),
       verifyCta:S.verifySaving?'A guardar…':verifyCtas[S.verifyStep],verifyCanBack:S.verifyStep>0&&S.verifyStep<4,
