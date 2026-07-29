@@ -376,11 +376,11 @@
                 <h2 style="margin:0 0 4px;font:700 18px 'Inter',sans-serif;color:#1F2937">Identificação fiscal</h2>
                 <p style="margin:0 0 20px;font:400 14px 'Inter',sans-serif;color:#6B7280">Confirma o teu NIF e data de nascimento.</p>
                 <label style="display:block;margin-bottom:16px"><span style="display:block;font:600 13px 'Inter',sans-serif;color:#374151;margin-bottom:7px">NIF</span>
-                  <input inputmode="numeric" placeholder="_ _ _ _ _ _ _ _ _" style="width:100%;height:48px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;transition:border-color .2s ease,box-shadow .24s ease;font:400 15px 'JetBrains Mono',monospace;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#0E4C92;box-shadow:0 0 0 3px rgba(14,76,146,.18)">
+                  <input inputmode="numeric" placeholder="_ _ _ _ _ _ _ _ _" value="{{ verifyNif }}" onInput="{{ onVerifyNif }}" style="width:100%;height:48px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;transition:border-color .2s ease,box-shadow .24s ease;font:400 15px 'JetBrains Mono',monospace;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#0E4C92;box-shadow:0 0 0 3px rgba(14,76,146,.18)">
                   <span style="display:block;font:400 12px 'Inter',sans-serif;color:#9CA3AF;margin-top:6px">Formato: 9–14 dígitos</span>
                 </label>
                 <label style="display:block"><span style="display:block;font:600 13px 'Inter',sans-serif;color:#374151;margin-bottom:7px">Data de nascimento</span>
-                  <input placeholder="DD/MM/AAAA" style="width:100%;height:48px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;transition:border-color .2s ease,box-shadow .24s ease;font:400 15px 'JetBrains Mono',monospace;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#0E4C92;box-shadow:0 0 0 3px rgba(14,76,146,.18)"></label>
+                  <input type="date" value="{{ verifyBirthDate }}" onInput="{{ onVerifyBirthDate }}" style="width:100%;height:48px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;transition:border-color .2s ease,box-shadow .24s ease;font:400 15px 'JetBrains Mono',monospace;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#0E4C92;box-shadow:0 0 0 3px rgba(14,76,146,.18)"></label>
               </div>
             </sc-if>
             <sc-if value="{{ isV1 }}">
@@ -388,34 +388,34 @@
                 <h2 style="margin:0 0 4px;font:700 18px 'Inter',sans-serif;color:#1F2937">Formação académica</h2>
                 <p style="margin:0 0 20px;font:400 14px 'Inter',sans-serif;color:#6B7280">Mostra-nos as tuas qualificações.</p>
                 <sc-if value="{{ diplomaEmpty }}">
-                  <button onClick="{{ uploadDiploma }}" style="width:100%;border:1.5px dashed #C7CBD1;border-radius:10px;background:#F9FAFB;padding:22px;text-align:center;margin-bottom:16px;cursor:pointer" style-hover="border-color:#0E4C92;background:#F4F9FE">
+                  <button onClick="{{ uploadDiploma }}" disabled="{{ diplomaUploading }}" style="width:100%;border:1.5px dashed #C7CBD1;border-radius:10px;background:#F9FAFB;padding:22px;text-align:center;margin-bottom:16px;cursor:pointer" style-hover="border-color:#0E4C92;background:#F4F9FE">
                     <div style="width:40px;height:40px;margin:0 auto 8px;border-radius:10px;background:#E9F1FA;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E4C92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"></path><path d="m7 9 5-5 5 5"></path><path d="M5 20h14"></path></svg></div>
-                    <div style="font:600 14px 'Inter',sans-serif;color:#1F2937">Arrasta ou carrega o documento</div>
+                    <div style="font:600 14px 'Inter',sans-serif;color:#1F2937">{{ diplomaUploading ? 'A enviar…' : 'Carregar o documento' }}</div>
                     <div style="font:400 12px 'Inter',sans-serif;color:#9CA3AF;margin-top:2px">PDF, JPG ou PNG · até 5 MB</div>
                   </button>
                 </sc-if>
                 <sc-if value="{{ diplomaUploaded }}">
                   <div style="display:flex;align-items:center;gap:12px;border:1.5px solid #10B981;border-radius:10px;background:#F0FBF6;padding:12px;margin-bottom:16px;animation:fadeUp .25s ease">
                     <div style="width:44px;height:56px;flex:none;border-radius:6px;background:#fff;border:1px solid #E5E7EB;display:flex;align-items:center;justify-content:center;color:#DC2626;font:700 10px 'Inter',sans-serif">PDF</div>
-                    <div style="flex:1;min-width:0"><div style="font:600 14px 'Inter',sans-serif;color:#1F2937;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">licenciatura_ist.pdf</div><div style="display:flex;align-items:center;gap:5px;font:400 12px 'Inter',sans-serif;color:#047857;margin-top:2px"><span style="width:14px;height:14px;border-radius:999px;background:#10B981;color:#fff;display:flex;align-items:center;justify-content:center;font-size:8px">✓</span>Carregado · 1.2 MB</div></div>
+                    <div style="flex:1;min-width:0"><div style="font:600 14px 'Inter',sans-serif;color:#1F2937;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ diplomaFileName }}</div><div style="display:flex;align-items:center;gap:5px;font:400 12px 'Inter',sans-serif;color:#047857;margin-top:2px"><span style="width:14px;height:14px;border-radius:999px;background:#10B981;color:#fff;display:flex;align-items:center;justify-content:center;font-size:8px">✓</span>Carregado · {{ diplomaSizeLabel }}</div></div>
                     <button onClick="{{ removeDiploma }}" style="background:none;border:none;color:#9CA3AF;font-size:20px;line-height:1;cursor:pointer;padding:4px" style-hover="color:#DC2626">×</button>
                   </div>
                 </sc-if>
                 <div style="display:flex;flex-direction:column;gap:14px">
                   <label style="display:block"><span style="display:block;font:600 13px 'Inter',sans-serif;color:#374151;margin-bottom:7px">Tipo de diploma</span>
-                    <div style="position:relative"><select style="width:100%;height:48px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;transition:border-color .2s ease,box-shadow .24s ease;font:400 15px 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff;appearance:none" style-focus="border-color:#0E4C92"><option>Licenciatura</option><option>Certificado</option><option>Diploma</option><option>Mestrado</option></select><span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#9CA3AF;pointer-events:none">▾</span></div>
+                    <div style="position:relative"><select value="{{ diplomaType }}" onChange="{{ onDiplomaType }}" style="width:100%;height:48px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;transition:border-color .2s ease,box-shadow .24s ease;font:400 15px 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff;appearance:none" style-focus="border-color:#0E4C92"><option>Licenciatura</option><option>Certificado</option><option>Diploma</option><option>Mestrado</option></select><span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#9CA3AF;pointer-events:none">▾</span></div>
                   </label>
                   <label style="display:block"><span style="display:block;font:600 13px 'Inter',sans-serif;color:#374151;margin-bottom:7px">Instituição</span>
-                    <input placeholder="Ex.: Instituto Superior Técnico" style="width:100%;height:48px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;transition:border-color .2s ease,box-shadow .24s ease;font:400 15px 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#0E4C92;box-shadow:0 0 0 3px rgba(14,76,146,.18)"></label>
+                    <input placeholder="Ex.: Instituto Superior Técnico" value="{{ diplomaInstitution }}" onInput="{{ onDiplomaInstitution }}" style="width:100%;height:48px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;transition:border-color .2s ease,box-shadow .24s ease;font:400 15px 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#0E4C92;box-shadow:0 0 0 3px rgba(14,76,146,.18)"></label>
                   <label style="display:block"><span style="display:block;font:600 13px 'Inter',sans-serif;color:#374151;margin-bottom:7px">Ano de conclusão</span>
-                    <input inputmode="numeric" placeholder="2020" style="width:100%;height:48px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;transition:border-color .2s ease,box-shadow .24s ease;font:400 15px 'JetBrains Mono',monospace;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#0E4C92;box-shadow:0 0 0 3px rgba(14,76,146,.18)"></label>
+                    <input inputmode="numeric" placeholder="2020" value="{{ diplomaYear }}" onInput="{{ onDiplomaYear }}" style="width:100%;height:48px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;transition:border-color .2s ease,box-shadow .24s ease;font:400 15px 'JetBrains Mono',monospace;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#0E4C92;box-shadow:0 0 0 3px rgba(14,76,146,.18)"></label>
                 </div>
               </div>
             </sc-if>
             <sc-if value="{{ isV2 }}">
               <div style="animation:screenIn .5s cubic-bezier(.22,1,.36,1) both">
                 <h2 style="margin:0 0 4px;font:700 18px 'Inter',sans-serif;color:#1F2937">Referência profissional</h2>
-                <p style="margin:0 0 20px;font:400 14px 'Inter',sans-serif;color:#6B7280">Enviaremos um email a esta pessoa para confirmar.</p>
+                <p style="margin:0 0 20px;font:400 14px 'Inter',sans-serif;color:#6B7280">Este passo ainda não está disponível — vamos contactar-te em breve para o ativar.</p>
                 <div style="display:flex;flex-direction:column;gap:14px">
                   <input placeholder="Nome" style="width:100%;height:48px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;transition:border-color .2s ease,box-shadow .24s ease;font:400 15px 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#0E4C92;box-shadow:0 0 0 3px rgba(14,76,146,.18)">
                   <input type="email" placeholder="Email" style="width:100%;height:48px;padding:0 14px;border:1.5px solid #E5E7EB;border-radius:10px;transition:border-color .2s ease,box-shadow .24s ease;font:400 15px 'Inter',sans-serif;color:#1F2937;outline:none;background:#fff" style-focus="border-color:#0E4C92;box-shadow:0 0 0 3px rgba(14,76,146,.18)">
@@ -433,24 +433,23 @@
             <sc-if value="{{ isV3 }}">
               <div style="animation:screenIn .5s cubic-bezier(.22,1,.36,1) both;text-align:center">
                 <h2 style="margin:0 0 4px;font:700 18px 'Inter',sans-serif;color:#1F2937;text-align:left">Selfie com o teu ID</h2>
-                <p style="margin:0 0 22px;font:400 14px 'Inter',sans-serif;color:#6B7280;text-align:left">Segura o documento junto ao rosto. Mantém o rosto dentro do círculo.</p>
+                <p style="margin:0 0 22px;font:400 14px 'Inter',sans-serif;color:#6B7280;text-align:left">Este passo ainda não está disponível nesta versão.</p>
                 <div style="position:relative;width:200px;height:200px;margin:0 auto">
-                  <div style="width:200px;height:200px;border-radius:999px;border:3px solid #0E4C92;background:repeating-linear-gradient(45deg,#F0F1F4,#F0F1F4 10px,#E9EBEF 10px,#E9EBEF 20px);display:flex;align-items:center;justify-content:center"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="1.5"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path></svg></div>
-                  <div style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(31,41,55,.92);color:#fff;font:600 12px 'Inter',sans-serif;padding:7px 13px;border-radius:999px">Levante o ID bem visível</div>
+                  <div style="width:200px;height:200px;border-radius:999px;border:3px solid #E5E7EB;background:repeating-linear-gradient(45deg,#F0F1F4,#F0F1F4 10px,#E9EBEF 10px,#E9EBEF 20px);display:flex;align-items:center;justify-content:center"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="1.5"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path></svg></div>
                 </div>
-                <div style="margin-top:18px;display:inline-flex;align-items:center;gap:8px;background:#E9F1FA;border-radius:999px;padding:8px 14px"><span style="width:9px;height:9px;border-radius:999px;background:#0E4C92;animation:sbPulse 1.4s infinite"></span><span style="font:600 13px 'Inter',sans-serif;color:#0E4C92">Deteção de vivacidade ativa</span></div>
+                <div style="margin-top:18px;display:inline-flex;align-items:center;gap:8px;background:#F3F4F6;border-radius:999px;padding:8px 14px"><span style="font:600 13px 'Inter',sans-serif;color:#6B7280">Em breve</span></div>
               </div>
             </sc-if>
             <sc-if value="{{ isV4 }}">
               <div style="animation:screenIn .5s cubic-bezier(.22,1,.36,1) both;text-align:center">
-                <div style="width:70px;height:70px;margin:0 auto 16px;border-radius:999px;background:#E7F7F0;display:flex;align-items:center;justify-content:center;color:#10B981;font:800 34px 'Inter',sans-serif;animation:sbPulse 1.2s ease-out 1">✓</div>
-                <h2 style="margin:0 0 6px;font:800 22px 'Inter',sans-serif;color:#1F2937">Tá tudo verificado!</h2>
-                <p style="margin:0 0 22px;font:400 14px 'Inter',sans-serif;color:#6B7280">O teu perfil tá pronto pra concorrer às vagas.</p>
+                <div style="width:70px;height:70px;margin:0 auto 16px;border-radius:999px;background:#FEF6E7;display:flex;align-items:center;justify-content:center;color:#D9821F;font:800 30px 'Inter',sans-serif;animation:sbPulse 1.2s ease-out 1">⏳</div>
+                <h2 style="margin:0 0 6px;font:800 22px 'Inter',sans-serif;color:#1F2937">Pedido enviado!</h2>
+                <p style="margin:0 0 22px;font:400 14px 'Inter',sans-serif;color:#6B7280">O teu NIF e diploma foram enviados para revisão. Já podes concorrer às vagas enquanto aguardas.</p>
                 <div style="display:flex;flex-direction:column;gap:10px;text-align:left">
-                  <div style="display:flex;align-items:center;gap:12px;background:#F9FAFB;border-radius:10px;padding:13px"><span style="width:24px;height:24px;border-radius:999px;background:#10B981;color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px 'Inter',sans-serif">✓</span><div style="flex:1"><div style="font:600 14px 'Inter',sans-serif;color:#1F2937">NIF verificado</div></div><span style="font:400 12px 'JetBrains Mono',monospace;color:#9CA3AF">15 Jul</span></div>
-                  <div style="display:flex;align-items:center;gap:12px;background:#F9FAFB;border-radius:10px;padding:13px"><span style="width:24px;height:24px;border-radius:999px;background:#10B981;color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px 'Inter',sans-serif">✓</span><div style="flex:1"><div style="font:600 14px 'Inter',sans-serif;color:#1F2937">Diploma verificado</div></div><span style="font:400 12px 'JetBrains Mono',monospace;color:#9CA3AF">15 Jul</span></div>
-                  <div style="display:flex;align-items:center;gap:12px;background:#FEF6E7;border-radius:10px;padding:13px"><span style="width:24px;height:24px;border-radius:999px;background:#F59E0B;color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px 'Inter',sans-serif">⏳</span><div style="flex:1"><div style="font:600 14px 'Inter',sans-serif;color:#1F2937">Referência pendente</div><div style="font:400 12px 'Inter',sans-serif;color:#92400E">João Silva foi contactado</div></div></div>
-                  <div style="display:flex;align-items:center;gap:12px;background:#F9FAFB;border-radius:10px;padding:13px"><span style="width:24px;height:24px;border-radius:999px;background:#10B981;color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px 'Inter',sans-serif">✓</span><div style="flex:1"><div style="font:600 14px 'Inter',sans-serif;color:#1F2937">Selfie verificada</div></div><span style="font:400 12px 'JetBrains Mono',monospace;color:#9CA3AF">15 Jul</span></div>
+                  <div style="display:flex;align-items:center;gap:12px;background:#F9FAFB;border-radius:10px;padding:13px"><span style="width:24px;height:24px;border-radius:999px;background:#10B981;color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px 'Inter',sans-serif">✓</span><div style="flex:1"><div style="font:600 14px 'Inter',sans-serif;color:#1F2937">NIF enviado</div><div style="font:400 12px 'Inter',sans-serif;color:#9CA3AF">Em revisão</div></div></div>
+                  <div style="display:flex;align-items:center;gap:12px;background:#F9FAFB;border-radius:10px;padding:13px"><span style="width:24px;height:24px;border-radius:999px;background:#10B981;color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px 'Inter',sans-serif">✓</span><div style="flex:1"><div style="font:600 14px 'Inter',sans-serif;color:#1F2937">Diploma enviado</div><div style="font:400 12px 'Inter',sans-serif;color:#9CA3AF">Em revisão</div></div></div>
+                  <div style="display:flex;align-items:center;gap:12px;background:#F3F4F6;border-radius:10px;padding:13px"><span style="width:24px;height:24px;border-radius:999px;background:#D1D5DB;color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px 'Inter',sans-serif">–</span><div style="flex:1"><div style="font:600 14px 'Inter',sans-serif;color:#1F2937">Referência profissional</div><div style="font:400 12px 'Inter',sans-serif;color:#9CA3AF">Ainda não disponível</div></div></div>
+                  <div style="display:flex;align-items:center;gap:12px;background:#F3F4F6;border-radius:10px;padding:13px"><span style="width:24px;height:24px;border-radius:999px;background:#D1D5DB;color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px 'Inter',sans-serif">–</span><div style="flex:1"><div style="font:600 14px 'Inter',sans-serif;color:#1F2937">Selfie com ID</div><div style="font:400 12px 'Inter',sans-serif;color:#9CA3AF">Ainda não disponível</div></div></div>
                 </div>
               </div>
             </sc-if>
@@ -559,7 +558,7 @@
           <button onClick="{{ toJobs }}" style="background:none;border:none;color:#6B7280;font:600 14px 'Inter',sans-serif;cursor:pointer;padding:0;margin-bottom:20px">‹ Voltar às vagas</button>
           <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">
             <div style="width:60px;height:60px;flex:none;border-radius:14px;background:{{ job.logoBg }};display:flex;align-items:center;justify-content:center;color:#fff;font:700 22px 'Inter',sans-serif">{{ job.logo }}</div>
-            <div style="flex:1;min-width:200px"><h1 style="margin:0;font:800 26px 'Inter',sans-serif;color:#1F2937;line-height:1.2">{{ job.title }}</h1><div style="display:flex;align-items:center;gap:8px;margin-top:5px"><span style="font:600 15px 'Inter',sans-serif;color:#0E4C92">{{ job.company }}</span><span style="width:16px;height:16px;border-radius:999px;background:#10B981;color:#fff;display:flex;align-items:center;justify-content:center;font:700 9px 'Inter',sans-serif">✓</span></div></div>
+            <div style="flex:1;min-width:200px"><h1 style="margin:0;font:800 26px 'Inter',sans-serif;color:#1F2937;line-height:1.2">{{ job.title }}</h1><div style="display:flex;align-items:center;gap:8px;margin-top:5px"><span style="font:600 15px 'Inter',sans-serif;color:#0E4C92">{{ job.company }}</span><sc-if value="{{ job.verified }}"><span style="width:16px;height:16px;border-radius:999px;background:#10B981;color:#fff;display:flex;align-items:center;justify-content:center;font:700 9px 'Inter',sans-serif">✓</span></sc-if></div></div>
           </div>
 
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px">
@@ -867,10 +866,10 @@
               <sc-if value="{{ candIsPro }}"><span style="display:inline-flex;align-items:center;gap:5px;background:#FBEEDB;color:#9C6410;border-radius:999px;padding:4px 11px;font:700 11px 'Inter',sans-serif;margin-bottom:6px">★ PRO<sc-if value="{{ candHireScoreLabel }}"> · {{ candHireScoreLabel }}</sc-if></span></sc-if>
               <p style="margin:0 0 20px;font:500 15px 'Inter',sans-serif;color:#6B7280">Candidatou-se {{ cand.applied }}</p>
               <div style="display:flex;gap:10px">
-                <button onClick="{{ rejectCand }}" style="flex:none;width:52px;height:48px;background:#fff;color:#DC2626;border:1.5px solid #E5E7EB;border-radius:8px;font:700 18px 'Inter',sans-serif;cursor:pointer" style-hover="border-color:#DC2626;background:#FEF2F2">✕</button>
+                <button onClick="{{ rejectCand }}" disabled="{{ candBusy }}" style="flex:none;width:52px;height:48px;background:#fff;color:#DC2626;border:1.5px solid #E5E7EB;border-radius:8px;font:700 18px 'Inter',sans-serif;cursor:pointer" style-hover="border-color:#DC2626;background:#FEF2F2">✕</button>
                 <button onClick="{{ messageCand }}" style="flex:none;width:52px;height:48px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:8px;font:700 14px 'Inter',sans-serif;cursor:pointer" style-hover="border-color:#0E4C92" title="Mensagem">✉</button>
-                <button onClick="{{ acceptCand }}" style="flex:1;height:48px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:10px;font:700 14px 'Inter',sans-serif;cursor:pointer" style-hover="border-color:#0E4C92">Aceitar</button>
-                <button onClick="{{ interviewCand }}" style="flex:1;height:48px;background:#D9821F;color:#fff;border:none;border-radius:10px;font:700 15px 'Inter',sans-serif;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,background .2s ease;box-shadow:0 12px 24px -13px rgba(217,130,31,.9)" style-hover="background:#BB6A12">Entrevistar</button>
+                <button onClick="{{ acceptCand }}" disabled="{{ candBusy }}" style="flex:1;height:48px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:10px;font:700 14px 'Inter',sans-serif;cursor:pointer" style-hover="border-color:#0E4C92">Aceitar</button>
+                <button onClick="{{ interviewCand }}" disabled="{{ candBusy }}" style="flex:1;height:48px;background:#D9821F;color:#fff;border:none;border-radius:10px;font:700 15px 'Inter',sans-serif;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,background .2s ease;box-shadow:0 12px 24px -13px rgba(217,130,31,.9)" style-hover="background:#BB6A12">Entrevistar</button>
               </div>
               <sc-if value="{{ candCanReview }}"><button onClick="{{ reviewCand }}" style="width:100%;height:44px;margin-top:10px;background:#fff;color:#D9821F;border:1.5px solid #E5E7EB;border-radius:10px;font:700 13px 'Inter',sans-serif;cursor:pointer">Avaliar candidato</button></sc-if>
               <sc-if value="{{ candCanTrack }}"><button onClick="{{ trackCand }}" style="width:100%;height:44px;margin-top:10px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:10px;font:700 13px 'Inter',sans-serif;cursor:pointer">Acompanhar trabalho</button></sc-if>
@@ -888,7 +887,7 @@
                   <div style="display:flex;align-items:center;gap:10px;min-width:0"><span style="width:34px;height:34px;flex:none;border-radius:999px;background:{{ c.color }};color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px 'Inter',sans-serif">{{ c.initials }}</span><div style="min-width:0"><span style="font:600 14px 'Inter',sans-serif;color:#1F2937;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ c.name }}</span><sc-if value="{{ c.hireScoreLabel }}"><div style="font:700 11px 'Inter',sans-serif;color:#9C6410">★ {{ c.hireScoreLabel }}</div></sc-if></div></div>
                   <div style="font:400 13px 'Inter',sans-serif;color:#4B5563">{{ c.applied }}</div>
                   <div style="font:600 12px 'Inter',sans-serif;color:{{ c.statusColor }}">{{ c.statusLabel }}</div>
-                  <div class="sw-table-actions" style="text-align:right;display:flex;gap:6px;justify-content:flex-end"><button onClick="{{ c.onReject }}" style="height:34px;padding:0 12px;background:#fff;color:#DC2626;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer">✕</button><button onClick="{{ c.onMessage }}" style="height:34px;padding:0 12px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer" title="Mensagem">✉</button><sc-if value="{{ c.canReview }}"><button onClick="{{ c.onReview }}" style="height:34px;padding:0 12px;background:#fff;color:#D9821F;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer" title="Avaliar">★</button></sc-if><sc-if value="{{ c.canTrack }}"><button onClick="{{ c.onTrack }}" style="height:34px;padding:0 12px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer" title="Acompanhar">📍</button></sc-if><button onClick="{{ c.onAccept }}" style="height:34px;padding:0 14px;background:#D9821F;color:#fff;border:none;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer;transition:transform .18s ease,box-shadow .22s ease,background .2s ease" style-hover="background:#BB6A12">Aceitar</button></div>
+                  <div class="sw-table-actions" style="text-align:right;display:flex;gap:6px;justify-content:flex-end"><button onClick="{{ c.onReject }}" disabled="{{ c.busy }}" style="height:34px;padding:0 12px;background:#fff;color:#DC2626;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer">✕</button><button onClick="{{ c.onMessage }}" style="height:34px;padding:0 12px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer" title="Mensagem">✉</button><sc-if value="{{ c.canReview }}"><button onClick="{{ c.onReview }}" style="height:34px;padding:0 12px;background:#fff;color:#D9821F;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer" title="Avaliar">★</button></sc-if><sc-if value="{{ c.canTrack }}"><button onClick="{{ c.onTrack }}" style="height:34px;padding:0 12px;background:#fff;color:#0E4C92;border:1.5px solid #E5E7EB;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer" title="Acompanhar">📍</button></sc-if><button onClick="{{ c.onAccept }}" disabled="{{ c.busy }}" style="height:34px;padding:0 14px;background:#D9821F;color:#fff;border:none;border-radius:8px;font:700 12px 'Inter',sans-serif;cursor:pointer;transition:transform .18s ease,box-shadow .22s ease,background .2s ease" style-hover="background:#BB6A12">Aceitar</button></div>
                 </div>
               </sc-for>
             </div>
@@ -1506,15 +1505,14 @@
               </sc-for>
             </div>
             <div style="font:700 12px 'Inter',sans-serif;color:#9CA3AF;letter-spacing:.05em;margin:22px 4px 12px">PRECISAS DE AJUDA?</div>
-            <div style="background:#fff;border:1px solid #EAEDF2;border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(9,42,74,.05)"><div style="font:800 15px 'Inter',sans-serif;color:#1F2937">Chat com o suporte</div><div style="margin-top:4px;font:500 13px/1.5 'Inter',sans-serif;color:#6B7280">Fala com a equipa em tempo real · 09:00–18:00</div><div style="margin-top:8px;display:inline-flex;align-items:center;gap:7px;font:700 12px 'Inter',sans-serif;color:#047857"><span style="width:8px;height:8px;border-radius:999px;background:#10B981;animation:sbPulse 2.4s infinite"></span>Online agora · resposta média 5 min</div><button onClick="{{ openSupportChat }}" style="display:block;width:100%;height:46px;margin-top:14px;border:none;border-radius:11px;background:#0E4C92;color:#fff;font:700 14px 'Inter',sans-serif;cursor:pointer;box-shadow:0 12px 24px -14px rgba(14,76,146,.9)">Abrir chat de suporte</button></div>
-            <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
-              <button onClick="{{ emailSupport }}" style="flex:1;min-width:150px;text-align:left;background:#fff;border:1px solid #EAEDF2;border-radius:14px;padding:16px 18px;cursor:pointer;box-shadow:0 1px 2px rgba(9,42,74,.05)" style-hover="border-color:#0E4C92"><div style="font:800 14px 'Inter',sans-serif;color:#1F2937">Enviar email</div><div style="margin-top:3px;font:500 12px 'Inter',sans-serif;color:#6B7280">support@starwork.ao</div></button>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <button onClick="{{ emailSupport }}" style="flex:1;min-width:150px;text-align:left;background:#fff;border:1px solid #EAEDF2;border-radius:14px;padding:16px 18px;cursor:pointer;box-shadow:0 1px 2px rgba(9,42,74,.05)" style-hover="border-color:#0E4C92"><div style="font:800 14px 'Inter',sans-serif;color:#1F2937">Enviar email</div><div style="margin-top:3px;font:500 12px 'Inter',sans-serif;color:#6B7280">support@starwork.ao · 09:00–18:00</div></button>
               <button onClick="{{ reportBug }}" style="flex:1;min-width:150px;text-align:left;background:#fff;border:1px solid #EAEDF2;border-radius:14px;padding:16px 18px;cursor:pointer;box-shadow:0 1px 2px rgba(9,42,74,.05)" style-hover="border-color:#0E4C92"><div style="font:800 14px 'Inter',sans-serif;color:#1F2937">Reportar bug</div><div style="margin-top:3px;font:500 12px 'Inter',sans-serif;color:#6B7280">Encontraste algo errado?</div></button>
             </div>
             <div style="display:flex;flex-direction:column;gap:1px;margin-top:16px;background:#fff;border:1px solid #EAEDF2;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(9,42,74,.05)">
-              <button onClick="{{ communityLink }}" style="display:flex;align-items:center;justify-content:space-between;background:#fff;border:none;border-bottom:1px solid #F4F6F9;padding:15px 18px;cursor:pointer;font:600 14px 'Inter',sans-serif;color:#374151" style-hover="background:#F9FBFD">Comunidade StarWork (fórum)<span style="color:#C7CBD1">›</span></button>
-              <button onClick="{{ careersLink }}" style="display:flex;align-items:center;justify-content:space-between;background:#fff;border:none;border-bottom:1px solid #F4F6F9;padding:15px 18px;cursor:pointer;font:600 14px 'Inter',sans-serif;color:#374151" style-hover="background:#F9FBFD">Carreiras (estamos a contratar)<span style="color:#C7CBD1">›</span></button>
-              <button onClick="{{ blogLink }}" style="display:flex;align-items:center;justify-content:space-between;background:#fff;border:none;padding:15px 18px;cursor:pointer;font:600 14px 'Inter',sans-serif;color:#374151" style-hover="background:#F9FBFD">Blog de dicas<span style="color:#C7CBD1">›</span></button>
+              <div style="display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #F4F6F9;padding:15px 18px;font:600 14px 'Inter',sans-serif;color:#C7CBD1">Comunidade StarWork (fórum)<span style="font:600 11px 'Inter',sans-serif;color:#C7CBD1">Em breve</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #F4F6F9;padding:15px 18px;font:600 14px 'Inter',sans-serif;color:#C7CBD1">Carreiras (estamos a contratar)<span style="font:600 11px 'Inter',sans-serif;color:#C7CBD1">Em breve</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;background:#fff;padding:15px 18px;font:600 14px 'Inter',sans-serif;color:#C7CBD1">Blog de dicas<span style="font:600 11px 'Inter',sans-serif;color:#C7CBD1">Em breve</span></div>
             </div>
           </div>
         </sc-if>
@@ -1621,160 +1619,6 @@
       </div>
     </sc-if>
 
-    <!-- ================= LOADING (pós-login) ================= -->
-    <sc-if value="{{ isLoading }}">
-      <div style="position:relative;min-height:720px;overflow:hidden">
-
-        <!-- SPLASH -->
-        <sc-if value="{{ ldSplash }}">
-          <div style="position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 0%,#155CA3 0%,#0B3A6E 56%,#082B54 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;animation:fadeSwap .4s ease">
-            <div style="position:relative;width:172px;height:172px;display:flex;align-items:center;justify-content:center;animation:markIn .85s cubic-bezier(.22,1,.36,1) both">
-              <div style="position:absolute;inset:0;border-radius:999px;background:rgba(255,255,255,.07);animation:floaty 3.4s ease-in-out infinite"></div>
-              <div style="position:absolute;inset:-16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.14);border-top-color:rgba(232,162,74,.95);animation:spin 1.15s linear infinite"></div>
-              <img src="./uploads/logo-mark.png" alt="StarWork" style="display:block;width:96px;height:auto;object-fit:contain;filter:drop-shadow(0 14px 28px rgba(0,0,0,.4)) brightness(1.12);animation:softpulse 1.8s ease-in-out infinite">
-            </div>
-            <div style="position:relative;overflow:hidden;padding:2px 4px">
-              <div style="font:800 27px 'Inter',sans-serif;color:#fff;letter-spacing:.02em;animation:wordIn .75s .16s cubic-bezier(.22,1,.36,1) both">STAR<span style="color:#E8A24A">WORK</span></div>
-              <div style="position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.5) 50%,transparent 80%);animation:sweep 1.6s .55s ease-in-out infinite"></div>
-            </div>
-            <div style="text-align:center;animation:fadeUp .6s .5s ease both">
-              <div style="font:600 13px 'Inter',sans-serif;color:rgba(255,255,255,.9);margin-bottom:8px">A plataforma de emprego #1 para Angola &amp; PALOP</div>
-              <div style="font:500 10px 'JetBrains Mono',monospace;color:rgba(255,255,255,.5);letter-spacing:.16em">EMPREGO VERIFICADO · ANGOLA</div>
-            </div>
-          </div>
-        </sc-if>
-
-        <!-- PROGRESS -->
-        <sc-if value="{{ ldProgress }}">
-          <div style="position:absolute;inset:0;padding:40px 28px 28px;display:flex;flex-direction:column;animation:screenIn .5s cubic-bezier(.22,1,.36,1) both">
-            <img src="./uploads/logo-mark.png" alt="StarWork" style="display:block;height:34px;width:auto;object-fit:contain;margin:0 auto 22px">
-            <div style="font:800 21px 'Inter',sans-serif;color:#1F2937;letter-spacing:-.3px">Bem-vindo, {{ ldName }}!</div>
-            <div style="font:400 13px 'Inter',sans-serif;color:#6B7280;margin-top:3px">A preparar a tua experiência…</div>
-            <div style="display:flex;align-items:center;justify-content:space-between;margin:22px 0 9px">
-              <span style="font:600 12px 'Inter',sans-serif;color:#9CA3AF;letter-spacing:.02em">A CARREGAR</span>
-              <span style="font:700 13px 'JetBrains Mono',monospace;color:#D9821F">{{ ldInt }}%</span>
-            </div>
-            <div style="position:relative;height:8px;border-radius:999px;background:#E5E7EB;overflow:hidden">
-              <div style="height:100%;border-radius:999px;transition:width .28s linear;{{ ldFillStyle }}"></div>
-            </div>
-            <div key="{{ ldStatusIdx }}" style="display:flex;align-items:center;gap:9px;margin-top:15px;animation:fadeSwap .3s ease">
-              <div style="width:14px;height:14px;flex:none;border-radius:999px;border:2px solid #E5E7EB;border-top-color:#D9821F;animation:spin .8s linear infinite"></div>
-              <span style="font:500 13px 'Inter',sans-serif;color:#4B5563">{{ ldStatusMsg }}</span>
-            </div>
-            <div style="margin-top:24px;flex:1;min-height:0">
-              <div style="font:600 11px 'JetBrains Mono',monospace;color:#B6BCC4;letter-spacing:.08em;margin-bottom:11px">A CHEGAR ↓</div>
-              <div style="display:flex;flex-direction:column;gap:11px">
-                <sc-for list="{{ ldSkeletons }}" as="c" hint-placeholder-count="3">
-                  <div style="background:#fff;border:1px solid #EEF1F5;border-radius:14px;padding:14px;display:flex;gap:12px;box-shadow:0 1px 2px rgba(9,42,74,.04)">
-                    <div style="{{ ldShim }};width:44px;height:44px;flex:none;border-radius:12px"></div>
-                    <div style="flex:1;display:flex;flex-direction:column;gap:8px;padding-top:2px">
-                      <div style="{{ ldShim }};height:11px;width:{{ c.w1 }};border-radius:6px"></div>
-                      <div style="{{ ldShim }};height:9px;width:{{ c.w2 }};border-radius:6px"></div>
-                      <div style="display:flex;gap:6px;margin-top:3px">
-                        <div style="{{ ldShim }};height:16px;width:52px;border-radius:999px"></div>
-                        <div style="{{ ldShim }};height:16px;width:40px;border-radius:999px"></div>
-                        <div style="{{ ldShim }};height:16px;width:60px;border-radius:999px"></div>
-                      </div>
-                    </div>
-                  </div>
-                </sc-for>
-              </div>
-            </div>
-            <div style="flex:none;margin-top:16px;background:#FBEEDB;border:1px solid #F3DFC0;border-radius:14px;padding:13px 14px;display:flex;align-items:center;gap:11px">
-              <span style="flex:none;font:800 10px 'JetBrains Mono',monospace;color:#fff;background:#D9821F;border-radius:6px;padding:5px 7px;letter-spacing:.06em">DICA</span>
-              <span key="{{ ldTipIdx }}" style="font:500 12.5px 'Inter',sans-serif;color:#7A4E12;animation:fadeSwap .4s ease">{{ ldTipMsg }}</span>
-            </div>
-          </div>
-        </sc-if>
-
-        <!-- DETAILED STAGES -->
-        <sc-if value="{{ ldStages }}">
-          <div style="position:absolute;inset:0;padding:40px 28px 28px;display:flex;flex-direction:column;animation:screenIn .5s cubic-bezier(.22,1,.36,1) both">
-            <img src="./uploads/logo-mark.png" alt="StarWork" style="display:block;height:30px;width:auto;object-fit:contain;margin-bottom:16px">
-            <div style="font:800 20px 'Inter',sans-serif;color:#1F2937;letter-spacing:-.3px">Bem-vindo, {{ ldName }}!</div>
-            <div style="font:600 11px 'JetBrains Mono',monospace;color:#B6BCC4;letter-spacing:.08em;margin:20px 0 4px">ETAPAS DE CARREGAMENTO</div>
-            <div style="display:flex;flex-direction:column;flex:1;min-height:0;justify-content:center">
-              <sc-for list="{{ ldStageList }}" as="s" hint-placeholder-count="5">
-                <div style="display:flex;align-items:flex-start;gap:13px;padding:11px 0">
-                  <div style="position:relative;flex:none;display:flex;flex-direction:column;align-items:center">
-                    <div style="{{ s.dotStyle }}">{{ s.icon }}</div>
-                    <div style="{{ s.lineStyle }}"></div>
-                  </div>
-                  <div style="flex:1;padding-top:2px">
-                    <div style="{{ s.titleStyle }}">{{ s.name }}</div>
-                    <div style="{{ s.metaStyle }}">{{ s.meta }}</div>
-                  </div>
-                  <div style="{{ s.tagStyle }}">{{ s.tag }}</div>
-                </div>
-              </sc-for>
-            </div>
-            <div style="flex:none;padding-top:14px;border-top:1px solid #EEF1F5">
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px">
-                <span style="font:700 13px 'JetBrains Mono',monospace;color:#D9821F">{{ ldInt }}%</span>
-                <span style="font:500 12px 'Inter',sans-serif;color:#9CA3AF">{{ ldEta }}</span>
-              </div>
-              <div style="height:8px;border-radius:999px;background:#E5E7EB;overflow:hidden">
-                <div style="height:100%;border-radius:999px;transition:width .28s linear;{{ ldFillStyle }}"></div>
-              </div>
-            </div>
-          </div>
-        </sc-if>
-
-        <!-- COMPLETE -->
-        <sc-if value="{{ ldComplete }}">
-          <div style="position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 24%,#F0FBF6 0%,#FBFCFD 60%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 30px;animation:fadeSwap .4s ease">
-            <div style="width:132px;height:132px;border-radius:999px;background:#E7F7F0;display:flex;align-items:center;justify-content:center;animation:scaleBounce .6s cubic-bezier(.22,1,.36,1) both,ringPulse 1.8s .6s ease-out infinite">
-              <svg width="66" height="66" viewBox="0 0 52 52" fill="none">
-                <path d="M14 27 L23 36 L39 18" stroke="#10B981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="60" style="animation:drawCheck .5s .35s cubic-bezier(.65,0,.35,1) forwards"/>
-              </svg>
-            </div>
-            <div style="font:800 26px 'Inter',sans-serif;color:#1F2937;letter-spacing:-.4px;margin-top:26px;animation:fadeUp .5s .55s ease both">Tudo pronto!</div>
-            <div style="font:400 14px 'Inter',sans-serif;color:#6B7280;text-align:center;margin-top:8px;max-width:250px;line-height:1.5;animation:fadeUp .5s .68s ease both">Os teus dados foram carregados com sucesso.</div>
-            <div style="display:flex;align-items:center;gap:9px;margin-top:34px;animation:fadeUp .5s .8s ease both">
-              <div style="width:15px;height:15px;flex:none;border-radius:999px;border:2px solid #E5E7EB;border-top-color:#D9821F;animation:spin .8s linear infinite"></div>
-              <span style="font:500 13px 'Inter',sans-serif;color:#9CA3AF">A abrir a StarWork…</span>
-            </div>
-          </div>
-        </sc-if>
-
-        <!-- ERROR -->
-        <sc-if value="{{ ldError }}">
-          <div style="position:absolute;inset:0;padding:40px 28px 30px;display:flex;flex-direction:column;animation:screenIn .5s cubic-bezier(.22,1,.36,1) both">
-            <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
-              <div style="width:96px;height:96px;border-radius:999px;background:#FDECEC;display:flex;align-items:center;justify-content:center;margin-bottom:24px;animation:scaleBounce .5s cubic-bezier(.22,1,.36,1) both">
-                <span style="font:800 48px 'Inter',sans-serif;color:#DC2626;line-height:1">!</span>
-              </div>
-              <div style="font:800 22px 'Inter',sans-serif;color:#1F2937;letter-spacing:-.3px">Erro ao carregar</div>
-              <div style="font:400 14px 'Inter',sans-serif;color:#6B7280;line-height:1.55;margin-top:10px;max-width:270px">Não conseguimos ligar ao servidor. Verifica a tua ligação à internet e tenta de novo.</div>
-              <div style="margin-top:20px;width:100%;background:#F9FAFB;border:1px solid #EEF1F5;border-radius:12px;padding:12px 14px;text-align:left">
-                <div style="font:500 11px 'JetBrains Mono',monospace;color:#9CA3AF">Erro: Connection Timeout</div>
-                <div style="font:500 11px 'JetBrains Mono',monospace;color:#9CA3AF;margin-top:4px">Código: ERR_TIMEOUT_5000</div>
-              </div>
-            </div>
-            <div style="flex:none;display:flex;flex-direction:column;gap:10px">
-              <button onClick="{{ ldRetry }}" style="{{ ldRetryStyle }}">
-                <sc-if value="{{ ldRetrying }}"><div style="width:15px;height:15px;border-radius:999px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite"></div></sc-if>
-                <span>{{ ldRetryLabel }}</span>
-              </button>
-              <button onClick="{{ ldExit }}" style="height:50px;border-radius:14px;border:1.5px solid #E5E7EB;background:#fff;color:#374151;font:700 15px 'Inter',sans-serif;cursor:pointer;transition:background .2s ease" style-hover="background:#F9FAFB">Sair</button>
-              <div style="display:flex;gap:10px;margin-top:2px">
-                <button onClick="{{ ldSupport }}" style="flex:1;height:42px;border-radius:12px;border:none;background:#F3F4F6;color:#4B5563;font:600 13px 'Inter',sans-serif;cursor:pointer;transition:background .2s ease" style-hover="background:#E9EDF2">Contactar suporte</button>
-                <button onClick="{{ ldToSettings }}" style="flex:1;height:42px;border-radius:12px;border:none;background:#F3F4F6;color:#4B5563;font:600 13px 'Inter',sans-serif;cursor:pointer;transition:background .2s ease" style-hover="background:#E9EDF2">Ver definições</button>
-              </div>
-            </div>
-          </div>
-        </sc-if>
-
-        <!-- loading substate switcher -->
-        <div style="position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:40;display:flex;gap:4px;background:rgba(255,255,255,.86);backdrop-filter:blur(8px);border-radius:999px;padding:4px;box-shadow:0 6px 16px -8px rgba(9,42,74,.4)">
-          <sc-for list="{{ ldTabs }}" as="t" hint-placeholder-count="5">
-            <button onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}</button>
-          </sc-for>
-          <button onClick="{{ ldPlay }}" style="padding:6px 12px;border-radius:999px;border:none;cursor:pointer;font:700 12px 'Inter',sans-serif;white-space:nowrap;background:#D9821F;color:#fff">▶ Simular</button>
-        </div>
-      </div>
-    </sc-if>
-
     <sc-if value="{{ toast }}">
       <div style="position:fixed;bottom:34px;left:50%;transform:translateX(-50%);background:#1F2937;color:#fff;font:500 14px/1.4 'Inter',sans-serif;padding:13px 20px;border-radius:10px;max-width:88%;text-align:center;z-index:80;animation:toastIn .25s ease;box-shadow:0 8px 24px rgba(15,23,42,.3)">{{ toast }}</div>
     </sc-if>
@@ -1820,9 +1664,9 @@ function relativeTimePt(iso){
   return `há ${Math.floor(days/30)} meses`;
 }
 
-function salaryLabel(min,max){
+function salaryLabel(min,max,currency){
   const fmt=(n)=> n==null ? '—' : Math.round(n/1000)+'k';
-  return `${fmt(min)}–${fmt(max)} AKZ`;
+  return `${fmt(min)}–${fmt(max)} ${currency||'AKZ'}`;
 }
 
 const JOB_TYPE_LABEL_MAP = {full_time:'Full-time',part_time:'Part-time',contract:'Contrato',freelance:'Freelance'};
@@ -1843,7 +1687,7 @@ class Component extends DCLogic {
     super(props);
     this._loggedJobEvents = new Set();
     this.state={
-      screen:(()=>{ try{ const h=(location.hash||'').replace(/^#/,''); const m=h.match(/(?:screen=)?([a-z]+)/i); const k=m&&m[1]; const valid=['onboarding','auth','verify','jobs','jobdetail','profile','worktrack','chats','reviews','rating','settings','notify','post','dashboard','analytics','companytrack','screening','loading','splash','saved','applications','companyprofile','plans']; if(k&&valid.includes(k)) return k==='splash'?'loading':k; }catch(e){} return props.startScreen ?? 'onboarding'; })(),
+      screen:(()=>{ try{ const h=(location.hash||'').replace(/^#/,''); const m=h.match(/(?:screen=)?([a-z]+)/i); const k=m&&m[1]; const valid=['onboarding','auth','verify','jobs','jobdetail','profile','worktrack','chats','reviews','rating','settings','notify','post','dashboard','analytics','companytrack','screening','saved','applications','companyprofile','plans']; if(k&&valid.includes(k)) return k; }catch(e){} return props.startScreen ?? 'onboarding'; })(),
       role:props.defaultRole ?? 'seeker',
       // real backend state
       session:null, authChecked:false, profile:null, company:null, companySetupName:'', companySetupLocation:'', companySetupError:null, companySetupSaving:false,
@@ -1858,7 +1702,7 @@ class Component extends DCLogic {
       email:'', password:'', errors:{}, forgotOpen:false,
       forgotEmail:'', forgotSending:false, forgotSent:false, forgotError:null,
       newPassword:'', newPasswordError:null, newPasswordSaving:false, resetDone:false,
-      verifyStep:0, diplomaUploaded:false,
+      verifyStep:0, diplomaUploaded:false, verifyNif:'', verifyBirthDate:'', diplomaType:'Licenciatura', diplomaInstitution:'', diplomaYear:'', diplomaPath:null, diplomaFileName:'', diplomaSizeLabel:'', diplomaUploading:false, verifySaving:false,
       query:'', sort:'recent', jobsLoading:true,
       selectedJob:null, savedJobs:{}, appliedJobs:{}, tipJob:null,
       contract:'Full-time', level:'Senior',
@@ -1884,12 +1728,11 @@ class Component extends DCLogic {
       settingsView:'home', deleteOpen:false, deleteReason:'', deleteSaving:false,
       notifPrefs:{push:true,jobs:true,resp:true,msgs:true,cands:true,email:true,news:true,sms:false,smsUrgent:false},
       changeEmailOpen:false, newEmail:'', changeEmailError:null, changeEmailSaving:false,
-      changePasswordOpen:false, newPassword2:'', changePasswordError:null, changePasswordSaving:false,
-      ldView:(()=>{ try{ if(/(?:screen=)?splash/i.test(location.hash||'')) return 'splash'; }catch(e){} return 'progress'; })(), ldProgress:42, ldStatusIdx:1, ldTipIdx:0, ldRunning:false, ldRetrying:false
+      changePasswordOpen:false, newPassword2:'', changePasswordError:null, changePasswordSaving:false
     };
   }
-  componentDidMount(){ if(this.state.splash) this._s=setTimeout(()=>this.setState({splash:false}),1950); this._ldTip=setInterval(()=>{ if(this.state.screen==='loading') this.setState(s=>({ldTipIdx:(s.ldTipIdx+1)%5})); },2600); this.initAuth(); if(this.state.screen==='jobs') this.loadJobsData(); this._prevTrackScreen=this.state.screen; }
-  componentWillUnmount(){ [this._s,this._t,this._tt,this._a,this._lock,this._m1,this._m2,this._m3,this._m4,this._mn,this._ldSplash,this._ldDone,this._ldRetry].forEach(clearTimeout); clearInterval(this._gps); clearInterval(this._ldRun); clearInterval(this._ldTip); if(this._authSub) this._authSub.unsubscribe(); }
+  componentDidMount(){ if(this.state.splash) this._s=setTimeout(()=>this.setState({splash:false}),1950); this.initAuth(); if(this.state.screen==='jobs') this.loadJobsData(); this._prevTrackScreen=this.state.screen; }
+  componentWillUnmount(){ [this._s,this._t,this._tt,this._a,this._lock,this._m1,this._m2,this._m3,this._m4,this._mn].forEach(clearTimeout); clearInterval(this._gps); if(this._authSub) this._authSub.unsubscribe(); }
 
   // ---------------------------------------------------------------------
   // Real backend wiring (Supabase). Everything below this block replaces
@@ -1897,7 +1740,7 @@ class Component extends DCLogic {
   // code above is untouched.
   // ---------------------------------------------------------------------
   initAuth(){
-    sb.auth.getSession().then(({data})=>{ this.handleSession(data.session); });
+    sb.auth.getSession().then(({data})=>{ this.handleSession(data.session); }).catch(()=>{ this.setState({authChecked:true}); this.showToast('Não foi possível ligar ao servidor. Verifica a tua ligação à internet.'); });
     const { data:sub } = sb.auth.onAuthStateChange((evt, session)=>{
       if(evt==='PASSWORD_RECOVERY'){ this.setState({screen:'resetPassword', resetDone:false, newPassword:'', newPasswordError:null}); return; }
       this.handleSession(session);
@@ -1911,7 +1754,7 @@ class Component extends DCLogic {
     if(error || !profile) return;
     const role = profile.role==='company' ? 'recruiter' : 'seeker';
     this.setState({ profile, role, notifPrefs: profile.notif_prefs||this.state.notifPrefs });
-    if(this.state.screen==='onboarding' || this.state.screen==='auth' || this.state.screen==='loading'){
+    if(this.state.screen==='onboarding' || this.state.screen==='auth'){
       this.go(role==='recruiter' ? 'dashboard' : 'jobs');
     }
     if(role==='recruiter') this.loadCompanyAndDashboard();
@@ -2001,9 +1844,9 @@ class Component extends DCLogic {
     const jobs = (data||[]).map(j=>({
       id:j.id, title:j.title, company:j.companies?.name || '—', logo:(j.companies?.name||'??').slice(0,2).toUpperCase(),
       logoBg:colorForName(j.companies?.name||''), location:j.location, type:JOB_TYPE_LABEL_MAP[j.job_type]||j.job_type,
-      level:JOB_LEVEL_LABEL_MAP[j.level]||j.level, salary:salaryLabel(j.salary_min,j.salary_max), rating:'',
-      applications:0, posted:relativeTimePt(j.created_at), deadline:j.deadline||'—', verifiedDate:'', skills:j.skills||[],
-      website:j.companies?.website||'', aboutCompany:j.companies?.about||'', description:j.description, currency:j.currency
+      level:JOB_LEVEL_LABEL_MAP[j.level]||j.level, salary:salaryLabel(j.salary_min,j.salary_max,j.currency),
+      posted:relativeTimePt(j.created_at), deadline:j.deadline||'—', skills:j.skills||[],
+      website:j.companies?.website||'', aboutCompany:j.companies?.about||'', description:j.description
     }));
     this.setState({jobsData:jobs, jobsLoading:false});
     this.logJobEvents(jobs.map(j=>j.id), 'impression');
@@ -2047,14 +1890,14 @@ class Component extends DCLogic {
   async openJobDetail(jobId){
     this.setState({jobDetailLoading:true, jobDetailData:null});
     this.logJobEvents([jobId], 'click');
-    const { data, error } = await sb.from('jobs').select('*, companies(id,name,logo_url,about,website)').eq('id', jobId).single();
+    const { data, error } = await sb.from('jobs').select('*, companies(id,name,logo_url,about,website,verification_status)').eq('id', jobId).single();
     if(error || !data){ this.setState({jobDetailLoading:false}); this.showToast('Vaga não encontrada'); return; }
     const job = {
       id:data.id, title:data.title, company:data.companies?.name||'—', logo:(data.companies?.name||'??').slice(0,2).toUpperCase(),
       logoBg:colorForName(data.companies?.name||''), location:data.location, type:JOB_TYPE_LABEL_MAP[data.job_type]||data.job_type,
-      level:JOB_LEVEL_LABEL_MAP[data.level]||data.level, salary:salaryLabel(data.salary_min,data.salary_max),
+      level:JOB_LEVEL_LABEL_MAP[data.level]||data.level, salary:salaryLabel(data.salary_min,data.salary_max,data.currency),
       deadline:data.deadline||'—', skills:data.skills||[], website:data.companies?.website||'', aboutCompany:data.companies?.about||'',
-      description:data.description
+      description:data.description, verified:data.companies?.verification_status==='verified'
     };
     let applied=false;
     if(this.state.session){
@@ -2114,7 +1957,7 @@ class Component extends DCLogic {
     const company = await this.ensureCompany();
     if(!company){ this.setState({dashboardLoading:false}); return; }
     this.setState({dashboardLoading:true});
-    const { data:jobRows } = await sb.from('jobs').select('id,title,status,applications(count)').eq('company_id', company.id).order('created_at',{ascending:false});
+    const { data:jobRows } = await sb.from('jobs').select('id,title,status,applications(count)').eq('company_id', company.id).eq('applications.status','applied').order('created_at',{ascending:false});
     const jobIds=(jobRows||[]).map(j=>j.id);
     const { data:viewRows } = jobIds.length ? await sb.from('job_events').select('job_id').eq('event_type','impression').in('job_id', jobIds) : {data:[]};
     const viewCountByJob={}; (viewRows||[]).forEach(e=>{ viewCountByJob[e.job_id]=(viewCountByJob[e.job_id]||0)+1; });
@@ -2127,14 +1970,26 @@ class Component extends DCLogic {
     this.setState({myJobsData:myJobs, waitingCandidatesData:waiting, dashboardLoading:false});
   }
   async geocodeLocation(text){
+    this._geocodeCache = this._geocodeCache || new Map();
+    const key=(text||'').trim().toLowerCase();
+    if(this._geocodeCache.has(key)) return this._geocodeCache.get(key);
+    // Nominatim's usage policy caps free browser usage at ~1 req/sec and
+    // asks for an identifying contact; fetch() can't set User-Agent from the
+    // browser, so we throttle client-side and pass an email param instead.
+    const wait=Math.max(0, 1000-(Date.now()-(this._lastGeocodeAt||0)));
+    if(wait>0) await new Promise(r=>setTimeout(r,wait));
+    this._lastGeocodeAt=Date.now();
+    let result=null;
     try{
       const q=encodeURIComponent(text+', Angola');
-      const res=await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${q}`);
-      if(!res.ok) return null;
-      const data=await res.json();
-      if(data && data[0]) return { lat:parseFloat(data[0].lat), lng:parseFloat(data[0].lon) };
+      const res=await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${q}&email=support@starwork.ao`);
+      if(res.ok){
+        const data=await res.json();
+        if(data && data[0]) result={ lat:parseFloat(data[0].lat), lng:parseFloat(data[0].lon) };
+      }
     }catch(e){}
-    return null;
+    this._geocodeCache.set(key, result);
+    return result;
   }
   async publishJobReal(){
     const company = await this.ensureCompany();
@@ -2180,11 +2035,16 @@ class Component extends DCLogic {
     const reviewedSet=new Set((myReviews||[]).map(r=>r.application_id));
     const applicants = (apps||[]).map(a=>{
       const p=profileById.get(a.candidate_id);
+      const status=a.status==='applied'?'reviewing':a.status;
       return { id:a.id, candidate_id:a.candidate_id, name:nameById.get(a.candidate_id)||'Candidato', initials:(nameById.get(a.candidate_id)||'??').slice(0,2).toUpperCase(),
-      color:colorForName(nameById.get(a.candidate_id)||''), status:a.status, applied:relativeTimePt(a.created_at),
+      color:colorForName(nameById.get(a.candidate_id)||''), status, applied:relativeTimePt(a.created_at),
       isPro:!!p?.is_candidate_pro, hireScore:p?.hire_score };
     });
     this.setState({screeningApplicants:applicants, screeningJobTitle:job?.title||'', screeningLoading:false, screeningJobId:jobId, myReviewedAppIds:reviewedSet});
+    // The recruiter is now actively reviewing these candidates; move them out
+    // of "applied" so dashboard/analytics stop counting them as new/waiting.
+    const newlyReviewedIds=(apps||[]).filter(a=>a.status==='applied').map(a=>a.id);
+    if(newlyReviewedIds.length) await sb.from('applications').update({status:'reviewing'}).in('id',newlyReviewedIds);
   }
   async setApplicationStatus(appId, status){
     this.setState({screeningBusyId:appId});
@@ -2199,13 +2059,6 @@ class Component extends DCLogic {
     await sb.auth.signOut();
     this.setState({screen:'onboarding', onbStep:'welcome', profile:null, company:null, unreadNotifCount:0});
   }
-  ldStatuses(){ return ['A verificar autenticação…','A carregar o teu perfil…','A buscar vagas para ti…','A atualizar notificações…','A sincronizar mensagens…','A finalizar…']; }
-  ldTips(){ return ['Podes guardar vagas para ver mais tarde.','O teu rating conta — responde às avaliações.','Completa o teu perfil para mais matches.','Ativa notificações para não perder oportunidades.','Trabalha com confiança — o GPS regista tudo.']; }
-  ldStatusFor(p){ if(p<12)return 0; if(p<34)return 1; if(p<58)return 2; if(p<80)return 3; if(p<97)return 4; return 5; }
-  ldSetView(v){ clearInterval(this._ldRun); clearTimeout(this._ldSplash); clearTimeout(this._ldDone); this.setState({ldView:v,ldRunning:false,ldRetrying:false,ldProgress:v==='complete'?100:42,ldStatusIdx:this.ldStatusFor(42)}); }
-  ldPlay(){ clearInterval(this._ldRun); clearTimeout(this._ldSplash); clearTimeout(this._ldDone); this.setState({ldView:'splash',ldProgress:0,ldStatusIdx:0,ldRunning:true,ldRetrying:false}); this._ldSplash=setTimeout(()=>{ this.setState({ldView:'progress'}); this.ldRun(); },1950); }
-  ldRun(){ clearInterval(this._ldRun); this._ldRun=setInterval(()=>{ const p=Math.min(100,this.state.ldProgress+(2+Math.random()*4.5)); this.setState({ldProgress:p,ldStatusIdx:this.ldStatusFor(p)}); if(p>=100){ clearInterval(this._ldRun); this._ldDone=setTimeout(()=>this.setState({ldView:'complete'}),550); } },230); }
-  ldRetry(){ if(this.state.ldRetrying)return; this.setState({ldRetrying:true}); this.showToast('A reconectar…'); this._ldRetry=setTimeout(()=>{ this.setState({ldRetrying:false,ldView:'progress',ldProgress:0,ldStatusIdx:0}); this.ldRun(); },1500); }
   async loadWorkTracking(){
     if(!this.state.session) return;
     this.setState({workLoading:true});
@@ -2465,19 +2318,27 @@ class Component extends DCLogic {
   async openConversation(convId){
     if(this._msgChannel) this.unsubscribeConversation();
     this.setState({screen:'chatthread', activeConversationId:convId, chatMessagesLoading:true, chatMessagesData:[], msgDraft:''});
-    await this.loadConversationMessages(convId);
     this.subscribeToConversation(convId);
+    await this.loadConversationMessages(convId);
   }
   async loadConversationMessages(convId){
     const { data } = await sb.from('messages').select('id,sender_id,content,created_at,read_at').eq('conversation_id',convId).order('created_at',{ascending:true});
-    this.setState({chatMessagesData:data||[], chatMessagesLoading:false});
+    this.setState(s=>{
+      const byId=new Map((s.chatMessagesData||[]).map(m=>[m.id,m]));
+      (data||[]).forEach(m=>byId.set(m.id,m));
+      const merged=[...byId.values()].sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+      return {chatMessagesData:merged, chatMessagesLoading:false};
+    });
     const myId=this.state.session.user.id;
     const unreadIds=(data||[]).filter(m=>m.sender_id!==myId && !m.read_at).map(m=>m.id);
     if(unreadIds.length) await sb.from('messages').update({read_at:new Date().toISOString()}).in('id',unreadIds);
   }
   subscribeToConversation(convId){
     this._msgChannel=sb.channel('conv-'+convId).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'conversation_id=eq.'+convId},(payload)=>{
-      this.setState(s=>({chatMessagesData:[...(s.chatMessagesData||[]), payload.new]}));
+      this.setState(s=>{
+        if((s.chatMessagesData||[]).some(m=>m.id===payload.new.id)) return null;
+        return {chatMessagesData:[...(s.chatMessagesData||[]), payload.new]};
+      });
       const myId=this.state.session.user.id;
       if(payload.new.sender_id!==myId) sb.from('messages').update({read_at:new Date().toISOString()}).eq('id',payload.new.id).then(()=>{});
     }).subscribe();
@@ -2489,10 +2350,58 @@ class Component extends DCLogic {
     const convId=this.state.activeConversationId;
     if(!text || !convId) return;
     this.setState({msgDraft:''});
-    const { error } = await sb.from('messages').insert({ conversation_id:convId, sender_id:this.state.session.user.id, content:text });
-    if(error) this.showToast('N\u00E3o foi poss\u00EDvel enviar a mensagem.');
+    const { data, error } = await sb.from('messages').insert({ conversation_id:convId, sender_id:this.state.session.user.id, content:text }).select('id,sender_id,content,created_at,read_at').single();
+    if(error){ this.showToast('N\u00E3o foi poss\u00EDvel enviar a mensagem.'); return; }
+    if(data) this.setState(s=>{
+      if((s.chatMessagesData||[]).some(m=>m.id===data.id)) return null;
+      return {chatMessagesData:[...(s.chatMessagesData||[]), data]};
+    });
   }
   insertEmoji(){ this.setState(s=>({msgDraft:(s.msgDraft||'')+'🙂'})); }
+  uploadDiploma(){
+    const input=document.createElement('input');
+    input.type='file'; input.accept='.pdf,.jpg,.jpeg,.png';
+    input.onchange=async()=>{
+      const file=input.files[0];
+      if(!file) return;
+      if(file.size>5*1024*1024){ this.showToast('O ficheiro deve ter até 5 MB.'); return; }
+      this.setState({diplomaUploading:true});
+      const myId=this.state.session.user.id;
+      const ext=(file.name.split('.').pop()||'pdf').toLowerCase();
+      const path=`${myId}/diploma.${ext}`;
+      const { error }=await sb.storage.from('verification-docs').upload(path,file,{upsert:true});
+      if(error){ this.setState({diplomaUploading:false}); this.showToast('Não foi possível enviar o ficheiro.'); return; }
+      this.setState({diplomaUploading:false, diplomaUploaded:true, diplomaPath:path, diplomaFileName:file.name, diplomaSizeLabel:(file.size/1024/1024).toFixed(1)+' MB'});
+    };
+    input.click();
+  }
+  async removeDiploma(){
+    const path=this.state.diplomaPath;
+    if(path) await sb.storage.from('verification-docs').remove([path]);
+    this.setState({diplomaUploaded:false, diplomaPath:null, diplomaFileName:'', diplomaSizeLabel:''});
+  }
+  async verifyNext(){
+    const S=this.state;
+    if(S.verifyStep===0){
+      if(!(S.verifyNif||'').trim()){ this.showToast('Introduz o teu NIF para continuar.'); return; }
+    }
+    if(S.verifyStep===1){
+      if(!S.diplomaUploaded){ this.showToast('Carrega o teu diploma para continuar.'); return; }
+      this.setState({verifySaving:true});
+      const { error } = await sb.from('profiles').update({
+        nif: (S.verifyNif||'').trim(),
+        birth_date: S.verifyBirthDate||null,
+        diploma_type: S.diplomaType||null,
+        diploma_institution: (S.diplomaInstitution||'').trim()||null,
+        diploma_year: S.diplomaYear?parseInt(S.diplomaYear,10):null,
+        diploma_path: S.diplomaPath,
+        verification_status: 'pending'
+      }).eq('id', S.session.user.id);
+      this.setState({verifySaving:false});
+      if(error){ this.showToast('Não foi possível guardar. Tenta de novo.'); return; }
+    }
+    if(S.verifyStep>=4){ this.go('jobs'); } else { this.setState({verifyStep:S.verifyStep+1}); }
+  }
   async loadUnreadNotifCount(){
     if(!this.state.session) return;
     const { count } = await sb.from('notifications').select('id',{count:'exact',head:true}).eq('user_id',this.state.session.user.id).is('read_at',null);
@@ -2547,7 +2456,7 @@ class Component extends DCLogic {
     const isRecruiter=S.role==='recruiter';
 
     // ---- real in-app navigation (replaces the removed design-tool preview nav) ----
-    const noChromeScreens=new Set(['onboarding','auth','verify','resetPassword','loading']);
+    const noChromeScreens=new Set(['onboarding','auth','verify','resetPassword']);
     const showNavChrome=!!S.session && !!S.profile && !noChromeScreens.has(S.screen);
     const showTopBar=showNavChrome;
     const showTabBar=showNavChrome;
@@ -2614,6 +2523,7 @@ class Component extends DCLogic {
     const cand=pendingApplicants[S.candIndex%(pendingApplicants.length||1)]||{name:'',initials:'',color:primary,headline:'',match:0,years:0,rating:'',reviews:0,bio:'',applied:''};
     const tableCandidates=(S.screeningApplicants||[]).map(c=>({...c,
       statusLabel:APP_STATUS_LABEL_MAP[c.status]||c.status, statusColor:APP_STATUS_COLOR_MAP[c.status]||'#6B7280',
+      busy:c.id===S.screeningBusyId,
       onAccept:()=>this.setApplicationStatus(c.id,'accepted'), onReject:()=>this.setApplicationStatus(c.id,'rejected'),
       onMessage:()=>{ if(S.company&&c.candidate_id) this.startConversation(c.candidate_id, S.company.id, S.screeningJobId); },
       canReview: c.status==='accepted' && !(S.myReviewedAppIds&&S.myReviewedAppIds.has(c.id)),
@@ -2948,34 +2858,6 @@ class Component extends DCLogic {
       {title:'Comunicação',qs:['Como enviar mensagens?'],iconEl:ic('M21 11.5a8.4 8.4 0 0 1-11.9 7.6L3 21l1.9-6.1A8.4 8.4 0 1 1 21 11.5z')}
     ];
 
-    // ---- Loading (pós-login) ----
-    const lp=S.ldProgress, lpInt=Math.round(lp);
-    const ldViews=[['splash','Splash'],['progress','Progresso'],['stages','Etapas'],['complete','Feito'],['error','Erro']];
-    const ldTabs=ldViews.map(([k,label])=>({label,onClick:()=>this.ldSetView(k),
-      style:`padding:6px 12px;border-radius:999px;border:none;cursor:pointer;font:600 12px 'Inter',sans-serif;white-space:nowrap;transition:background .2s ease,color .2s ease;${S.ldView===k?'background:#0E4C92;color:#fff':'background:transparent;color:#6B7280'}`}));
-    const ldFillStyle=`width:${lp}%;background:linear-gradient(90deg,#E8A24A,#D9821F)`;
-    const ldShim='background:linear-gradient(90deg,#E9ECF1 8%,#F3F5F8 22%,#E9ECF1 36%);background-size:220% 100%;animation:shimmer 1.5s linear infinite';
-    const ldStageDefs=[
-      {name:'Autenticação',start:0,end:12,done:'Verificado',active:'A validar sessão…',pend:'Aguardando'},
-      {name:'Perfil do utilizador',start:12,end:34,done:'3.2 KB carregado',active:'A carregar perfil…',pend:'Aguardando'},
-      {name:'Vagas disponíveis',start:34,end:58,done:'20 vagas',active:'A procurar matches para ti…',pend:'Aguardando'},
-      {name:'Notificações',start:58,end:80,done:'3 por ler',active:'A atualizar…',pend:'Aguardando'},
-      {name:'Mensagens',start:80,end:100,done:'1 por ler',active:'A sincronizar…',pend:'Aguardando'}
-    ];
-    const ldStageList=ldStageDefs.map((d,i)=>{
-      const st=lp>=d.end?'done':(lp>=d.start?'active':'pending'), last=i===ldStageDefs.length-1;
-      const dotStyle=`width:28px;height:28px;flex:none;border-radius:999px;display:flex;align-items:center;justify-content:center;font:800 13px 'Inter',sans-serif;transition:all .3s cubic-bezier(.22,1,.36,1);${st==='done'?'background:#10B981;color:#fff':st==='active'?'background:#D9821F;color:#fff;animation:pulseDot 1.6s infinite':'background:#EDEFF2;color:#B6BCC4'}`;
-      const lineStyle=`width:2px;height:22px;margin-top:3px;border-radius:2px;background:${st==='done'?'#10B981':'#E5E7EB'};${last?'display:none':''}`;
-      const titleStyle=`font:${st==='pending'?'500':'700'} 14px 'Inter',sans-serif;color:${st==='pending'?'#9CA3AF':'#1F2937'}`;
-      const metaStyle=`font:500 12px 'Inter',sans-serif;color:${st==='active'?'#D9821F':'#9CA3AF'};margin-top:2px`;
-      const meta=st==='done'?d.done:st==='active'?d.active:d.pend;
-      let tag='',tagStyle='display:none';
-      if(st==='active'){ tag='A carregar'; tagStyle="flex:none;align-self:center;font:600 10px 'JetBrains Mono',monospace;color:#D9821F;background:#FBEEDB;border-radius:6px;padding:4px 8px"; }
-      else if(st==='done'){ tag='OK'; tagStyle="flex:none;align-self:center;font:600 10px 'JetBrains Mono',monospace;color:#0F9D63;background:#E7F7F0;border-radius:6px;padding:4px 8px"; }
-      return {name:d.name,meta,icon:st==='done'?'✓':'',dotStyle,lineStyle,titleStyle,metaStyle,tag,tagStyle};
-    });
-    const ldRemain=Math.max(0,Math.ceil((100-lp)/100*5));
-    const ldRetryStyle=`height:52px;border-radius:14px;border:none;background:#D9821F;color:#fff;font:800 15px 'Inter',sans-serif;cursor:${S.ldRetrying?'default':'pointer'};display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 12px 24px -12px rgba(217,130,31,.9);transition:filter .2s ease;filter:${S.ldRetrying?'brightness(.94)':'none'}`;
 
     return {
       splashOn:this.state.splash, shellStyle, toast:S.toast,
@@ -3000,7 +2882,7 @@ class Component extends DCLogic {
       deleteOpen:S.deleteOpen,openDelete:()=>this.setState({deleteOpen:true,deleteReason:''}),closeDelete:()=>this.setState({deleteOpen:false}),confirmDelete:()=>this.deleteAccount(),
       deleteReason:S.deleteReason,onDeleteReason:(e)=>this.setState({deleteReason:e.target.value}),deleteCta:S.deleteSaving?'A registar…':'Sim, apagar a minha conta',
       logout:()=>this.doSignOut(),
-      faqTopics,openSupportChat:()=>this.setState({screen:'chats'}),emailSupport:()=>this.showToast('A abrir o teu email…'),reportBug:()=>this.showToast('A abrir formulário de bug…'),communityLink:()=>this.showToast('A abrir a comunidade…'),careersLink:()=>this.showToast('A abrir carreiras…'),blogLink:()=>this.showToast('A abrir o blog…'),
+      faqTopics,emailSupport:()=>{ location.href='mailto:support@starwork.ao'; },reportBug:()=>{ location.href='mailto:support@starwork.ao?subject='+encodeURIComponent('Reportar bug — StarWork'); },
       convos:convosFiltered,convosEmpty:!S.chatsLoading&&convosFiltered.length===0,chatsLoading:S.chatsLoading,chatQuery:S.chatQuery,
       onChatSearch:(e)=>this.setState({chatQuery:e.target.value}),
       backToChats:()=>this.backToChatsList(),openInfo:()=>this.setState({screen:'chatinfo'}),
@@ -3084,16 +2966,6 @@ class Component extends DCLogic {
       infoName:activeChat.otherName||'',infoInitials:(activeChat.otherName||'?').slice(0,2).toUpperCase(),infoRole:activeChat.jobTitle||'',
       infoBigAvatar:`width:84px;height:84px;flex:none;border-radius:999px;background:${colorForName(activeChat.otherName)};color:#fff;display:flex;align-items:center;justify-content:center;font:800 30px 'Inter',sans-serif`,
       isWorkTrack:S.screen==='worktrack',isCompanyTrack:S.screen==='companytrack',isNotify:S.screen==='notify',
-      isLoading:S.screen==='loading',
-      ldSplash:S.ldView==='splash',ldProgress:S.ldView==='progress',ldStages:S.ldView==='stages',ldComplete:S.ldView==='complete',ldError:S.ldView==='error',
-      ldTabs,ldPlay:()=>this.ldPlay(),ldName:'João',ldInt:lpInt,ldFillStyle,ldShim,
-      ldSkeletons:[{w1:'62%',w2:'44%'},{w1:'54%',w2:'50%'},{w1:'68%',w2:'38%'}],
-      ldStatusIdx:S.ldStatusIdx,ldStatusMsg:this.ldStatuses()[S.ldStatusIdx],
-      ldTipIdx:S.ldTipIdx,ldTipMsg:this.ldTips()[S.ldTipIdx],
-      ldStageList,ldEta:lp>=100?'Concluído':`Tempo restante: ~${ldRemain}s`,
-      ldRetry:()=>this.ldRetry(),ldExit:()=>this.ldSetView('splash'),ldRetrying:S.ldRetrying,
-      ldRetryLabel:S.ldRetrying?'A tentar…':'Tentar novamente',ldRetryStyle,
-      ldSupport:()=>this.showToast('A abrir o suporte…'),ldToSettings:()=>this.setState({screen:'settings',settingsView:'home'}),
       isChats:S.screen==='chats',isChatThread:S.screen==='chatthread',isChatInfo:S.screen==='chatinfo',
       trkScheduled,trkTransit,trkArrived,trkBadgeStyle,trkBadgeDot,trkBadgeLabel:wblab,
       workLoading:S.workLoading,workHasData:!S.workLoading&&!!wt,workEmpty:!S.workLoading&&!wt,
@@ -3242,11 +3114,18 @@ class Component extends DCLogic {
       // verify
       isV0:S.verifyStep===0,isV1:S.verifyStep===1,isV2:S.verifyStep===2,isV3:S.verifyStep===3,isV4:S.verifyStep===4,
       verifyPct,stepDots,progressStyle:`width:${verifyPct}%;height:100%;background:linear-gradient(90deg,#10B981,#34D399);border-radius:999px;transition:width .55s cubic-bezier(.22,1,.36,1)`,
-      diplomaEmpty:!S.diplomaUploaded,diplomaUploaded:S.diplomaUploaded,
-      uploadDiploma:()=>this.setState({diplomaUploaded:true}),removeDiploma:()=>this.setState({diplomaUploaded:false}),
-      verifyCta:verifyCtas[S.verifyStep],verifyCanBack:S.verifyStep>0&&S.verifyStep<4,
+      verifyNif:S.verifyNif||'',onVerifyNif:(e)=>this.setState({verifyNif:e.target.value}),
+      verifyBirthDate:S.verifyBirthDate||'',onVerifyBirthDate:(e)=>this.setState({verifyBirthDate:e.target.value}),
+      diplomaType:S.diplomaType||'Licenciatura',onDiplomaType:(e)=>this.setState({diplomaType:e.target.value}),
+      diplomaInstitution:S.diplomaInstitution||'',onDiplomaInstitution:(e)=>this.setState({diplomaInstitution:e.target.value}),
+      diplomaYear:S.diplomaYear||'',onDiplomaYear:(e)=>this.setState({diplomaYear:e.target.value}),
+      diplomaEmpty:!S.diplomaUploaded,diplomaUploaded:S.diplomaUploaded,diplomaUploading:S.diplomaUploading,
+      diplomaFileName:S.diplomaFileName||'',diplomaSizeLabel:S.diplomaSizeLabel||'',
+      uploadDiploma:this.uploadDiploma.bind(this),removeDiploma:this.removeDiploma.bind(this),
+      verifyCta:S.verifySaving?'A guardar…':verifyCtas[S.verifyStep],verifyCanBack:S.verifyStep>0&&S.verifyStep<4,
       verifyBack:()=>this.setState({verifyStep:Math.max(0,S.verifyStep-1)}),
-      verifyNext:()=>{ if(S.verifyStep>=4){this.go('jobs');}else{this.setState({verifyStep:S.verifyStep+1});} },
+      verifyNext:this.verifyNext.bind(this),
+      verifyNifDone:!!S.verifyNif,verifyDiplomaDone:!!S.diplomaUploaded,
       // jobs
       jobsTotal:(S.jobsData||[]).length,query:S.query,onSearch:(e)=>this.setState({query:e.target.value}),
       filterChips:filterChipsV,sortTabs,skeletons:[1,2,3,4],
@@ -3311,6 +3190,7 @@ class Component extends DCLogic {
       reviewCand:()=>{ if(cand.id&&cand.candidate_id) this.openRateScreen(cand.id, cand.candidate_id, cand.name); },
       candCanTrack: cand.status==='accepted', trackCand:()=>this.go('companytrack', cand.id),
       candIsPro:!!cand.isPro, candHireScoreLabel: cand.isPro&&cand.hireScore!=null ? (cand.hireScore+'% compatibilidade') : '',
+      candBusy: !!cand.id && cand.id===S.screeningBusyId,
       screenFilters,tableCandidates
     };
   }
